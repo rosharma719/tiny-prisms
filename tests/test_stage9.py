@@ -40,3 +40,16 @@ def test_affine_grid_covers_the_field_with_nonzero_variables_coefficients():
     assert np.all(a != 0)
     np.testing.assert_array_equal((a * witness.numpy() + b) % PRIME, y)
     np.testing.assert_array_equal(apply(INVERSE, a, b, y, PRIME), witness.numpy())
+
+
+def test_extended_schedules_and_local_algebra():
+    from atlas.stage9.extended import checkpoint_steps, eval_steps, local_algebra
+    from atlas.stage9.model import Reasoner
+    from atlas.stage9.train import suite
+
+    saves = checkpoint_steps(50_000)
+    assert saves[0] == 1 and saves[-1] == 50_000 and len(saves) <= 33
+    assert set(saves) <= set(eval_steps(50_000))
+    assert eval_steps(1_100)[-1] == 1_100
+    value = local_algebra(Reasoner(8), suite(7, 4, depths=(4,)))
+    assert 0.0 <= value <= 1.0
