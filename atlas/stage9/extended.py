@@ -138,6 +138,12 @@ def run(job):
     return rows
 
 
+def save(path, rows):
+    """Write rows with the union of their keys (the shared writer infers columns from the first row only)."""
+    keys = list(dict.fromkeys(key for row in rows for key in row))
+    write_results(path, [{key: row.get(key) for key in keys} for row in rows])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUTPUT)
@@ -154,7 +160,7 @@ def main():
     with ProcessPoolExecutor(args.workers) as pool:
         for result in pool.map(run, jobs):
             rows.extend(result)
-            write_results(args.output / f"{args.tag}.parquet", rows)
+            save(args.output / f"{args.tag}.parquet", rows)
     (args.output / f"{args.tag}.json").write_text(json.dumps(
         {"cpu_hours": sum(r["cpu_seconds"] for r in rows if r["set"] == "test") / 3600,
          "prime": PRIME, "rate": RATE, "conditions": {c: CONDITIONS[c] for c in args.conditions}}, indent=2))
