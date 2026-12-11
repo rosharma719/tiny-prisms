@@ -1,0 +1,11 @@
+models: [set_mlp, gru, transformer]
+seeds: [0, 1, 2]
+evaluation_seed: 4096
+width: 32
+steps: 600
+checkpoint_every: 100
+batch_size: 128
+eval_examples: 1024
+learning_rate: 0.003
+train_lengths: [4, 6, 8]
+ood_lengths: [12, 16]

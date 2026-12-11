@@ -1,0 +1,6 @@
+numpy>=2
+pyarrow>=19
+pytest>=8
+PyYAML>=6
+safetensors>=0.5
+torch>=2.7

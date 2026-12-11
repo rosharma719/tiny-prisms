@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Raw runs and checkpoints stay outside Git; see RUNS_MANIFEST.sha256.
+# Aggregate metric tables (parquet, ~2 MB total) are tracked.
+runs/**
+!runs/**/
+!runs/**/*.parquet
+runs/emergence/
