@@ -1,0 +1,16 @@
+{
+  "repo": "Qwen/Qwen3-Embedding-8B-GGUF",
+  "file": "Qwen3-Embedding-8B-Q8_0.gguf",
+  "pooling": "last",
+  "theta": "weightspacelabs/theta-200M",
+  "theta_revision": "1ca50ef01360affdefa2f704371f9d51ba7291d8",
+  "sample": 200,
+  "seed": 0,
+  "mean_cosine": 0.999761358499527,
+  "min_cosine": 0.9983122944831848,
+  "thresholds": {
+    "mean": 0.999,
+    "min": 0.995
+  },
+  "passed": true
+}

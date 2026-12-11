@@ -65,6 +65,40 @@ Stage 9 did **not** show that capacity is irrelevant. It failed to establish a c
 
 Secondary analysis (reported, no decision attached): whether local algebra accuracy rises before proof accuracy, and how total weight norm moves under each decay setting.
 
+**Interpretation addendum (2026-12-11).** Added after the width-48 runs were launched and **before any of their output was examined**. It does not change the conditions, metrics or decision rules above. It splits the outcome by whether algebra itself was acquired. "Learns algebra" means test local algebra accuracy ≥ 90% at the selected checkpoint, in all three seeds.
+
+| Outcome | Interpretation |
+| --- | --- |
+| Learns algebra and passes the proof gate | The original training duration or regularization was insufficient |
+| Learns algebra but fails the proof gate | Combining algebra with deduction becomes the bottleneck |
+| Does not learn algebra | Investigate representation, architecture and optimization before higher-order reasoning |
+| Width 48 passes, width 16 fails | Candidate capacity gap; needs confirmation against tuned narrow baselines |
+| Both widths pass | No capacity gap under the extended protocol |
+
+## Three kinds of result, kept separate
+
+| Result | What it tells us | Main tool |
+| --- | --- | --- |
+| **Predictability** | When a reasoning capability is likely to emerge | Theta, progress measures |
+| **Mechanistic explanation** | Which internal changes are responsible for the emergence | Mechanistic interpretability |
+| **Controllability** | Whether those changes can be deliberately accelerated, reducing training cost | NoT, weight-space interventions |
+
+A predictive weight embedding can be scientifically useful without identifying anything causally responsible for generalization. Reports must say which of the three a result supports and must not let a result of one kind stand in for another.
+
+## Generality rule
+
+Modular arithmetic is the **calibration environment**, not the target. Any predictor or intervention that succeeds there is next tested on increasingly different forms of reasoning:
+
+| Environment | Capability |
+| --- | --- |
+| Modular addition | Discovering a generalizing mathematical algorithm |
+| Affine equations | Inverse reasoning |
+| Permutation composition | Abstract relational structure |
+| Logical deduction | Multistep inference |
+| Induction from demonstrations | Discovering unfamiliar rules |
+
+**Every successful result must motivate a more general experiment, not merely a larger one.** Before any increase in parameter count, a result must be tested for transfer across tasks, architectures, initializations and training regimes. A method that only accelerates modular addition is an optimization result, not a finding about reasoning.
+
 ## 2. Track C: predicting when reasoning is acquired
 
 **Hypothesis.** Mechanistic measurements of an emerging circuit predict *when* generalization will occur better than ordinary optimization statistics do.
@@ -73,7 +107,8 @@ Secondary analysis (reported, no decision attached): whether local algebra accur
 
 | Requirement | Preregistered proposal |
 | --- | --- |
-| Tasks | Modular addition (positive control), then affine equations, modular multiplication and other algorithmic tasks |
+| Tasks | Modular addition (calibration and positive control), then the environment ladder above: affine equations, permutation composition, logical deduction, induction from demonstrations |
+| Checkpoints | Saved for every run so that Track B can reuse them: log-spaced plus a regular grid, with optimizer state |
 | Data regime | **Finite training sets** (unlike Stage 9). Vary training fraction, weight decay and seed so that time to generalization varies across runs, and some runs never generalize |
 | Target | Remaining updates until sustained 95% held-out accuracy (≥ 95% at every later evaluation through the end of the fixed budget) |
 | Prediction protocol | Features use only information available at the prediction step; several prediction steps per run |
@@ -92,14 +127,29 @@ Secondary analysis (reported, no decision attached): whether local algebra accur
 
 **Novelty boundary.** [Accuracy prediction from weights](https://arxiv.org/abs/2002.11448) and [hyper-representations](https://arxiv.org/abs/2110.15288) already predict network properties from weights. Theta was trained for weight reconstruction, so this tests a different use of an existing representation.
 
-**Feasibility gate (before any confirmatory run).** The `wsl_theta` package is installed in `runs/emergence/theta-env`, but no Theta-200M weights are on disk, and iteration 1 used only a Theta-like controller of its own. B proceeds only if (1) the weights can be obtained under a usable license, (2) Theta accepts the Track C architectures, and (3) embedding 1,000 checkpoints fits within the cap. If any condition fails, B is reported as **infeasible**, not negative. This reverses the roadmap's decision to postpone the real Theta checkpoint. The justification is that B tests an existing representation instead of spending compute on a weaker approximation of our own.
+**Only the released Theta is used.** Iteration 1's Theta-like controller (`atlas/stage7/theta.py`) and any other home-made weight encoder are excluded as the object of study. This reverses the roadmap's decision to postpone the real Theta checkpoint: B tests an existing representation instead of spending compute on a weaker approximation of our own.
+
+| Component | Pinned choice |
+| --- | --- |
+| Model | [`weightspacelabs/theta-200M`](https://huggingface.co/weightspacelabs/theta-200M), revision `1ca50ef01360affdefa2f704371f9d51ba7291d8`, MIT license; weights frozen and never fine-tuned |
+| Package | `wsl-theta` 1.0.3.dev2 (`runs/emergence/theta-env`), unmodified `WeightSpacePipeline.encode` |
+| Checkpoint embedding | The released convention from `weightspacelabs/theta-embeddings`: the encoder's posterior mean, averaged over all **valid** (unpadded) weight tokens, giving 128 dimensions |
+| LAPE conditioning | Theta's own `LAYER_PROMPT` and `layer_string(key, shape)`, embedded by Qwen3-Embedding-8B (the producer in Theta's `lape_config.json`), first 512 dimensions, normalized by the pipeline. Vectors are computed once per string and committed under `configs/theta_lape/` |
+| LAPE producer | Hosted inference now requires prepaid credits, so we run the official `Qwen/Qwen3-Embedding-8B-GGUF` Q8_0 build locally with llama.cpp. It is **accepted only if** it reproduces vectors already in Theta's 1.59M-entry LAPE store: mean cosine ≥ 0.999 and minimum ≥ 0.995 on 200 randomly sampled store strings. Otherwise B pauses at the gate. **Result (2026-12-11): passed**, mean cosine 0.99976, minimum 0.99831 (`configs/theta_lape/validation.json`). Implementation: `atlas/thetabridge/lape.py` |
+| Bigger checkpoints | Theta-1B and Theta-3B are out of scope unless 200M passes and CPU cost permits |
+
+**Calibration so far (2026-12-11).** Theta-200M (216M parameters) loads and encodes on CPU. A Stage 9 reasoner occupies one 2,048-token window (189 valid tokens at width 16, 509 at width 48). Encoding took about 5.6 s per checkpoint with 4 threads, measured while other jobs were running and with placeholder LAPE vectors (timing only). At that rate 1,000 checkpoints cost about 6 core-hours, the whole cap. The B addendum must therefore re-measure on an idle machine and reduce cost without touching Theta's weights or computation (for example, fewer checkpoints per run), or lower the checkpoint count before freezing.
+
+With real LAPE vectors, a Stage 9 reasoner encodes to a finite 128-d embedding. Two different random initializations of the same architecture embed with cosine similarity 0.989, so a shared component dominates the mean-pooled latent. The prediction head must use standardized or centered features, and the PCA and norm baselines get the same preprocessing.
+
+**Feasibility gate (before any confirmatory run).** B proceeds only if (1) the LAPE producer passes the check above, (2) Theta encodes every Track C architecture, and (3) the calibrated encoding cost fits within the cap. If any condition fails, B is reported as **infeasible**, not negative.
 
 | Requirement | Preregistered proposal |
 | --- | --- |
 | Checkpoints | Those generated by Track C, at most 1,000 initially |
 | Target | Whether a checkpoint generalizes within a fixed future training budget |
-| Model | Frozen Theta-200M plus a lightweight head |
-| Baselines | Weight norm, step, Fourier sparsity, mechanistic features, PCA of weights, and a randomly initialized encoder of the same architecture; also all non-Theta features combined |
+| Model | Frozen released Theta-200M embedding plus a lightweight head (logistic regression or a small MLP, chosen on validation runs) |
+| Baselines | Weight norm, step, Fourier sparsity, mechanistic features, PCA of raw weights; also all non-Theta features combined. **Control (not a substitute for Theta):** the same Theta architecture with randomly initialized weights, run through the identical pipeline, to separate what Theta *learned* from what its tokenization and architecture give for free |
 | Primary metric | Held-out AUROC; every split grouped by training run |
 | Success | ≥ 0.05 absolute AUROC over the strongest single or combined baseline |
 | Shortcut tests | Norm-normalized weights; standardized architecture metadata as a competing input |
