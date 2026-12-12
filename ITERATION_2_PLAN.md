@@ -75,6 +75,50 @@ Secondary analysis (reported, no decision attached): whether local algebra accur
 | Width 48 passes, width 16 fails | Candidate capacity gap; needs confirmation against tuned narrow baselines |
 | Both widths pass | No capacity gap under the extended protocol |
 
+## 1b. Tuned narrow baseline (preregistered 2026-12-11, after the section 1 results)
+
+**Question.** Is the width-48 versus width-16 gap in [STAGE_9_EXTENDED_RESULTS.md](STAGE_9_EXTENDED_RESULTS.md) an optimization artifact, or a robust empirical gap in *acquiring* the capability? Stage 9's witness controls already show that width 16 can *execute* it. Even the strongest outcome here would show a learning gap under the conditions tested, not a limit on what a 16-channel model can represent.
+
+| Learning rate | Updates | Seeds | Notes |
+| ---: | ---: | --- | --- |
+| 0.0003 | 100,000 | 0, 1, 2 | Fresh |
+| 0.001 | 100,000 | 0, 1, 2 | Fresh |
+| 0.003 | 100,000 | 0, 1, 2 | Resumed from the section 1 width-16 runs at step 50,000, with full model and optimizer state. The data stream is a deterministic function of (seed, step), and a smoke test reproduced the step-50,000 validation score exactly |
+| 0.01 | 100,000 | 0, 1, 2 | Fresh |
+
+**Fixed settings.** Width 16 and AdamW decay 0.01 (the configuration that succeeded at width 48). Batch, curriculum, validation and test suites are as in section 1. Evaluation grid: every 100 updates to 2,000, then every 500, plus 32 log-spaced checkpoints with optimizer state. For the resumed runs, checkpoint selection covers step 50,000 onward; earlier scores remain in the section 1 trace.
+
+**Metrics.**
+- Worst-cell paired proof accuracy.
+- Local (single-equation) algebra accuracy.
+- Updates and estimated FLOPs to the first validation pass (≥ 90% worst-cell paired), and to a *sustained* pass (≥ 90% at every later evaluation through 100,000).
+- Acquisition order and timing: the first update at which validation local algebra reaches ≥ 90%, against the first proof pass.
+
+**Rate selection (validation only).** Choose the rate with the most seeds reaching a sustained pass. Break ties by lower median updates to a sustained pass. If no seed sustains a pass at any rate, use the most seeds reaching a first pass, then the highest median best validation score.
+
+**Confirmation.** The selected rate is run on fresh seeds 3, 4 and 5 for 100,000 updates. Each run is scored once on the held-out test suite at its validation-selected checkpoint. The gate is ≥ 90% worst-cell paired accuracy in all three seeds.
+
+**Compute comparison.** A width-16 update costs about a third of a width-48 update in estimated FLOPs. A full 100,000-update width-16 run is about 1.8 TFLOPs, less than the 4.6–6.0 TFLOPs the wide model needed to reach its first validation pass. So "substantially more compute" cannot occur in FLOPs within this budget, and the outcome classes below use **updates**. FLOPs are reported alongside. Wide reference (section 1, `extended`): median 42,500 updates to the first validation pass.
+
+| Outcome (confirmation seeds) | Interpretation |
+| --- | --- |
+| Passes 3/3 with median updates to the first pass ≤ 85,000 (2× the wide reference) | The original gap was an optimization artifact |
+| Passes 3/3 with median updates > 85,000 | Width improves learning efficiency (in updates); the narrow model is still cheaper in FLOPs |
+| Fails the gate but learns algebra (test local algebra ≥ 90%, 3/3) | Possible bottleneck in learning to compose algebra with deduction |
+| Fails both | A robust empirical acquisition gap under the conditions tested |
+| Any other mix | Unstable; report seed by seed |
+
+**Cap.** At most 4.37 CPU core-hours for the sweep and confirmation together (the remainder of the section 1 cap). Calibrated at about 205 CPU s per 50,000 width-16 updates, the expected total is about 1.6 core-hours, so no scope reduction is needed. The 30 CPU-minute per-run guard still applies, and a guarded run is reported as incomplete.
+
+## 1c. Theta encoding and reconstruction feasibility (not confirmatory)
+
+A feasibility check that runs in parallel with 1b. It is kept separate from Track B's preregistered evaluation and makes no predictive claim.
+
+- **Checkpoints:** width-48 `extended` runs before, during and after acquisition, plus the final states of failing width-16 runs.
+- **Pipeline:** the released `weightspacelabs/theta-200M` (frozen) encodes each checkpoint with validated LAPE vectors, decodes it, and the reconstructed weights are loaded into the original architecture.
+- **Measured:** encode and decode time; relative weight reconstruction error; worst-cell paired proof accuracy and local algebra accuracy of the reconstruction, against the original's.
+- **Budget:** at most 1 CPU core-hour, counted separately from 1b.
+
 ## Three kinds of result, kept separate
 
 | Result | What it tells us | Main tool |
