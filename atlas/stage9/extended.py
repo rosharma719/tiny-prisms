@@ -86,6 +86,10 @@ def run(job):
     folder = output / "checkpoints" / name
     folder.mkdir(parents=True, exist_ok=True)
     evals, saves = set(eval_steps(updates)), set(checkpoint_steps(updates))
+    if job.get("checkpoint_every"):
+        grid = set(range(job["checkpoint_every"], updates + 1, job["checkpoint_every"]))
+        saves |= grid
+        evals |= grid
     rows, losses, flops = [], [], 0
     best, best_step, best_state = -1.0, 0, None
     start = 1
@@ -150,8 +154,11 @@ def run(job):
                      "step": best_step, "set": "test_cell", "depth": r["depth"], "intervention": r["intervention"],
                      "worst_paired": r["paired_accuracy"], "worst_exact": r["accuracy"],
                      "worst_verdict": r["verdict_accuracy"]})
-    print(f"{name}: test worst paired {worst:.1%} (val {best:.1%} @ {best_step}), "
-          f"{process_time() - cpu0:.0f} CPU s, {perf_counter() - wall0:.0f} wall s, {status}", flush=True)
+    if job.get("quiet"):  # confirmation data for a frozen analysis: report cost only
+        print(f"{name}: {process_time() - cpu0:.0f} CPU s, {status}", flush=True)
+    else:
+        print(f"{name}: test worst paired {worst:.1%} (val {best:.1%} @ {best_step}), "
+              f"{process_time() - cpu0:.0f} CPU s, {perf_counter() - wall0:.0f} wall s, {status}", flush=True)
     return rows
 
 
@@ -187,6 +194,8 @@ def main():
     parser.add_argument("--decay", type=float, default=0.01, help="Sweep weight decay")
     parser.add_argument("--resume-from", help="Continue runs of this condition when the rate matches it")
     parser.add_argument("--name", default="sweep", help="Condition name for sweep runs")
+    parser.add_argument("--checkpoint-every", type=int, default=0, help="Also save and evaluate on this grid")
+    parser.add_argument("--quiet", action="store_true", help="Do not print outcomes (blind confirmation data)")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--tag", default="width48")
     args = parser.parse_args()
@@ -197,7 +206,8 @@ def main():
             for width in args.widths:
                 for seed in args.seeds:
                     job = {"condition": f"{args.name}-lr{rate:g}", "width": width, "seed": seed, "rate": rate,
-                           "decay": args.decay, "updates": args.updates, "output": args.output}
+                           "decay": args.decay, "updates": args.updates, "output": args.output,
+                           "checkpoint_every": args.checkpoint_every, "quiet": args.quiet}
                     if args.resume_from and rate == RATE and CONDITIONS[args.resume_from][1] == args.decay:
                         job["resume"], job["resume_flops"] = resume_point(args.output, args.resume_from, width, seed)
                     jobs.append(job)

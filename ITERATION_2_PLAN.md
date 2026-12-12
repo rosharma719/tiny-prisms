@@ -165,6 +165,80 @@ Modular arithmetic is the **calibration environment**, not the target. Any predi
 | Compute cap | 12 CPU core-hours |
 | Stop rule | Positive control fails (mechanistic features do not beat baselines on modular addition), or the cap is reached |
 
+### Track C addendum: plateau escape (2026-12-11; frozen by its commit, before any confirmation data exist)
+
+The section 1 and 1b results make **plateau escape** the central phenomenon of the iteration. The primary environment is the affine algebra-proof task (Stage 9 task C). Modular addition is the calibration environment and positive control. Every run passes through up to two observable transitions, and they are forecast separately:
+
+> **Chance plateau** → *Transition A: discover algebra* → **Algebra acquired** → *Transition B: integrate it into proofs* → **Proof reasoning acquired**
+
+**Event definitions (validation suite, evaluated on the run's grid).**
+- **A:** the first evaluation with local algebra accuracy ≥ 90%.
+- **B:** the first evaluation with worst-cell paired accuracy ≥ 90%.
+
+A run that has not reached an event by the end of its budget is right-censored there. Censoring is administrative only (a fixed budget per condition), so the integrated Brier score needs no censoring weights.
+
+**Targets.**
+
+| ID | Prediction made at | Target | Metric |
+| --- | --- | --- | --- |
+| T1 | Each prediction step k, for runs with A not yet reached | Whether A occurs by the end of the condition's budget | AUROC |
+| T2 (**Track C primary**) | Each prediction step k, for runs with A not yet reached | Updates until A | Integrated Brier score over the remaining budget, on a 2,500-update grid |
+| T3 | The checkpoint at which A occurs | Updates from A until B | Integrated Brier score |
+
+Prediction steps k are 2,500, 5,000, 7,500, 10,000, 15,000, 20,000 and 30,000. Only information available at k is used.
+
+**Feature sets.** Every set includes the configuration features (F0), and every set is fitted with the same model.
+
+| Set | Features |
+| --- | --- |
+| F0 configuration | Step, width, log learning rate, weight decay |
+| F1 geometry | Per-tensor Frobenius norm, spectral norm, stable rank, effective rank (`atlas/trackc/features.py`) |
+| F2 optimization | Loss and per-tensor gradient norms on a fixed probe batch; training-loss level and slope over the last three evaluations |
+| F3 activation | Guard-layer and payload statistics over the full equation grid: mean, active or saturated fraction, effective rank |
+| F4 behavioral | Validation local algebra and paired accuracy at k, their best so far, slopes over the last three evaluations, and a linear extrapolation of local algebra to 90% (this is the learning-curve extrapolation baseline) |
+| F5 combined non-mechanistic | F0–F4 |
+| F6 mechanistic | Linear decodability of x and of y − b from guard and payload representations, on held-out (b, y) pairs; Fourier concentration of the first guard layer over F11 (additive characters for b and y, multiplicative for a) |
+| F7 | F5 + F6 |
+| F8 Theta | Frozen Theta-200M embedding (section 3 protocol), reduced to 16 dimensions by PCA fitted on discovery data |
+| F9 | F7 + F8 |
+| Control | F8 computed with a randomly initialized Theta of the same architecture |
+
+The probe folds hold out whole (b, y) pairs. With random folds, intermediate quantities could be decoded by memorizing the 121 (b, y) combinations, and the probes scored high before any training. A probe for a⁻¹ was dropped for the same reason: with only 10 values of a, it cannot be tested on held-out inputs.
+
+**Forecasting model.**
+- **T1:** logistic regression.
+- **T2 and T3:** a discrete-time hazard model, logistic regression on (features at k) plus one indicator per 2,500-update interval since k.
+- **Shared settings:** L2 penalty chosen from {0.01, 0.1, 1, 10} by 5-fold cross-validation grouped by run on discovery data only, and features standardized with discovery statistics. The fitted models are frozen before any confirmation data are read.
+
+**Data.**
+- **Discovery** (model fitting and every design choice): all existing trajectories in `runs/stage9_extended/`, 30 runs over 10 conditions, using their log-spaced checkpoints between 2,000 and 30,000 updates.
+- **Confirmation** (evaluation only): fresh seeds, sized from calibration, with checkpoints every 2,500 updates, generated blind (`--quiet`: no outcomes printed).
+
+| Condition | Seeds | Budget | Purpose | Calibrated cost |
+| --- | --- | ---: | --- | ---: |
+| C1: width 16, rate 0.01, decay 0.01 | 100–147 (48 runs) | 100,000 | **Primary.** Escape is uncertain (4 of 6 in discovery) | ≈ 3.6 core-hours |
+| C2: width 48, rate 0.003, decay 0.1 | 200–215 (16 runs) | 50,000 | Escape uncertain at width 48 (1 of 3) | ≈ 2.9 |
+| C3: width 48, rate 0.003, decay 0.01 | 300–307 (8 runs) | 50,000 | Escape certain, timing varies; supplies T3 events | ≈ 1.3 |
+
+**Evaluation.** Every metric is computed **within condition**, so a forecaster cannot succeed by recognizing width or learning rate. The primary result is T2 within C1. C2 and C3 and the pooled metrics are secondary. Uncertainty is shown with run-level bootstrap intervals (2,000 resamples).
+
+**Decision rules.**
+
+| Track | Success criterion |
+| --- | --- |
+| C | T2 integrated Brier score within C1: best of F6 and F7 is ≥ 20% lower than the best of F0–F5 |
+| B | T1 AUROC within C1: best of F8 and F9 exceeds the best non-Theta set (F0–F7), PCA of raw weights, and the random-Theta control by ≥ 0.05 |
+
+**Positive control (modular addition).**
+- **Setup:** grokking with finite training sets of varied size, weight decay and seed.
+- **Event:** sustained ≥ 95% held-out accuracy.
+- **Mechanistic features:** Fourier sparsity of the embeddings, plus restricted and excluded losses.
+- **Rule:** the same pipeline and success criterion as above, frozen in its own addendum before its confirmation runs. If the positive control fails, a *negative* affine result is reported as **inconclusive** (the pipeline may be at fault); a positive affine result still stands.
+
+**Budget.** Confirmation runs ≈ 7.8 core-hours; positive control ≤ 2; features and analysis < 0.5. Total ≤ 12. Theta encoding of the Track B prediction checkpoints counts against Track B's 6 core-hours: about 800 checkpoints at about 4 CPU s each (≈ 1 core-hour), within its initial cap of 1,000.
+
+**Exploratory only (never confirmatory):** whether emerging mechanisms are unusually sensitive to perturbation (the section 1c noise-control observation).
+
 ## 3. Track B: does Theta encode learning progress?
 
 **Hypothesis.** Theta's pretrained weight representations contain information about future generalization that simple statistics and known progress measures do not.
@@ -212,6 +286,9 @@ With real LAPE vectors, a Stage 9 reasoner encodes to a finite 128-d embedding. 
 | Graph deduction | GNN | MLP |
 | Iterative closure | Recurrent network | Feedforward network |
 | Symmetry recognition | Equivariant network | Ordinary CNN |
+| **Affine algebra-proof (added 2026-12-11)** | **Untrained wider network (width 48) guiding a width-16 target** | **Untrained network of the target's width** |
+
+The wide-to-narrow row tests directly whether a wider network's *untrained* inductive bias helps a narrow network escape the chance plateau, without paying for full wide-model training. The metrics are plateau-escape probability and updates to Transition A, alongside total FLOPs to the gate, including the guide's forward passes.
 
 | Requirement | Preregistered proposal |
 | --- | --- |

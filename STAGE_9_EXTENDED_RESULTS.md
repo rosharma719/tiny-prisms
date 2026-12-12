@@ -91,7 +91,36 @@ Released `weightspacelabs/theta-200M` (revision `1ca50ef`, frozen) encoded and d
 
 - **Feasible on CPU.** All 12 checkpoints round-tripped. Total CPU time was 52 s, with a mean encode wall time of 1.3 s (3 threads, while the sweep shared the machine). That puts Track B's 1,000 checkpoints at roughly 1 core-hour, not the 6 estimated earlier.
 - **Reconstruction preserves much of the learned function.** Rebuilt networks lose 6–24 points of paired accuracy and up to 31 points of local algebra; the loss is largest mid-acquisition. Per-tensor error is highest in the `algebra` and `deduction` heads, which raw-equation training never uses, and lowest in the propagation and proof layers.
-- **Not yet interpretable.** An equal-norm random perturbation control is needed to tell whether Theta's reconstruction errors damage function less than random errors would. That control was not preregistered and has not been run.
+- **Interpretation requires the noise control below.**
+
+### Noise control (exploratory, authorized after the 1c results)
+
+Each checkpoint's Theta residual R_t = W_Theta − W was compared, tensor by tensor, with two controls, using 10 draws of each:
+- **Gaussian:** Gaussian noise rescaled to ‖R_t‖ exactly.
+- **Shuffled:** R_t's own entries randomly permuted within the tensor. This keeps the error distribution but destroys its arrangement.
+
+Output divergence is the mean binary KL between the original and perturbed proof outputs, over every node and witness of the validation suite. Implementation: `atlas/thetabridge/noise_control.py`; data: `runs/theta_feasibility/noise_control.parquet`.
+
+| Checkpoint | Paired: original / Theta / Gaussian mean / shuffled mean | KL: Theta / Gaussian / shuffled |
+| --- | --- | --- |
+| w48 s0, 4.3k (before) | 4.7 / 4.7 / 4.9 / 4.8% | 0.024 / 0.008 / 0.012 |
+| w48 s0, 8.7k (onset) | 26.6 / 18.8 / 24.4 / 19.9% | 0.030 / 0.013 / 0.020 |
+| w48 s0, 12.4k | 50.8 / 35.9 / 47.8 / 33.8% | 0.033 / 0.014 / 0.025 |
+| w48 s0, 17.5k | 70.3 / 52.3 / 64.7 / 52.7% | 0.023 / 0.011 / 0.018 |
+| w48 s0, 24.9k | 86.7 / 75.0 / 79.6 / 79.4% | 0.013 / 0.006 / 0.006 |
+| w48 s0, 35.3k | 60.2 / 53.9 / 60.9 / 50.6% | 0.022 / 0.014 / 0.020 |
+| w48 s0/s1/s2, 50k | 94.5/89.1/87.5 → Theta 79.7/65.6/71.1; Gaussian 88.8/86.2/84.6; shuffled 90.2/85.5/84.4% | Theta 0.010–0.021; controls 0.003–0.005 |
+| w16 s0, 50k (failed) | 7.0 / 7.0 / 6.2 / 6.5% | 0.003 / 0.007 / 0.006 |
+| w16 s1, 50k | 77.3 / 64.1 / 35.5 / 41.3% | 0.017 / 0.066 / 0.055 |
+| w16 s2, 50k | 56.2 / 46.1 / 44.3 / 45.7% | 0.020 / 0.033 / 0.032 |
+
+**The result depends on width.**
+- **Width 48: Theta damages the network more than matched noise.** Theta's output divergence exceeds all 10 Gaussian draws at 9 of 9 checkpoints, and all 10 shuffled draws at 8 of 9. Its proof accuracy is below every Gaussian draw at the 8 checkpoints after acquisition began, and below every shuffled draw at 24.9k and at the three 50k checkpoints (at 35.3k it beats them). The arrangement of Theta's errors is harmful here, not just their size.
+- **Width 16: Theta damages the network less than matched noise.** Theta's divergence is below all 20 control draws at 3 of 3 checkpoints. For seed 1, Theta keeps 64% paired accuracy against 35–41% under either control.
+
+**Exploratory observation (not replicated).** Mid-acquisition at width 48 (8.7k–17.5k updates), shuffled residuals do about as much damage as Theta, while Gaussian noise of the same norm does little. At the final checkpoints, both controls are benign. So the larger mid-acquisition loss tracks the *distribution* of perturbation values (the controls preserve per-tensor norm but differ in shape), not Theta's specific structure. Emerging mechanisms may be unusually sensitive to heavy-tailed perturbations. This comes from one run (seed 0) and is treated as a hypothesis.
+
+The width dependence is from 3 independent width-16 runs and 3 independent width-48 runs (9 width-48 checkpoints, 7 of them from seed 0). Nothing here was preregistered.
 
 ## Reproduce
 
