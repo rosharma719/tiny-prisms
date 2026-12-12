@@ -2,7 +2,7 @@
 
 Preregistered in [ITERATION_2_PLAN.md, section 1](ITERATION_2_PLAN.md#1-extended-stage-9-diagnostic) (tag `iteration-2-prereg`). Conditions, metrics and decision rules were not changed after launch. The interpretation addendum was committed before any output was examined.
 
-**Summary.** Stage 9's wide model failed because it was trained for too short a time. With 50,000 updates at the original weight decay, the 48-channel reasoner learned single-equation algebra and passed the proof gate in all three seeds. Stronger weight decay hurt instead of helping. Under the same protocol the 16-channel reasoner failed in all three seeds, 45 points below the wide model. That meets the preregistered criterion for a **candidate** capacity gap, which still needs confirmation against tuned narrow baselines.
+**Summary.** Stage 9's wide model failed because it was trained for too short a time. With 50,000 updates at the original weight decay, the 48-channel reasoner learned single-equation algebra and passed the proof gate in all three seeds. Stronger weight decay hurt instead of helping. Under the same protocol the 16-channel reasoner failed in all three seeds, 45 points below the wide model. That meets the preregistered criterion for a **candidate** capacity gap. The [tuned narrow baseline](#tuned-narrow-baseline-section-1b) did not close it: across four learning rates, 100,000 updates and three fresh confirmation seeds, no width-16 run sustained a pass, and every confirmation seed failed the gate. What separates the widths is mainly *whether and when a run escapes the initial chance-level plateau by discovering the algebra*. Released Theta-200M [encodes and reconstructs](#theta-reconstruction-feasibility-section-1c) these networks on CPU and preserves much, but not all, of their capability.
 
 ## Width 48
 
@@ -35,12 +35,63 @@ Mean worst-cell paired accuracy is 47.6% at width 16 against 93.0% at width 48, 
 
 ## What this does not establish
 
-- **That width 16 cannot learn the task.** The learning rate (0.003) was selected at 1,100 updates on the original screen, not tuned for a 50,000-update horizon or for narrow models. Seed 2 was still improving when the budget ended. Confirming the gap needs a tuned narrow baseline (learning rate and a longer horizon), which this plan did not authorize.
+- **That width 16 cannot learn the task.** The learning rate (0.003) was selected at 1,100 updates on the original screen, not tuned for a 50,000-update horizon or for narrow models. Seed 2 was still improving when the budget ended. Confirming the gap needed a tuned narrow baseline (learning rate and a longer horizon). That baseline was preregistered and run afterwards; see [section 1b](#tuned-narrow-baseline-section-1b).
 - **Anything about transfer.** The small-to-large transfer comparison remains unauthorized. Running it would need a new proposal.
 
 ## Cost
 
-1.63 CPU core-hours in total (1.46 at width 48 and 0.17 at width 16), against a cap of 6. No run reached its 30 CPU-minute guard.
+Section 1: 1.63 CPU core-hours (1.46 at width 48 and 0.17 at width 16), against a cap of 6. Section 1b: 1.05 core-hours (sweep 0.85, confirmation 0.20), against its 4.37 ceiling, for 2.68 in total. Section 1c: 52 CPU seconds, against a cap of 1 core-hour. No run reached its 30 CPU-minute guard.
+
+## Tuned narrow baseline (section 1b)
+
+Preregistered in [section 1b](ITERATION_2_PLAN.md#1b-tuned-narrow-baseline-preregistered-2026-12-11-after-the-section-1-results) (tag `narrow-baseline-prereg`). Width 16, weight decay 0.01, 100,000 updates.
+
+### Rate sweep (validation; seeds 0–2)
+
+| Rate | Best worst-cell paired, by seed | Seeds reaching a first pass | Seeds sustaining a pass | Seeds reaching local algebra ≥ 90% (update) |
+| ---: | --- | ---: | ---: | --- |
+| 0.0003 | 6.2%, 6.2%, 5.5% | 0 | 0 | none |
+| 0.001 | 33.6%, 8.6%, 14.8% | 0 | 0 | none |
+| 0.003 | 86.7%, 93.8%, 87.5% | 1 (73,000) | 0 | 89,500; 26,500; 61,500 |
+| 0.01 | 88.3%, 89.1%, 94.5% | 1 (82,500) | 0 | 19,000; 75,500; 39,000 |
+
+For 0.003, the first-pass and algebra timings use the full trajectory, combining the section 1 trace with the resumed run; the best scores cover step 50,000 onward. No rate produced a sustained pass. 0.003 and 0.01 tied on first passes, and the tie-break (highest median best validation score, 89.1% against 87.5%) **selected 0.01**.
+
+### Confirmation (rate 0.01, fresh seeds, held-out test)
+
+| Seed | Worst-cell paired (test) | Local algebra (test) | Selected step | Trajectory |
+| ---: | ---: | ---: | ---: | --- |
+| 3 | 82.8% | 99.9% | 92,500 | Algebra ≥ 90% at 45,500; proofs still rising at 100k (validation 73%) |
+| 4 | 7.0% | 9.4% | 17,500 | Never left chance |
+| 5 | 7.8% | 9.4% | 13,500 | Never left chance |
+
+**Preregistered outcome: "any other mix — unstable".** The gate failed in 3 of 3 seeds, and algebra was acquired in 1 of 3. Neither the "fails the gate but learns algebra" nor the "fails both" outcome holds in all seeds. Read seed by seed:
+
+- **The original gap was not an optimization artifact** under the tested rates and horizon. No tuned width-16 run sustained a pass within 100,000 updates, more than twice the wide model's median 42,500 updates to its first pass. All three wide seeds learned the algebra by 13,000–22,000 updates.
+- **The dominant failure is never discovering the algebra.** Across the six seeds run at rate 0.01, four learned it and two stayed at chance for all 100,000 updates. Every narrow seed that learned the algebra reached a best validation proof accuracy of 86–95%, but none sustained a pass. No seed failed in the reverse order (proofs without algebra).
+- **Secondary (after selection; not used for any decision):** the sweep's seeds 0–2 at rate 0.01 scored 90.6%, 90.6% and 89.8% on test. Narrow runs that do escape the plateau get close to the gate within 100,000 updates.
+
+**What this establishes.** Under these training conditions there is a robust empirical difference in *acquisition*. The wide model escapes the chance plateau reliably and early. The narrow model escapes it unreliably and late, and has not converged to a sustained pass by 100,000 updates. Stage 9's witness controls show the narrow model can *execute* the proof when given the algebra. This does not establish an expressivity limit, and it does not rule out other optimizers, schedules or initializations.
+
+## Theta reconstruction feasibility (section 1c)
+
+Released `weightspacelabs/theta-200M` (revision `1ca50ef`, frozen) encoded and decoded each checkpoint with validated LAPE vectors. The decoded weights were loaded back into the original architecture. Scores are validation only; the held-out test suite was not used.
+
+| Checkpoint | Relative weight error | Cosine | Paired accuracy (original → rebuilt) | Local algebra (original → rebuilt) |
+| --- | ---: | ---: | --- | --- |
+| Width 48, seed 0, 4.3k updates (before) | 0.175 | 0.985 | 4.7% → 4.7% | 7.8% → 7.8% |
+| Width 48, seed 0, 8.7k (onset) | 0.176 | 0.984 | 26.6% → 18.8% | 47.6% → 34.0% |
+| Width 48, seed 0, 12.4k | 0.166 | 0.986 | 50.8% → 35.9% | 81.0% → 50.2% |
+| Width 48, seed 0, 17.5k | 0.158 | 0.987 | 70.3% → 52.3% | 95.2% → 70.8% |
+| Width 48, seed 0, 24.9k | 0.159 | 0.987 | 86.7% → 75.0% | 99.9% → 88.2% |
+| Width 48, seed 0, 35.3k | 0.150 | 0.989 | 60.2% → 53.9% | 66.9% → 52.4% |
+| Width 48, seeds 0/1/2, 50k (final) | 0.144–0.152 | 0.988–0.990 | 94.5/89.1/87.5% → 79.7/65.6/71.1% | 99.2/98.3/98.1% → 95.7/89.2/89.6% |
+| Width 16, seed 0, 50k (failed) | 0.127 | 0.997 | 7.0% → 7.0% | 7.8% → 7.8% |
+| Width 16, seeds 1/2, 50k (partial) | 0.120 / 0.096 | 0.997 | 77.3/56.2% → 64.1/46.1% | 92.4/79.3% → 73.6/59.4% |
+
+- **Feasible on CPU.** All 12 checkpoints round-tripped. Total CPU time was 52 s, with a mean encode wall time of 1.3 s (3 threads, while the sweep shared the machine). That puts Track B's 1,000 checkpoints at roughly 1 core-hour, not the 6 estimated earlier.
+- **Reconstruction preserves much of the learned function.** Rebuilt networks lose 6–24 points of paired accuracy and up to 31 points of local algebra; the loss is largest mid-acquisition. Per-tensor error is highest in the `algebra` and `deduction` heads, which raw-equation training never uses, and lowest in the propagation and proof layers.
+- **Not yet interpretable.** An equal-norm random perturbation control is needed to tell whether Theta's reconstruction errors damage function less than random errors would. That control was not preregistered and has not been run.
 
 ## Reproduce
 
@@ -49,6 +100,12 @@ Mean worst-cell paired accuracy is 47.6% at width 16 against 93.0% at width 48, 
 .venv/bin/python -m atlas.stage9.extended --conditions extended --widths 16 --workers 3 --tag width16
 ```
 
-Traces are in `runs/stage9_extended/width48.parquet` and `width16.parquet` (tracked). Checkpoints with optimizer state are in `runs/stage9_extended/checkpoints/` (untracked, checksummed in `RUNS_MANIFEST.sha256`).
+```sh
+.venv/bin/python -m atlas.stage9.extended --rates 0.0003 0.001 0.003 0.01 --updates 100000 --resume-from extended --widths 16 --seeds 0 1 2 --name sweep --tag sweep16
+.venv/bin/python -m atlas.stage9.extended --rates 0.01 --updates 100000 --widths 16 --seeds 3 4 5 --name confirm --tag confirm16
+PYTHONPATH=. runs/emergence/theta-env/bin/python -m atlas.thetabridge.reconstruct
+```
+
+Traces are in `runs/stage9_extended/{width48,width16,sweep16,confirm16}.parquet` and `runs/theta_feasibility/reconstruction.parquet` (tracked). Checkpoints with optimizer state are in `runs/stage9_extended/checkpoints/` (untracked, checksummed in `RUNS_MANIFEST.sha256`).
 
 **Deviation note.** The first run's writer kept only the columns present in the first row, which dropped `status`, `passed`, `depth` and `intervention`. No metric values were lost. The columns were restored deterministically: every run finished below its guard, `passed` follows from the gate, and per-cell rows are written in a fixed suite order. The writer was fixed before the width-16 run.
