@@ -239,6 +239,13 @@ The probe folds hold out whole (b, y) pairs. With random folds, intermediate qua
 
 **Exploratory only (never confirmatory):** whether emerging mechanisms are unusually sensitive to perturbation (the section 1c noise-control observation).
 
+**Corrections and implementation record (2026-12-11, before any confirmation data were analyzed).**
+- **Discovery count corrected.** The discovery data are **24 distinct runs in 7 conditions**, not 30 in 10. The `reproduce` runs are prefixes of the width-48 `extended` runs, and the 50k width-16 `extended` runs are the first half of the resumed `sweep-lr0.003` runs, so these are merged. 10 discovery runs reach Transition A and 5 reach B.
+- **Pipeline frozen.** `atlas/trackc/forecast.py` (models, metrics, within-condition evaluation, bootstrap) and `atlas/thetabridge/embed.py` (released and random-init Theta embeddings) are frozen by this commit, with `runs/trackc/frozen.json` holding the selected penalty and columns per target and feature set.
+- **Two bugs fixed while fitting on discovery data.** A set missing a feature family was being fitted anyway (F9 without Theta). PCA projections are now zero-padded to exactly 16 dimensions.
+- **Discovery cross-validation scores** are in `frozen.json`. They pool conditions, so they are exploratory and not the confirmatory metric.
+- **Embedding cost.** Discovery embeddings took about 2 CPU s per encoding (738 CPU s for 185 checkpoints × 2 encoders).
+
 ## 3. Track B: does Theta encode learning progress?
 
 **Hypothesis.** Theta's pretrained weight representations contain information about future generalization that simple statistics and known progress measures do not.
