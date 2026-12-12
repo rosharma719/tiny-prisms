@@ -235,6 +235,23 @@ The probe folds hold out whole (b, y) pairs. With random folds, intermediate qua
 - **Mechanistic features:** Fourier sparsity of the embeddings, plus restricted and excluded losses.
 - **Rule:** the same pipeline and success criterion as above, frozen in its own addendum before its confirmation runs. If the positive control fails, a *negative* affine result is reported as **inconclusive** (the pipeline may be at fault); a positive affine result still stands.
 
+**Positive-control addendum (2026-12-11; frozen by its commit, before its confirmation runs exist).** Implementation: `atlas/trackc/modadd.py`.
+
+| Element | Frozen choice |
+| --- | --- |
+| Task | (a + b) mod 59 over the full 59 × 59 table; a random train split per seed, with the rest held out |
+| Model | Shared 128-d embedding for a and b, concatenated, then a 256-unit ReLU layer and a 59-way readout. AdamW, rate 1e-3, betas (0.9, 0.98), weight decay 1.0, full batch, 20,000 steps |
+| Event | Grokking: the first evaluation (every 100 steps) from which held-out accuracy stays ≥ 95% through step 20,000 |
+| Calibration | Seed-to-seed variation exists at fixed settings: train fraction 0.32 grokked in 1 of 6 seeds within 20k steps; 0.35 grokked at 12.4k–15.6k; 0.38 at 9.0k–12.3k. About 45 CPU s per run |
+| Discovery | Train fractions 0.32, 0.35, 0.38 and 0.45 × seeds 0–5 (24 runs), used for fitting and penalty selection |
+| Confirmation | **M1:** fraction 0.33, seeds 100–123 (escape uncertain). **M2:** fraction 0.36, seeds 200–223 (timing varies) |
+| Prediction steps | 2,000, 4,000, 6,000, 8,000, 10,000 and 12,000, among runs not yet grokked |
+| Feature sets | F0–F7 as in Track C, adapted to this model. F0 is step, train fraction and decay. F4 uses train and held-out accuracy (the held-out accuracy in the trace is the behavioral progress signal). **F6** is Fourier sparsity of the embedding (top-6 frequency power share and spectral entropy), plus restricted and excluded training losses using the top-6 embedding frequencies ([Nanda et al. 2023](https://arxiv.org/abs/2301.05217)) |
+| Models and metrics | Identical to Track C: logistic regression for T1, the discrete-time hazard model for T2, the same penalty grid and grouped CV on discovery, and run-level bootstrap |
+| Positive-control criterion | T2 integrated Brier score **within M2**: the best of F6 and F7 is ≥ 20% lower than the best of F0–F5. T1 AUROC within M1 is secondary |
+
+If the positive control fails, a negative affine Track C result is reported as inconclusive, as stated above. Theta is not used in the positive control.
+
 **Budget.** Confirmation runs ≈ 7.8 core-hours; positive control ≤ 2; features and analysis < 0.5. Total ≤ 12. Theta encoding of the Track B prediction checkpoints counts against Track B's 6 core-hours: about 800 checkpoints at about 4 CPU s each (≈ 1 core-hour), within its initial cap of 1,000.
 
 **Exploratory only (never confirmatory):** whether emerging mechanisms are unusually sensitive to perturbation (the section 1c noise-control observation).
