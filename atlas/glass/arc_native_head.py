@@ -116,7 +116,7 @@ def rank_rows(cases, runs, ids, edges, lengths):
 class NativeCursor:
     """Step the original cached donor and expose the actual logical loop exits."""
 
-    def __init__(self, model, attempts, device, cap):
+    def __init__(self, model, attempts, device, cap, capture=True):
         from common import END_PAIR_TOKEN_ID
         from evaluate import BatchGridState, _prefill_prompts
 
@@ -124,6 +124,7 @@ class NativeCursor:
         self.device = device
         self.stop = END_PAIR_TOKEN_ID
         self.steps = 0
+        self.capture = capture
         self.exits = {}
         self.prefill = self.observe(
             _prefill_prompts,
@@ -143,6 +144,8 @@ class NativeCursor:
         self.logits = self.prefill.outputs["logits"][:, -1]
 
     def observe(self, forward, *args, **kwargs):
+        if not self.capture:
+            return forward(*args, **kwargs)
         emit = self.model._loop_output
 
         def tap(hidden, state, logical):
@@ -152,7 +155,13 @@ class NativeCursor:
                 self.exits[step] = hidden[:, -1].clone()
             return hidden, state
 
-        with patch.object(self.model, "_loop_output", side_effect=tap):
+        def read_coda(_module, args):
+            self.post_coda = args[0][:, -1].clone()
+
+        with (
+            patch.object(self.model, "_loop_output", side_effect=tap),
+            self.model.lm_head.register_forward_pre_hook(read_coda),
+        ):
             return forward(*args, **kwargs)
 
     def advance(self, tokens):

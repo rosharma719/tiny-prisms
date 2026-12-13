@@ -297,3 +297,33 @@ def test_arc_oracle_shape_constraint_forces_syntax_but_leaves_all_colors_legal()
     assert torch.where(torch.isfinite(second[1]))[0].tolist() == [10]
     assert read_grid("[[0,1],[2,3]]", json_format=True) == [[0, 1], [2, 3]]
     assert read_grid("[[true]]", json_format=True) is None
+
+
+def test_arc_phase_cache_maps_physical_blocks_and_preserves_the_coda():
+    from atlas.glass.arc_recurrence_phase import cache_route
+
+    shallow = [0, 1, 2, 3]
+    deep = [0, 1, 2, 1, 2, 3]
+    assert cache_route(deep, shallow) == [0, 1, 2, 5]
+    assert cache_route(shallow, deep) == [0, 1, 2, 1, 2, 3]
+    assert cache_route(deep, deep) == list(range(len(deep)))
+
+
+def test_dynamic_graft_refresh_counts_only_colors_and_scores_recovery_suffix():
+    import torch
+
+    from atlas.glass.arc_dynamic_graft import (
+        events,
+        refresh_indices,
+        scores_for,
+        unpack_colors,
+    )
+    from atlas.glass.arc_graft_data import Case
+
+    assert refresh_indices(events((2, 3))) == [0, 0, 0, 0, 5, 5]
+    tokens = [torch.tensor([4, 7]), torch.tensor([8, 0]), torch.tensor([7, 0])]
+    assert unpack_colors(tokens, [(1, 3), (1, 1)]) == [[[4, 8, 7]], [[7]]]
+    case = Case("one", "one", "fixture", {"test": [{"output": [[4, 8, 7]]}]})
+    row = scores_for([case], [[[0, 8, 7]]], recovery=True)[0]
+    assert row["first_error"] and row["exact"] and row["cell_correct"] == 2
+    assert not scores_for([case], [[[0, 8]]], recovery=True)[0]["exact"]
