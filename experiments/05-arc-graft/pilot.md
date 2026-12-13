@@ -1,6 +1,6 @@
 # ARC-to-LLM graft — First local sprint
 
-This is the first engineering and capability screen for the [ARC-to-language evaluation protocol](protocol.md). It tests the released 99.8M-parameter Looped mdlARC and a frozen Qwen3-0.6B decoder using the published Latent Recurrent Thoughts embedding prefix interface.
+This is the first engineering and capability screen for the [ARC-to-language evaluation protocol](protocol.md). It tests the released 99.8M-parameter Looped mdlARC and a frozen Qwen3-0.6B decoder using the published Latent Recurrent Thoughts embedding prefix interface. The [follow-up representation and decoding audit](representation-audit.md) tests alternatives to pooling and supplies Qwen with the correct grid as an output control.
 
 ## Exposure and split audit
 

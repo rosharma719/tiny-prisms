@@ -240,3 +240,38 @@ def test_arc_graft_serialization_hides_the_answer_and_validates_exact_grids():
     assert parse_grid(grid_text(task["test"][0]["output"]) + ";") == [[9, 8], [7, 6]]
     assert parse_grid("98|7;") is None
     assert parse_grid("98|76; extra") is None
+
+
+def test_arc_representation_preserves_pilot_pooling_and_uses_other_families_for_shuffles():
+    import torch
+
+    from atlas.glass.arc_graft_data import Case
+    from atlas.glass.arc_representation import native_task, pooled, shuffled_cases
+
+    task = {"train": [], "test": [{"input": [[3]], "output": [[7]]}]}
+    a = Case("a:0", "a", "screened", task)
+    b = Case("b:0", "b", "screened", task)
+    assert native_task(a)["test"] == [{"input": [[3]]}]
+    assert native_task(a, [[4]])["test"] == [{"input": [[3]], "output": [[4]]}]
+    assert shuffled_cases([a, b]) == {a.id: b.id, b.id: a.id}
+    slots = torch.tensor([[[2.0], [6.0]], [[1.0], [3.0]]], dtype=torch.bfloat16)
+    torch.testing.assert_close(pooled(slots), torch.tensor([[5.0], [2.5]]))
+
+
+def test_arc_aligned_readout_uses_the_previous_native_position_before_each_color():
+    import torch
+
+    from atlas.glass.arc_graft_data import Case
+    from atlas.glass.arc_representation import emitted_cell_states
+
+    case = Case("example", "example", "screened", {})
+    vectors = torch.eye(6)
+    cache = {
+        "generated": {case.id: vectors[None, 1:]},
+        "trained": {case.id: (vectors[None, :1], 0)},
+    }
+    answers = {case.id: [[7, 5], [3, 1]]}
+    before, _ = emitted_cell_states(cache, answers, case, loop=0, before=True)
+    after, _ = emitted_cell_states(cache, answers, case, loop=0, before=False)
+    torch.testing.assert_close(before, vectors[[0, 1, 3, 4]])
+    torch.testing.assert_close(after, vectors[[1, 2, 4, 5]])

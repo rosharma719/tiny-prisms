@@ -1,10 +1,19 @@
 # ARC-to-language graft — Evaluation protocol
 
-**Status:** The local [interface pilot](pilot.md) is complete. The held-out ARC-AGI-2 capability comparison remains open.
+**Status:** The local [interface pilot](pilot.md) and [representation audit](representation-audit.md) are complete. The held-out ARC-AGI-2 capability comparison remains open.
 
 ## Question
 
 Can a pretrained language model solve unfamiliar ARC tasks by reading the internal trajectory of an independently trained ARC specialist? The primary endpoint is exact full-grid accuracy. A separate experiment would test whether any gain transfers to language-native reasoning without rendering the questions as grids.
+
+## Integration milestones
+
+1. Delegate through the specialist's textual answer. The first pilot implemented this control.
+2. Give the recipient access to frozen specialist states. The first pilot verified the wiring.
+3. Recover and use structured specialist state. The representation audit compares recoverability before projection and exact generation after projection.
+4. Supply recipient-generated representations to the specialist and check whether its native output remains competent.
+5. Invoke the specialist repeatedly under recipient control during reasoning.
+6. Test reuse on language-native abstraction with a separately defined verifier and no grid-conversion requirement.
 
 ## Models and comparisons
 
