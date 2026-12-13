@@ -275,3 +275,25 @@ def test_arc_aligned_readout_uses_the_previous_native_position_before_each_color
     after, _ = emitted_cell_states(cache, answers, case, loop=0, before=False)
     torch.testing.assert_close(before, vectors[[0, 1, 3, 4]])
     torch.testing.assert_close(after, vectors[[1, 2, 4, 5]])
+
+
+def test_arc_oracle_shape_constraint_forces_syntax_but_leaves_all_colors_legal():
+    from types import SimpleNamespace
+
+    import torch
+
+    from atlas.glass.arc_oracle_v2 import ShapeConstraint, read_grid
+
+    alphabet = {str(i): i for i in range(10)} | {"|": 10, ";": 11}
+    tok = SimpleNamespace(encode=lambda text, **_: [alphabet[text]])
+    decoder = SimpleNamespace(device=torch.device("cpu"), eos_id=12, tok=tok)
+    constraint = ShapeConstraint([(2, 2), (2, 1)], 3, decoder)
+    scores = torch.arange(26, dtype=torch.float).reshape(2, 13)
+    first = constraint(torch.zeros(2, 3, dtype=torch.long), scores)
+    torch.testing.assert_close(first[:, :10], scores[:, :10])
+    assert not torch.isfinite(first[:, 10:]).any()
+    second = constraint(torch.zeros(2, 4, dtype=torch.long), scores)
+    assert torch.isfinite(second[0, :10]).all()
+    assert torch.where(torch.isfinite(second[1]))[0].tolist() == [10]
+    assert read_grid("[[0,1],[2,3]]", json_format=True) == [[0, 1], [2, 3]]
+    assert read_grid("[[true]]", json_format=True) is None

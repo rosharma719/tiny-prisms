@@ -10,9 +10,9 @@ Can a pretrained language model solve unfamiliar ARC tasks by reading the intern
 
 1. Delegate through the specialist's textual answer. The first pilot implemented this control.
 2. Give the recipient access to frozen specialist states. The first pilot verified the wiring.
-3. Recover and use structured specialist state. The representation audit compares recoverability before projection and exact generation after projection.
-4. Supply recipient-generated representations to the specialist and check whether its native output remains competent.
-5. Invoke the specialist repeatedly under recipient control during reasoning.
+3. Recover and use structured specialist state. The representation audit compares recoverability before projection and exact generation after projection. The [native decoding audit](native-decoding-audit.md) checks the original readout and establishes a scheduled donor-side continuation interface.
+4. Give the recipient access to the specialist's evolving native state at fixed output steps. Compare static, dynamic, and different-puzzle states at equal donor compute.
+5. Supply recipient-generated representations to the specialist and test repeated recipient-controlled invocation while measuring native competence.
 6. Test reuse on language-native abstraction with a separately defined verifier and no grid-conversion requirement.
 
 ## Models and comparisons
@@ -26,6 +26,8 @@ The pilot paired the released 99.8M-parameter Looped mdlARC checkpoint with Qwen
 | Direct LoRA, answer distillation, and trace distillation | Measure conventional acquisition on matched fitting cases and recipient update budgets |
 | Randomized recurrent core and newly trained LRT module | Control for a frozen architecture with the same interface and for learning a new recurrent module |
 | Pretrained graft, with and without matched-view initialization | Measure the contribution of the pretrained recurrent state and the effect of alignment |
+
+The [native decoding audit](native-decoding-audit.md) separates grid-color generation from syntax and shape prediction. For dynamic graft comparisons, freeze the output contract before fitting. When using supplied dimensions, report them as an oracle condition. An autonomous ARC result requires the recipient's own grid dimensions. Match donor prefill and token steps across the static, dynamic, and shuffled controls, with a learned constant prefix to measure generic soft prompting.
 
 The most direct comparison isolates the weights of the recurrent core by sharing its architecture, input, and interface with the randomized arm. The pilot matched target examples and update counts across fitted conditions. A confirmatory run would also measure calibration, donor preprocessing, recipient fitting, and live inference costs separately, including which costs are amortized.
 

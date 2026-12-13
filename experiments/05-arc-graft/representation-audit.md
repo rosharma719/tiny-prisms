@@ -1,6 +1,6 @@
 # ARC representation and decoding audit
 
-The first graft compressed the entire query span to one vector at each of four native recurrent exits. This audit tests which grid information can be read from those vectors, which can be read from ordered token states, and whether frozen Qwen can turn either representation into an exact grid. It reuses the [first pilot](pilot.md) and its frozen family split. [Experiment runner](../../atlas/glass/arc_representation.py)
+The first graft compressed the entire query span to one vector at each of four native recurrent exits. This audit tests which grid information can be read from those vectors, which can be read from ordered token states, and whether frozen Qwen can turn either representation into an exact grid. It reuses the [first pilot](pilot.md) and its frozen family split. The [native decoding follow-up](native-decoding-audit.md) tests a controlled output format and reconstructs the donor's own readout. [Experiment runner](../../atlas/glass/arc_representation.py)
 
 ## Design
 

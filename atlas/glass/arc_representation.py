@@ -247,27 +247,34 @@ def label_cells(grids, shape):
 
 
 def train_readout(fit, features, steps):
+    return next(readout_checkpoints(fit, features, (steps,)))[1]
+
+
+def readout_checkpoints(fit, features, checkpoints, width=64):
     torch.manual_seed(SEED)
-    model = GridReadout(features[fit[0].id][0].size(-1))
+    model = GridReadout(features[fit[0].id][0].size(-1), width)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001)
     labels = {c.id: torch.tensor(gold(c)) for c in fit}
     rng = random.Random(SEED)
-    for _ in range(steps):
+    for step in range(1, max(checkpoints) + 1):
         group = rng.sample(fit, min(len(fit), 4))
         grids = [labels[c.id] for c in group]
         dims = torch.tensor([list(g.shape) for g in grids])
-        height, width = dims.max(dim=0).values.tolist()
+        height, grid_width = dims.max(dim=0).values.tolist()
         memory, mask = model.encode([features[c.id] for c in group])
         dim_logits = model.dimensions(memory, mask)
-        cell_logits = model.colors(memory, mask, height, width)
+        cell_logits = model.colors(memory, mask, height, grid_width)
         loss = F.cross_entropy(dim_logits.flatten(0, 1), dims.flatten() - 1)
         loss += F.cross_entropy(
-            cell_logits.flatten(0, 2), label_cells(grids, (height, width)).flatten()
+            cell_logits.flatten(0, 2),
+            label_cells(grids, (height, grid_width)).flatten(),
         )
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
-    return model.eval()
+        if step in checkpoints:
+            yield step, model.eval()
+            model.train()
 
 
 @torch.no_grad()
@@ -394,6 +401,52 @@ def position_probes(cache, fit, test, steps):
     save_ledger(OUT / "arc-representation-position-probes.json", report)
 
 
+def capacity_curves(cache, fit, test):
+    """Assess fitting capacity separately from transfer across puzzle families."""
+    arms = [
+        ("pooled", 64),
+        ("pooled", 128),
+        ("full", 64),
+        ("full", 128),
+        ("generated", 128),
+    ]
+    checkpoints = (128, 384)
+    report = {"arms": {}, "checkpoints": checkpoints, "seed": SEED}
+    for mode, width in arms:
+        fit_cases, test_cases = (
+            (
+                [c for c in fit if c.id in cache[mode]],
+                [c for c in test if c.id in cache[mode]],
+            )
+            if mode == "generated"
+            else (fit, test)
+        )
+        features = {
+            c.id: probe_features(cache, mode, c) for c in fit_cases + test_cases
+        }
+        name = f"{mode}-{width}"
+        report["arms"][name] = []
+        for steps, model in readout_checkpoints(
+            fit_cases, features, checkpoints, width
+        ):
+            row = {
+                "steps": steps,
+                "fit": score_readout(model, fit_cases, features),
+                "test": score_readout(model, test_cases, features),
+                "trainable": sum(p.numel() for p in model.parameters()),
+            }
+            print(
+                "capacity",
+                name,
+                steps,
+                sum(x["exact"] for x in row["fit"]),
+                sum(x["exact"] for x in row["test"]),
+                flush=True,
+            )
+            report["arms"][name].append(row)
+            save_ledger(OUT / "arc-native-capacity.json", report)
+
+
 def emitted_cell_states(cache, answers, case, loop, before):
     grid = torch.tensor(answers[case.id])
     height, width = grid.shape
@@ -477,6 +530,10 @@ class Resampler(nn.Module):
 
 
 def latent_support(module, mode, cache, ids, device):
+    if mode == "constant":
+        return (
+            module(cache["constant"].to(device)).unsqueeze(0).expand(len(ids), -1, -1)
+        )
     rows = []
     source = "random" if mode == "random-spatial" else "trained"
     for key in ids:
@@ -511,7 +568,18 @@ def qwen_grafts(cache, fit, test, device, args):
         "arms": {},
     }
     suffix = "-bfloat16" if decoder.embed_weight().dtype == torch.bfloat16 else ""
-    path = OUT / f"arc-representation-qwen{suffix}.json"
+    path = OUT / (
+        f"arc-procedure-constant-prefix{suffix}.json"
+        if args.mode == "constant-prefix"
+        else f"arc-representation-qwen{suffix}.json"
+    )
+    if args.mode == "constant-prefix":
+        # Identical trainable projector to the spatial arm, with a fixed input
+        # that supplies slot identities and carries no puzzle or donor information.
+        width = next(iter(cache["trained"].values()))[0].size(-1)
+        cache["constant"] = torch.randn(
+            32, width, generator=torch.Generator().manual_seed(SEED)
+        )
     if args.resume and path.exists():
         old = json.loads(path.read_text())
         if any(old.get(key) != value for key, value in report.items() if key != "arms"):
@@ -596,6 +664,8 @@ def main():
             "extract",
             "probe",
             "probe-positions",
+            "capacity",
+            "constant-prefix",
             "aligned-cells",
             "oracle",
             "qwen",
@@ -614,7 +684,7 @@ def main():
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     if args.float32 is None:
-        args.float32 = args.mode == "qwen"
+        args.float32 = args.mode in ("qwen", "constant-prefix")
     if min(args.cap, args.probe_steps, args.qwen_steps) < 1:
         parser.error("Use positive update and token budgets")
     torch.set_num_threads(3)
@@ -631,10 +701,14 @@ def main():
             readout(states, fit, test, args.probe_steps)
         elif args.mode == "probe-positions":
             position_probes(states, fit, test, args.probe_steps)
+        elif args.mode == "capacity":
+            capacity_curves(states, fit, test)
         elif args.mode == "aligned-cells":
             aligned_cells(states, fit, test)
         else:
             pilot_fit, pilot_test = laptop_panel(fit, test)
+            if args.mode == "constant-prefix":
+                args.qwen_arms = ("constant",)
             qwen_grafts(states, pilot_fit, pilot_test, device, args)
 
 
