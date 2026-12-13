@@ -1,0 +1,40 @@
+{
+  "git": {
+    "platonic-reasoning": {
+      "url": "https://github.com/galilai-group/platonic-reasoning",
+      "revision": "214d2d8e9025b4cea17d89783381f972a8bfdb9d"
+    },
+    "marc": {
+      "url": "https://github.com/ekinakyurek/marc",
+      "revision": "95b334872d435d5639135b32039577e2853a706b"
+    },
+    "mib": {
+      "url": "https://github.com/aaronmueller/MIB",
+      "revision": "b69dabe9899251d4a8fe90789afa4d655afc84c7"
+    }
+  },
+  "hub": {
+    "platonic-physics": {
+      "repo_id": "galilai-group/platonic-reasoner-physics",
+      "revision": "341970240d2d6318598bb3b99648af5d8bdabfee",
+      "allow_patterns": ["config.json", "corpus/*", "maps/*", "jepa/*", "LICENSE", "README.md"]
+    },
+    "platonic-demo": {
+      "repo_id": "galilai-group/platonic-reasoning",
+      "repo_type": "space",
+      "revision": "40d5f4923bd76207c6b4686ee5315a9acecfbea8",
+      "allow_patterns": ["assets/walrus_features.safetensors", "assets/runs.json", "assets/reasoner/*", "README.md"]
+    },
+    "qwen2.5-1.5b": {
+      "repo_id": "Qwen/Qwen2.5-1.5B",
+      "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "allow_patterns": ["config.json", "model.safetensors", "tokenizer*.json", "vocab.json", "merges.txt", "LICENSE"]
+    },
+    "mib-arithmetic": {
+      "repo_id": "mib-bench/arithmetic_addition",
+      "repo_type": "dataset",
+      "revision": "d56d68b7b1d8f9c7e9a262ec1f89331ed52c7516",
+      "allow_patterns": ["test.jsonl"]
+    }
+  }
+}

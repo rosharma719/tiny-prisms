@@ -1,0 +1,547 @@
+{
+  "upstreams": {
+    "mvakde/mdlARC": {
+      "revision": "79fc7bbd8fb7cc109cc9326cb5601b436a94cc75",
+      "license": "MIT-0",
+      "url": "https://github.com/mvakde/mdlARC",
+      "directory": "mdlarc"
+    },
+    "SamsungSAILMontreal/TinyRecursiveModels": {
+      "revision": "c01103738605ba39d1430519b1ee0c62f4c707f8",
+      "license": "MIT",
+      "url": "https://github.com/SamsungSAILMontreal/TinyRecursiveModels",
+      "directory": "trm"
+    },
+    "victorvikram/ConceptARC": {
+      "revision": "0e67da6af879e4bad3d7cd3c196e8d551b445725",
+      "license": "MIT",
+      "url": "https://github.com/victorvikram/ConceptARC",
+      "directory": "conceptarc"
+    },
+    "michaelhodel/re-arc": {
+      "revision": "e5b7f1d06362a76f9d3b8c25154ff1fafca897ce",
+      "license": "MIT",
+      "url": "https://github.com/michaelhodel/re-arc",
+      "directory": "re-arc"
+    },
+    "arcprize/ARC-AGI-2": {
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "license": "Apache-2.0",
+      "url": "https://github.com/arcprize/ARC-AGI-2",
+      "directory": "arc-agi-2"
+    },
+    "Omega-Reasoning/ARC-Task-Generators-Inventory": {
+      "revision": "a614132ff5b2cb3628063d541e7cbd74a2cd2edb",
+      "license": "Apache-2.0",
+      "url": "https://github.com/Omega-Reasoning/ARC-Task-Generators-Inventory",
+      "directory": "arc-tgi"
+    },
+    "facebookresearch/productive_concept_learning": {
+      "revision": "d00a3b85215bff0686ad3f834d50c8eae374f06a",
+      "license": "NOASSERTION",
+      "url": "https://github.com/facebookresearch/productive_concept_learning"
+    },
+    "brendenlake/MLC": {
+      "revision": "34837ccb06c855bb29558ad99bb1cef70debd559",
+      "license": null,
+      "url": "https://github.com/brendenlake/MLC",
+      "directory": "mlc"
+    },
+    "brendenlake/MLC-ML": {
+      "revision": "47cff08c9b401a23d36afbfbffd20be9335ccf45",
+      "license": "MIT",
+      "url": "https://github.com/brendenlake/MLC-ML",
+      "directory": "mlc-ml"
+    },
+    "WellyZhang/ACRE": {
+      "revision": "a758966964f694bf6ccbc755b3ef0e73c0e959d0",
+      "license": "GPL-3.0",
+      "url": "https://github.com/WellyZhang/ACRE"
+    },
+    "zlshinnick/procedural-pretraining": {
+      "revision": "e97ffe3c30deb97d73160fe8a7c5da18024d0e8d",
+      "license": null,
+      "url": "https://github.com/zlshinnick/procedural-pretraining",
+      "directory": "procedural-pretraining"
+    },
+    "mcleish7/retrofitting-recurrence": {
+      "revision": "e21042a6f4708b9f1ad2ca1f767948debe5a9289",
+      "license": "Apache-2.0",
+      "url": "https://github.com/mcleish7/retrofitting-recurrence"
+    },
+    "vsubramaniam851/net-convert": {
+      "revision": "9e7e8d0f2f4ba9e28ed05c2872c86a85e3524bb7",
+      "license": null,
+      "url": "https://github.com/vsubramaniam851/net-convert"
+    },
+    "tttyuntian/abstract_reasoner_llm": {
+      "revision": "9d06f416480ceeb7e82dbee3db6f36ba5c0c2611",
+      "license": null,
+      "url": "https://github.com/tttyuntian/abstract_reasoner_llm"
+    },
+    "weightspacelabs/theta": {
+      "revision": "c9470aa79ac184383f16e84f5997c61d884c8668",
+      "license": "MIT",
+      "url": "https://github.com/weightspacelabs/theta"
+    },
+    "EleutherAI/lm-evaluation-harness": {
+      "revision": "f50cdef2834b9df0abc6cf3fdc1f52a5987aaad6",
+      "license": "MIT",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+    },
+    "open-thought/reasoning-gym": {
+      "revision": "1ac2f636792062624fcaa3a65dcf03772f79ca33",
+      "license": "Apache-2.0",
+      "url": "https://github.com/open-thought/reasoning-gym",
+      "directory": "reasoning-gym"
+    }
+  },
+  "assets": {
+    "arcprize/trm_arc_prize_verification": {
+      "url": "https://huggingface.co/arcprize/trm_arc_prize_verification",
+      "revision": "55ced5dd59de74c52f53d47aa2898232b5a15b7a",
+      "license": "mit",
+      "files": [
+        {
+          "name": "arc_v2_public/step_723914",
+          "bytes": 2467988810,
+          "sha256": "8d7036b97e7ea38c7dd29d01216bfcfc4e212af3024d5233fe40dd3059e8f4a9",
+          "local": "trm/arc_v2_public/step_723914"
+        }
+      ]
+    },
+    "HuggingFaceTB/SmolLM2-135M": {
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 704,
+          "git_blob_sha1": "ccf3dac2f33905d152adbdf3886b5e38a4eb7579",
+          "local": "smollm2/config.json"
+        },
+        {
+          "name": "generation_config.json",
+          "bytes": 111,
+          "git_blob_sha1": "0fce861c328ff24830f3037d91ce773254447bf7",
+          "local": "smollm2/generation_config.json"
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 269060552,
+          "sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+          "local": "smollm2/model.safetensors"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "bytes": 831,
+          "git_blob_sha1": "f6652f246cb895ca1edfb16d10b57917b266e335",
+          "local": "smollm2/special_tokens_map.json"
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 2104556,
+          "git_blob_sha1": "f922b1797f0c88e71addc8393787831f2477a4bd",
+          "local": "smollm2/tokenizer.json"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 3658,
+          "git_blob_sha1": "d45192775d58298087a1fedf5967fe5b63b091ab",
+          "local": "smollm2/tokenizer_config.json"
+        }
+      ]
+    },
+    "weightspacelabs/theta-200M": {
+      "url": "https://huggingface.co/weightspacelabs/theta-200M",
+      "revision": "1ca50ef01360affdefa2f704371f9d51ba7291d8",
+      "license": "mit",
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 110,
+          "git_blob_sha1": "a5a00ead028911ec40ba437cd33180bb1a2a56eb",
+          "local": "theta/config.json"
+        },
+        {
+          "name": "model/config.json",
+          "bytes": 41,
+          "git_blob_sha1": "deb6d941b7fba6994212f0d7f7d4b8f5ece7cd99",
+          "local": "theta/model/config.json"
+        },
+        {
+          "name": "model/model.safetensors",
+          "bytes": 864820232,
+          "sha256": "b0cf54a408762e83673edb3308c3c2f752a840911eecf8090d5d78cdd1c12bbc",
+          "local": "theta/model/model.safetensors"
+        },
+        {
+          "name": "preprocessing/lape.safetensors",
+          "bytes": 1628102752,
+          "sha256": "cec11468762c75ee42fb50ecc1a275e3705b546671613ec472113d44dc173178"
+        },
+        {
+          "name": "preprocessing/lape_config.json",
+          "bytes": 440,
+          "git_blob_sha1": "13c041a9b8cd78ae407bbc4f8881c2e3631f17eb",
+          "local": "theta/preprocessing/lape_config.json"
+        }
+      ]
+    },
+    "Qwen/Qwen2.5-0.5B": {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 681,
+          "local": "qwen-calibration/config.json",
+          "git_blob_sha1": "141506237b9022c4ab3e01734cfafb9310b57d2d"
+        },
+        {
+          "name": "generation_config.json",
+          "bytes": 138,
+          "local": "qwen-calibration/generation_config.json",
+          "git_blob_sha1": "cbbb3133034e192527e5321b4c679154e4819ab8"
+        },
+        {
+          "name": "merges.txt",
+          "bytes": 1671839,
+          "local": "qwen-calibration/merges.txt",
+          "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 988097824,
+          "local": "qwen-calibration/model.safetensors",
+          "sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 7031645,
+          "local": "qwen-calibration/tokenizer.json",
+          "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 7228,
+          "local": "qwen-calibration/tokenizer_config.json",
+          "git_blob_sha1": "ba7e4c5637b9732dadcd66286ce48334e8b31e9e"
+        },
+        {
+          "name": "vocab.json",
+          "bytes": 2776833,
+          "local": "qwen-calibration/vocab.json",
+          "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569"
+        }
+      ]
+    },
+    "Qwen/Qwen2.5-0.5B-Instruct": {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 988097824,
+          "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+        }
+      ]
+    },
+    "Qwen/Qwen2.5-1.5B": {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B",
+      "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 3087467144,
+          "sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+        }
+      ]
+    },
+    "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T": {
+      "url": "https://huggingface.co/TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+      "revision": "59f6f375b26bde864a6ca194a9a3044570490064",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 4400216536,
+          "sha256": "9dc1c1a8c6b29e153dea7aaf2ed6c4d242163489add0e7c14c23889745437be4"
+        }
+      ]
+    },
+    "smcleish/Recurrent-TinyLlama-3T-untrained": {
+      "url": "https://huggingface.co/smcleish/Recurrent-TinyLlama-3T-untrained",
+      "revision": "ea609c7ec280df02d30824ed48369449afaf90c4",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 3376696344,
+          "sha256": "933c020d2992d81daa1f159af7a9185c95f4297c0ca0238d46da246ea4834db5"
+        }
+      ]
+    },
+    "smcleish/Recurrent-TinyLlama-3T-train-recurrence-8": {
+      "url": "https://huggingface.co/smcleish/Recurrent-TinyLlama-3T-train-recurrence-8",
+      "revision": "e0f417091c82756b6e66f54412d973fd9b742e9f",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 3376696344,
+          "sha256": "6a6b55cedeb2aeaed1bec0dba25485637cb55a63b933605f47e72fa4e4b6e815",
+          "local": "recurrent-tinyllama/model.safetensors"
+        },
+        {
+          "name": "config.json",
+          "local": "recurrent-tinyllama/config.json",
+          "bytes": 1553,
+          "sha256": "dae2a48f81fa105439570820aab3fe2d0c1b2df2f2ddbe7743da4dd6f335a730"
+        },
+        {
+          "name": "generation_config.json",
+          "local": "recurrent-tinyllama/generation_config.json",
+          "bytes": 144,
+          "sha256": "02e83a2b5fec4d5694357b6afcc546e96927722d845951cb8342717a419290f2"
+        },
+        {
+          "name": "raven_config_minimal.py",
+          "local": "recurrent-tinyllama/raven_config_minimal.py",
+          "bytes": 3913,
+          "sha256": "36a39939e76dc9e8f7563187c6498e012ca7f64a3d86b32ff1daa7f4c41a4278"
+        },
+        {
+          "name": "raven_modeling_minimal.py",
+          "local": "recurrent-tinyllama/raven_modeling_minimal.py",
+          "bytes": 73802,
+          "sha256": "4f7a86e9b4ce9e7331ac36f7a160d5b2f77a21da3e415fd1acfbea9503beaaab"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "local": "recurrent-tinyllama/special_tokens_map.json",
+          "bytes": 414,
+          "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0"
+        },
+        {
+          "name": "tokenizer.json",
+          "local": "recurrent-tinyllama/tokenizer.json",
+          "bytes": 3619016,
+          "sha256": "c88bda6bdd84543eadebdf4bd2ec325ae43b71a3ff1fead6a766562c00b29bd8"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "local": "recurrent-tinyllama/tokenizer_config.json",
+          "bytes": 976,
+          "sha256": "d758788ccaf45a68e32d8efe3ec554d3d59a94ea5a6df5e84a75fbe653c019bf"
+        }
+      ]
+    },
+    "smcleish/Recurrent-TinyLlama-3T-train-recurrence-16": {
+      "url": "https://huggingface.co/smcleish/Recurrent-TinyLlama-3T-train-recurrence-16",
+      "revision": "f305026af708aaa73695179bfaf856fd15ba287f",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 3376696344,
+          "sha256": "601f7d2917135726bf2dbf45f467daf12a6f8f4a868cb3aa66ee933b01fe5181"
+        }
+      ]
+    },
+    "weightspacelabs/theta-embeddings": {
+      "url": "https://huggingface.co/datasets/weightspacelabs/theta-embeddings",
+      "revision": "63b277bd5efa1ccb8f87e362c76e59667d74b70d",
+      "license": "mit",
+      "files": [
+        {
+          "name": "theta-200M/population.parquet",
+          "bytes": 24887161,
+          "sha256": "24aadaaf8aa2603dd56f5b01d0825d96ac303ca1848fb2def62e52ed08f41d7e"
+        }
+      ]
+    },
+    "mvakde/mdlARC": {
+      "url": "https://github.com/mvakde/mdlARC/releases/tag/v3.1-nov2026",
+      "revision": "v3.1-nov2026",
+      "license": "MIT-0 (weights, generators); CC0-1.0 (puzzles)",
+      "files": [
+        {
+          "name": "arc2-family-full-counts-v1-20261024-r1.zip",
+          "bytes": 181720007,
+          "sha256": "51d8450883db3467d738b5dbebcd60a763e55fac91335b0afcf0d91f79a3a809",
+          "local": "mdlarc/arc2-family-full-counts-v1-20261024-r1.zip",
+          "download": "https://github.com/mvakde/mdlARC/releases/download/v3.1-nov2026/arc2-family-full-counts-v1-20261024-r1.zip"
+        },
+        {
+          "name": "mdlarc-d1024-e440.pt",
+          "bytes": 910480739,
+          "sha256": "328f80bc60ba8105455fdd5f0eed921afdbfb22a84880d63e250b75dc3a38cfc",
+          "local": "mdlarc/mdlarc-d1024-e440.pt",
+          "download": "https://github.com/mvakde/mdlARC/releases/download/v3.1-nov2026/mdlarc-d1024-e440.pt"
+        },
+        {
+          "name": "mdlarc-generators-v3.1.zip",
+          "bytes": 40996904,
+          "sha256": "5e3ecd55f98c5b5b77b90990104f9943c0706df3e8251cbffe8c5035d03eba99",
+          "local": "mdlarc/mdlarc-generators-v3.1.zip",
+          "download": "https://github.com/mvakde/mdlARC/releases/download/v3.1-nov2026/mdlarc-generators-v3.1.zip"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 289,
+          "sha256": "0b7ebac6bade85be8c024f49ae718ea8187bcbfc074f0a4ace44acf03added5d",
+          "local": "mdlarc/SHA256SUMS",
+          "download": "https://github.com/mvakde/mdlARC/releases/download/v3.1-nov2026/SHA256SUMS"
+        }
+      ]
+    },
+    "Qwen/Qwen3-Embedding-8B-GGUF": {
+      "url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B-GGUF",
+      "revision": "69d0e58a13e463cd99a9b83e3f5fee7c10265fab",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": "Qwen3-Embedding-8B-Q8_0.gguf",
+          "bytes": 8047105824,
+          "sha256": "d20ddc71e8a5c4344f2343481e242233a997dc5eaff442427a945836c97b4deb"
+        }
+      ]
+    },
+    "Salesforce/wikitext": {
+      "url": "https://huggingface.co/datasets/Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "license": "CC-BY-SA / GFDL (see dataset metadata)",
+      "files": [
+        {
+          "name": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+          "bytes": 732610,
+          "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+          "local": "wikitext/wikitext2-raw-test.parquet"
+        }
+      ]
+    },
+    "Qwen/Qwen2.5-Math-1.5B": {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Math-1.5B",
+      "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 676,
+          "local": "qwen-math-base/config.json",
+          "git_blob_sha1": "4089193025c90df86a4097eddb145d3deae51f30"
+        },
+        {
+          "name": "generation_config.json",
+          "bytes": 138,
+          "local": "qwen-math-base/generation_config.json",
+          "git_blob_sha1": "cbbb3133034e192527e5321b4c679154e4819ab8"
+        },
+        {
+          "name": "merges.txt",
+          "bytes": 1671839,
+          "local": "qwen-math-base/merges.txt",
+          "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 3087467144,
+          "local": "qwen-math-base/model.safetensors",
+          "sha256": "f7aa8d665ab44d3b461bed742fe93cdcedc15d2e31e50dc372c126e6f720857b"
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 7031645,
+          "local": "qwen-math-base/tokenizer.json",
+          "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 7318,
+          "local": "qwen-math-base/tokenizer_config.json",
+          "git_blob_sha1": "0a23f6ce98e3d5c04af5c736666f2a1df0797940"
+        },
+        {
+          "name": "vocab.json",
+          "bytes": 2776833,
+          "local": "qwen-math-base/vocab.json",
+          "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569"
+        }
+      ]
+    },
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+      "license": "mit",
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 679,
+          "local": "qwen-r1-distill/config.json",
+          "git_blob_sha1": "68c044b63c894bc0c3d334a44bed2856d6d6815d"
+        },
+        {
+          "name": "generation_config.json",
+          "bytes": 181,
+          "local": "qwen-r1-distill/generation_config.json",
+          "git_blob_sha1": "052ab54633116a634da950ab483233c4ace0aa82"
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 3554214621,
+          "local": "qwen-r1-distill/model.safetensors",
+          "sha256": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945"
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 7031660,
+          "local": "qwen-r1-distill/tokenizer.json",
+          "git_blob_sha1": "a34650995da6939a945c330eadb0687147ac3ef8"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 3071,
+          "local": "qwen-r1-distill/tokenizer_config.json",
+          "git_blob_sha1": "9967ff32d94b21c94dc7e2b3bcbea295a46cde50"
+        }
+      ]
+    },
+    "openai/gsm8k": {
+      "url": "https://huggingface.co/datasets/openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "license": "mit",
+      "files": [
+        {
+          "name": "main/test-00000-of-00001.parquet",
+          "bytes": 419088,
+          "local": "gsm8k/main/test-00000-of-00001.parquet",
+          "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+        },
+        {
+          "name": "main/train-00000-of-00001.parquet",
+          "bytes": 2306545,
+          "local": "gsm8k/main/train-00000-of-00001.parquet",
+          "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+        }
+      ]
+    },
+    "HuggingFaceH4/MATH-500": {
+      "url": "https://huggingface.co/datasets/HuggingFaceH4/MATH-500",
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "license": null,
+      "files": [
+        {
+          "name": "test.jsonl",
+          "bytes": 446564,
+          "git_blob_sha1": "2376b9a194b46c0790e197c91b7249e5f88ac09b",
+          "local": "math500/test.jsonl"
+        }
+      ]
+    }
+  }
+}

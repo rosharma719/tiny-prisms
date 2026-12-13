@@ -1,0 +1,485 @@
+{
+  "candidate_families": {
+    "taskQfFKb3t2kUaEQQBKerMhjt": {
+      "source": "Generators/ARC-Mini/taskQfFKb3t2kUaEQQBKerMhjt.py",
+      "sha256": "626f24295bfa3a7b22b9f192d96bbcd215241d8b0ed89aeed9ca92f639067837",
+      "seeds": [
+        976716479,
+        1812874729,
+        168344739,
+        4178654747,
+        1892163580,
+        3973841875,
+        2421744597,
+        4062433708,
+        3075686519,
+        1946077003
+      ]
+    },
+    "task5PJUgdaxHdKx8X4YhscY9a": {
+      "source": "Generators/ARC-Mini/task5PJUgdaxHdKx8X4YhscY9a.py",
+      "sha256": "3b05b44e9209a4775537410c4877cf7bacd72f3746702496a3402d2f8493e0e1",
+      "seeds": [
+        4111479412,
+        921567021,
+        2764306180,
+        2915804302,
+        3305592232,
+        2942094333,
+        2187990115,
+        3253562621,
+        1261668765,
+        901928338
+      ]
+    },
+    "taskWJvrvZwuNaLxUiBfY47Ysi": {
+      "source": "Generators/ARC-Mini/taskWJvrvZwuNaLxUiBfY47Ysi.py",
+      "sha256": "2d4f58570f0377449167e65a713a34be47489729197436f323b4c52c52f709a3",
+      "seeds": [
+        3705879611,
+        1242789034,
+        2555864030,
+        2347750747,
+        785590035,
+        2483739177,
+        1043589820,
+        791485020,
+        2068028695,
+        3633895807
+      ]
+    },
+    "taskP497R3Hy2fJSuajmfPL8oU": {
+      "source": "Generators/ARC-Mini/taskP497R3Hy2fJSuajmfPL8oU.py",
+      "sha256": "b13d221316f18c04dc158734dbdd2a2ad4c7af3c9f6c43379d0e8d19c29d70d3",
+      "seeds": [
+        2240718703,
+        1824959836,
+        82870997,
+        3313520254,
+        4065701379,
+        2961951598,
+        783054030,
+        1195149091,
+        1683848657,
+        1824933799
+      ]
+    },
+    "taskDKdeVpnUV2HHL9XqFQiuh2": {
+      "source": "Generators/ARC-Mini/taskDKdeVpnUV2HHL9XqFQiuh2.py",
+      "sha256": "072d00aae6b3b5e1221e06af8071b222abbf5974c9c1b82ef89ef041960b140c",
+      "seeds": [
+        1458780829,
+        1879381071,
+        2617937058,
+        922528083,
+        1640439143,
+        3569028475,
+        3972037113,
+        4228731135,
+        3857552074,
+        3691489907
+      ]
+    },
+    "taskcLpAqHMFgGScEdjba3Qv84": {
+      "source": "Generators/ARC-Mini/taskcLpAqHMFgGScEdjba3Qv84.py",
+      "sha256": "421680a267f5eee2c244408d034624f9bd223847c756eb0fecf109576355aedb",
+      "seeds": [
+        157789298,
+        2701178956,
+        3748046991,
+        2558132305,
+        3777440592,
+        217732890,
+        3753819347,
+        3096566050,
+        1809963040,
+        1425876658
+      ]
+    },
+    "taskfGtSZqBHdkyGxuFnfdDDLG": {
+      "source": "Generators/ARC-Mini/taskfGtSZqBHdkyGxuFnfdDDLG.py",
+      "sha256": "24543533856a6d63a59a94e52f4a3a307de515bc879107f37000d47837a14ff4",
+      "seeds": [
+        966069447,
+        68276946,
+        3390163935,
+        3307240534,
+        965582420,
+        3040828956,
+        4133511733,
+        77499654,
+        2796918671,
+        4285677522
+      ]
+    },
+    "taskPVSHqpkUWgoBxd5tR9xUo6": {
+      "source": "Generators/ARC-Mini/taskPVSHqpkUWgoBxd5tR9xUo6.py",
+      "sha256": "d8c898d5d13618a4d7f2f1266352b70b3600c3a9b6416dbaa56e061312d95387",
+      "seeds": [
+        1178197610,
+        3569504111,
+        2713564527,
+        81001054,
+        1024747143,
+        2790220780,
+        4226285409,
+        919145395,
+        2759578479,
+        1147972701
+      ]
+    },
+    "taskbNToUif2Y2QempJv3jPMba": {
+      "source": "Generators/ARC-Mini/taskbNToUif2Y2QempJv3jPMba.py",
+      "sha256": "dc54f422d686cb7f671d3305906aefbd27bb7c3cbae5d080e3680a946de0b46c",
+      "seeds": [
+        2889499910,
+        1172365458,
+        2574977785,
+        3952521458,
+        1618186597,
+        461587414,
+        2622163252,
+        3370672630,
+        1906443976,
+        4201106302
+      ]
+    },
+    "taskBmszN4FfYKKSiswJRzvBeQ": {
+      "source": "Generators/ARC-Mini/taskBmszN4FfYKKSiswJRzvBeQ.py",
+      "sha256": "979e899403aeb3077907908b25dafee97db5706cc2afec108d7b7067ebdd39a5",
+      "seeds": [
+        615796629,
+        671755651,
+        999141415,
+        4213081868,
+        325475621,
+        3357067161,
+        169165270,
+        1400870016,
+        904057817,
+        2238388208
+      ]
+    },
+    "taskVZZBf6aATWK63Ne4QSmJDR": {
+      "source": "Generators/ARC-Mini/taskVZZBf6aATWK63Ne4QSmJDR.py",
+      "sha256": "8f7bebb9781b98d5fa5326b871dc52c1968df197109ed06a5fbe0ef5e6e671ee",
+      "seeds": [
+        2195447415,
+        3742688198,
+        1245152224,
+        1427186663,
+        1228427417,
+        105289857,
+        1864687543,
+        725869567,
+        370818647,
+        1578626957
+      ]
+    },
+    "taskU3jfTvgq8Do2qnrBXi5bwj": {
+      "source": "Generators/ARC-Mini/taskU3jfTvgq8Do2qnrBXi5bwj.py",
+      "sha256": "cd240c1fb690211f2eb7cf656910a2fdc09b93d6af17d3abb4868d9ed37f4d1d",
+      "seeds": [
+        628013705,
+        549439803,
+        927520203,
+        2288092657,
+        2435249097,
+        2986410208,
+        2500863921,
+        2953007383,
+        3089913207,
+        2857770887
+      ]
+    },
+    "taskiUDYJ9f4sTjKd7DSWV2qgP": {
+      "source": "Generators/ARC-Mini/taskiUDYJ9f4sTjKd7DSWV2qgP.py",
+      "sha256": "5b1cf9cc28ca8b4033ef24a1919c4c826b048499d1edbf1e8dd17f619e766f95",
+      "seeds": [
+        112710226,
+        1029142042,
+        2361239874,
+        535446014,
+        1565629704,
+        2297292761,
+        3687399770,
+        1453853059,
+        717916359,
+        2943720304
+      ]
+    },
+    "taskW8tGS5zKCegimNhtyiabHD": {
+      "source": "Generators/ARC-Mini/taskW8tGS5zKCegimNhtyiabHD.py",
+      "sha256": "59503c3e8c6c7f8bf104164d308360eaff9db8e721f720f318e3e61b320ae0f3",
+      "seeds": [
+        1682186232,
+        3763959655,
+        823655783,
+        1534395603,
+        406672120,
+        3934134255,
+        1287704172,
+        3876025361,
+        1808405420,
+        2328798045
+      ]
+    },
+    "taskM74QpxuqGDkZi2JanNPRZy": {
+      "source": "Generators/ARC-Mini/taskM74QpxuqGDkZi2JanNPRZy.py",
+      "sha256": "589f9a882526d16c63104e3801dc62c081b462cf30c5534c42873e5f5b76effb",
+      "seeds": [
+        3441580902,
+        3285403421,
+        2807293399,
+        1647834540,
+        1121017749,
+        1765686803,
+        618561629,
+        545286204,
+        1257969666,
+        629852969
+      ]
+    },
+    "taskE5n2a9v5gkYN7gHcZ9JQcF": {
+      "source": "Generators/ARC-Mini/taskE5n2a9v5gkYN7gHcZ9JQcF.py",
+      "sha256": "3894be8da448860b015856478d1b99260c0a404f30fa08caa05d3bb492f1fab7",
+      "seeds": [
+        1335863312,
+        2511457066,
+        750949480,
+        1128235703,
+        3496634268,
+        2785382060,
+        4066467401,
+        2303218737,
+        3961761780,
+        46161322
+      ]
+    },
+    "taskNhQ2VK7K9bmD9sQ6LsBe7W": {
+      "source": "Generators/ARC-Mini/taskNhQ2VK7K9bmD9sQ6LsBe7W.py",
+      "sha256": "087dbcc8309e827ab22973d621630c59be410f6b218b16c2752cc2a0dddef3e5",
+      "seeds": [
+        61096673,
+        2495165626,
+        2246341355,
+        1145502015,
+        2216742010,
+        514571168,
+        3428284300,
+        3652888686,
+        4171946404,
+        1601178965
+      ]
+    },
+    "taskTKboHv7Euxfcxf3HzF8JPB": {
+      "source": "Generators/ARC-Mini/taskTKboHv7Euxfcxf3HzF8JPB.py",
+      "sha256": "53ee898129b7626a689ed8233ca679da244710467cb131fc15233dd5026cf916",
+      "seeds": [
+        2624546992,
+        1838684677,
+        2880086815,
+        185465997,
+        3778345414,
+        3600181991,
+        4162852396,
+        2708480060,
+        3413723641,
+        1296485045
+      ]
+    },
+    "taskGUPvBjtMimxSy5djJoNaWf": {
+      "source": "Generators/ARC-Mini/taskGUPvBjtMimxSy5djJoNaWf.py",
+      "sha256": "80508730f88110de3f328b38c2985632d219f21b9aea289f4fae3a2d6ab7edb5",
+      "seeds": [
+        2370706154,
+        1826784363,
+        2706133220,
+        2521694764,
+        3513262845,
+        1870517548,
+        2422374837,
+        3019550298,
+        2488281470,
+        454573467
+      ]
+    },
+    "taskRspHXvbEFosZWV77r85Wp5": {
+      "source": "Generators/ARC-Mini/taskRspHXvbEFosZWV77r85Wp5.py",
+      "sha256": "dcc83a3188ddec2a767e56345aa1cd0969769250727f781c16bfdb1ebc6e988d",
+      "seeds": [
+        293715674,
+        3108130337,
+        2721058426,
+        2404687670,
+        1943274652,
+        1426660297,
+        2587547423,
+        4184370238,
+        565733048,
+        2176698231
+      ]
+    },
+    "taskLXDLNHiRjHJRoBfb6pR5mY": {
+      "source": "Generators/ARC-Mini/taskLXDLNHiRjHJRoBfb6pR5mY_1.py",
+      "sha256": "4f63df8593f01ca0e9b78f486ad3a9dc015f34ffc0d17447d78c0bf7e42dc176",
+      "seeds": [
+        3521249654,
+        3403141923,
+        2162749041,
+        1581359139,
+        4277119277,
+        44822512,
+        295609476,
+        2077548247,
+        874525493,
+        312131444
+      ]
+    },
+    "taskYV6g77BS6pqWuEXS8MLqWE": {
+      "source": "Generators/ARC-Mini/taskYV6g77BS6pqWuEXS8MLqWE.py",
+      "sha256": "a96d6e4ee42e08f0771cb14cef819e7b33bc75860f234fa6cbbcb58b4a4257d7",
+      "seeds": [
+        125882200,
+        3531348889,
+        1467311593,
+        928122407,
+        2838994704,
+        3381152190,
+        1247959051,
+        2372548796,
+        818566848,
+        2489913416
+      ]
+    },
+    "taskQwMGVWL6bZVDMoLwsvtg5N": {
+      "source": "Generators/ARC-Mini/taskQwMGVWL6bZVDMoLwsvtg5N.py",
+      "sha256": "6d63fc5f8732d3c37a0901be43f478c5500b9ffeae194aac170ace47a4c80f9c",
+      "seeds": [
+        433745239,
+        3812102381,
+        2204162100,
+        4201031966,
+        3456786398,
+        2058459099,
+        2461161968,
+        74593281,
+        635754398,
+        121790476
+      ]
+    },
+    "taskf6gsVEQtdb9ujWw6JS4ud2": {
+      "source": "Generators/ARC-Mini/taskf6gsVEQtdb9ujWw6JS4ud2.py",
+      "sha256": "577265f4f17244349c9b7c4b05a1c82662de2041d5f6657eca5782208f7c64c5",
+      "seeds": [
+        4165840970,
+        1876027470,
+        2045236719,
+        2660842381,
+        1719515395,
+        1865488977,
+        2763039482,
+        43078693,
+        1784330094,
+        546389981
+      ]
+    },
+    "taskA9KQWNurWPPwxye5H3bq5v": {
+      "source": "Generators/ARC-Mini/taskA9KQWNurWPPwxye5H3bq5v.py",
+      "sha256": "c8fcffe1b397653d455bd839cdd1eeddf872f4651a0e0fde7d8cb9a3ded45466",
+      "seeds": [
+        510327797,
+        2765384953,
+        713950104,
+        104595887,
+        616947338,
+        1215711703,
+        2178055447,
+        3717618982,
+        1610870400,
+        1400908770
+      ]
+    },
+    "task9NqP9sGUmXHdA69KKT9gGF": {
+      "source": "Generators/ARC-Mini/task9NqP9sGUmXHdA69KKT9gGF.py",
+      "sha256": "adc5c3e1b35f1f744e5110fa13dd5681869dc84b5625c0f95c6f9eedfee4c0d6",
+      "seeds": [
+        1167861987,
+        3912392129,
+        4199805713,
+        1838047095,
+        3427568029,
+        2850466625,
+        297797048,
+        1764224452,
+        3769445522,
+        2072035255
+      ]
+    },
+    "taskLUUmEo4TMbkifkVkpKxYU3": {
+      "source": "Generators/ARC-Mini/taskLUUmEo4TMbkifkVkpKxYU3.py",
+      "sha256": "0dab6fef0ceddff5a49a22122fc3bbe2d7ae82fe908e01e23a545e2276259454",
+      "seeds": [
+        1791637473,
+        1899971398,
+        3765792307,
+        2845774248,
+        270689001,
+        745388044,
+        448606638,
+        1575734457,
+        2122183737,
+        1294670425
+      ]
+    },
+    "taskPXtjohvsRk7hJTcxMXoQ6t": {
+      "source": "Generators/ARC-Mini/taskPXtjohvsRk7hJTcxMXoQ6t.py",
+      "sha256": "457672801a79f899b1f334150390a75b5181005f626041795db4c9f4cca9b79e",
+      "seeds": [
+        2009815846,
+        137394089,
+        4082189067,
+        2342184271,
+        966440552,
+        299733133,
+        861036306,
+        1230439130,
+        981199624,
+        2369004136
+      ]
+    },
+    "taskeV8NEV3ouyuG6eUVBGznv2": {
+      "source": "Generators/ARC-Mini/taskeV8NEV3ouyuG6eUVBGznv2.py",
+      "sha256": "bd36c99a312f7350719f9532d1ddd791241376de0c52652f8cc0ec5f37388497",
+      "seeds": [
+        1251940843,
+        4163150834,
+        147745310,
+        3338131698,
+        623418043,
+        1399931081,
+        255060462,
+        2799234445,
+        2982065070,
+        1599448298
+      ]
+    },
+    "taskMCvs8GJdqaKcrG3QMPSdDp": {
+      "source": "Generators/ARC-Mini/taskMCvs8GJdqaKcrG3QMPSdDp.py",
+      "sha256": "9df782f972e3a0c774b98909d15fd8487f04429c18c4ef7ab444b00dc69b3b60",
+      "seeds": [
+        2286163438,
+        3663311010,
+        2144083144,
+        3361041347,
+        1348777680,
+        3519019074,
+        1924684168,
+        3748163585,
+        297587689,
+        1120482668
+      ]
+    }
+  },
+  "candidates_sha256": "d60a9fbb67b191a5bdf1382e73713e947dc9394941d306c6d1b6dc2b4844a540"
+}

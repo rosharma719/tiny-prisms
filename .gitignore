@@ -10,4 +10,7 @@ runs/**
 !runs/**/*.parquet
 runs/emergence/
 !runs/trackc/frozen.json
+/runs/iteration3/
+/runs/iteration6/upstream/
+/runs/glass/upstream/
 !runs/trackc_modadd/frozen.json
