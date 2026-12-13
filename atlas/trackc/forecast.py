@@ -1,4 +1,4 @@
-"""Track C / Track B forecasting of plateau escape (ITERATION_2_PLAN.md, Track C addendum).
+"""Track C / Track B forecasting of plateau escape.
 
     .venv/bin/python -m atlas.trackc.forecast features --set discovery      # cache checkpoint features
     .venv/bin/python -m atlas.trackc.forecast fit                          # fit and freeze on discovery

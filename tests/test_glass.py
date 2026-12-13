@@ -151,3 +151,92 @@ def test_language_native_diagnostic_uses_disjoint_input_folds():
     for row in test:
         assert len({x for x, _, _ in row["informative"]}) == 16
         assert " has not been shown." in render(row, irrelevant=True)[0]
+
+
+def test_online_analytic_update_matches_batch_ridge():
+    import torch
+
+    from atlas.glass.update_transfer import (
+        COUNTS,
+        NOISE,
+        D,
+        analytic,
+        episodes,
+        rollout,
+    )
+
+    fixture = episodes(52, 8, "sign")
+    support, observations, query, actual = fixture
+    scores = rollout(fixture, analytic)
+    for index, count in enumerate(COUNTS):
+        x = support[:, :count]
+        y = observations[:, :count]
+        w = torch.linalg.solve(
+            x.mT @ x + NOISE**2 * torch.eye(D), (x.mT @ y[..., None])
+        )
+        error = ((query @ w).squeeze(-1) - actual).square().mean(-1)
+        torch.testing.assert_close(scores[:, index], error, atol=2e-5, rtol=2e-5)
+
+
+def test_update_stitch_preserves_predictions_under_known_rotation():
+    import torch
+
+    from atlas.glass.update_generalization import (
+        Learner,
+        batch,
+        orientation,
+        rollout,
+        stitch,
+    )
+
+    data = batch(432, 8, 8, "impulse", "linear")
+    x, y, query, truth = data
+    basis = orientation(432, 8)
+    donor = Learner("coordinate", 432)
+    with torch.no_grad():
+        donor.core.out.weight.fill_(0.025)
+        donor.core.out.bias.fill_(0.1)
+        rotated = (x @ basis, y, query @ basis, truth)
+        torch.testing.assert_close(
+            rollout(data, donor),
+            rollout(rotated, stitch(donor, basis.T)),
+            rtol=3e-6,
+            atol=3e-6,
+        )
+
+
+def test_recurrent_router_uses_past_innovations_and_resets_per_rollout():
+    import torch
+
+    from atlas.glass.update_sequence import make_route
+
+    def clean(x, _gram, _n, _residual):
+        return torch.zeros_like(x)
+
+    def robust(x, _gram, _n, _residual):
+        return torch.ones_like(x)
+
+    route = make_route(clean, robust, torch.tensor([-1.0, 3.0]), "hard")
+    x, gram = torch.ones(2, 3), torch.zeros(2, 3, 3)
+    assert not route(x, gram, 0, torch.tensor([10.0, 0.0])).any()
+    assert route(x, gram, 1, torch.tensor([0.0, 10.0])).tolist() == [
+        [1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0],
+    ]
+    assert not route(x, gram, 0, torch.tensor([0.0, 0.0])).any()
+
+
+def test_arc_graft_serialization_hides_the_answer_and_validates_exact_grids():
+    from atlas.glass.arc_graft_data import Case, grid_text, parse_grid, question
+
+    task = {
+        "train": [{"input": [[1, 2]], "output": [[2, 1]]}],
+        "test": [{"input": [[2, 3], [4, 5]], "output": [[9, 8], [7, 6]]}],
+    }
+    case = Case("probe", "fixture", "test", task)
+    assert "98|76" not in question(case)
+    assert "23|45" in question(case)
+    assert "ARC solver suggests: 98|76;" in question(case, task["test"][0]["output"])
+    assert parse_grid(grid_text(task["test"][0]["output"]) + ";") == [[9, 8], [7, 6]]
+    assert parse_grid("98|7;") is None
+    assert parse_grid("98|76; extra") is None

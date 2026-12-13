@@ -1,5 +1,6 @@
-"""Feasibility check (ITERATION_2_PLAN.md, section 1c): can the released Theta-200M encode and
-reconstruct Stage 9 graph reasoners, and does reconstruction preserve their capabilities?
+"""Test whether Theta-200M can reconstruct Stage 9 graph reasoners and preserve their capabilities.
+
+Protocol: experiments/02-learning-dynamics/preregistration.md, section 1c.
 
 Not a confirmatory test. Scores use the validation suite only; the held-out test suite is untouched.
 

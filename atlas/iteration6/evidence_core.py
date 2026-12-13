@@ -135,7 +135,8 @@ def cores(rows, rank):
     source = OUT / "upstream/cores/src"
     if not source.is_dir():
         raise FileNotFoundError(
-            "Check out the pinned ACE repository given in ITERATION_6_PLAN.md"
+            "Check out the pinned ACE repository described in "
+            "experiments/03-pretrained-reasoners/rule-acquisition-methodology.md"
         )
     sys.path.insert(0, str(source))
     from cores.extraction import ace_from_matrices

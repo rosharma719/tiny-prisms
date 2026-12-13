@@ -57,6 +57,19 @@ def unit(x):
     return x / np.maximum(np.linalg.norm(x, axis=-1, keepdims=True), 1e-12)
 
 
+def source_posterior(bank, router, case):
+    scenes, starts, labels, _ = decode(case, "grid")
+    board = torch.from_numpy(np.stack([cards(row) for row in scenes]))
+    _, posterior = router(
+        bank(board)[None].softmax(-1),
+        torch.from_numpy(starts)[None],
+        torch.from_numpy(labels)[None],
+        depth=1,
+        return_routes=True,
+    )
+    return posterior[0]
+
+
 @torch.inference_mode()
 def stage3(
     ridge, english, *, lineage=0, condition="single", calibration=None, tests=None
@@ -72,16 +85,7 @@ def stage3(
         return [group["recipient"], *group["donors"].values()]
 
     def encode_source(case):
-        scenes, starts, labels, _ = decode(case, "grid")
-        board = torch.from_numpy(np.stack([cards(row) for row in scenes]))
-        _, posterior = router(
-            bank(board)[None].softmax(-1),
-            torch.from_numpy(starts)[None],
-            torch.from_numpy(labels)[None],
-            depth=1,
-            return_routes=True,
-        )
-        return posterior[0].numpy().astype(np.float64)
+        return source_posterior(bank, router, case).numpy().astype(np.float64)
 
     def encode_target(case):
         values, query, aliases = episode_facts(english, case, "english")

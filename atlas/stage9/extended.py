@@ -1,7 +1,8 @@
 """Extended Stage 9 diagnostic: training duration versus weight decay on raw-equation proofs.
 
-Preregistered in ITERATION_2_PLAN.md (section 1). Each run trains the unassisted graph reasoner
-on task C (raw equations), keeps validation traces on a fixed grid, and saves model plus optimizer
+Preregistered in experiments/02-learning-dynamics/preregistration.md (section 1).
+Each run trains the unassisted graph reasoner on task C (raw equations), keeps
+validation traces on a fixed grid, and saves model plus optimizer
 state at logarithmically spaced steps. The checkpoint with the best worst-cell validation paired
 accuracy is scored once on the Stage 9 confirmation test suite.
 """

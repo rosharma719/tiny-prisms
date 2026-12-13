@@ -1,6 +1,6 @@
 """Track C checkpoint features for the affine algebra-proof environment (Stage 9 task C).
 
-Families (ITERATION_2_PLAN.md, Track C addendum):
+Feature families from the Track C addendum in the learning dynamics preregistration.
   geometry     per-tensor Frobenius norm, spectral norm, stable rank and entropy effective rank
   gradient     loss and per-tensor gradient norms on a fixed probe batch
   activation   statistics of the guard hidden layer and payload over the full equation grid

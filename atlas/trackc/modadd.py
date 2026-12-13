@@ -1,4 +1,4 @@
-"""Track C positive control: forecasting grokking in modular addition (ITERATION_2_PLAN.md, Track C
+"""Track C positive control: forecasting grokking in modular addition (Track C
 positive-control addendum). It uses the same model class, penalties grid, metrics and within-condition
 evaluation as the affine forecaster (atlas/trackc/forecast.py).
 
