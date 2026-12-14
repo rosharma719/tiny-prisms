@@ -2,7 +2,9 @@
 
 **Question.** Can a network's weights tell us which algorithm it computes, independent of seed? Released Theta-200M was the candidate. The population is the Cold Attention CLRS-30 zoo: 90 census networks (30 algorithms × 3 seeds, one shared block configuration), plus 59 networks of three other block types.
 
-**Answer.** No. Released Theta fails the [pre-registered gate](protocol.md#first-run-fixed-before-any-theta-embedding-was-computed) by 71 points. The failure has a specific cause. Theta's embedding changes when the hidden units of a network are reordered, even though the reordered network computes exactly the same thing. Seeds of one algorithm differ mostly in such orderings, so Theta finds no relation between them. Simple permutation-invariant statistics retrieve the algorithm 71% of the time.
+**Answer.** No, for released Theta's pooled latents. Theta is 71.1 points behind the spectra baseline, and 86.1 points short of the [pre-registered gate](protocol.md#first-run-fixed-before-any-theta-embedding-was-computed), which required beating spectra by 15. The failure has a specific cause. Theta's embedding changes when the hidden units of a network are reordered, even though the reordered network computes exactly the same thing. Seeds of one algorithm differ mostly in such orderings, so Theta finds no relation between them. Simple permutation-invariant statistics retrieve the algorithm 71% of the time.
+
+**Scope.** The tests cover the released latent geometry under the tested pooling (mean over valid weight-token latents), on this one population of small looped networks. They do not show that Theta's token-level latents hold no functional information. Theta is also not built to recognize computational equivalence, and it may still preserve a computation under reconstruction: the [CLRS study](../process-reconstruction/clrs-discovery.md) found its reconstructions keep BFS and Bellman–Ford execution. Preserving a computation and representing it are different properties, and this census measures only the second.
 
 A second test compares weight distances with functional distance, measured on shared probe graphs. Every weight representation, Theta included, mostly tracks how similar the algorithms' input interfaces are. Once that is removed, none reliably tracks the computation.
 
@@ -19,7 +21,7 @@ Each network queries the other 89 census networks. A hit means the nearest neigh
 | Singular-value spectra | 71.1% | 0.781 | 71.1% |
 | Chance | 2.2% | | |
 
-Spectra beat Theta on 64 of 90 queries, and Theta beats spectra on none (exact McNemar p = 1e-19). The gate required Theta to beat spectra by 15 points. It is 71 points behind.
+Spectra beat Theta on 64 of 90 queries, and Theta beats spectra on none (exact McNemar p = 1e-19). The gate required Theta to beat spectra by 15 points. It is 71.1 points behind, 86.1 points short of the threshold.
 
 For raw weights and for Theta, the nearest neighbor of every core embedding is a network with the same seed and a different algorithm: 90 of 90 for Theta and for raw weights. The zoo initializes each seed identically across algorithms, and both representations read that shared starting point. Subtracting each seed's mean (the secondary protocol) does not rescue either.
 
@@ -91,7 +93,7 @@ Alignment is a real correspondence: raw weights go from useless to 58% retrieval
 
 ## Do weights track what networks compute?
 
-Retrieval asks only whether algorithm labels can be recovered. A stricter test compares weight distances with functional distance. [`atlas/census/activations.py`](../../atlas/census/activations.py) runs the 36 census networks of the 12 graph tasks on one shared probe set: the 32 Bellman–Ford validation graphs, 16 nodes each, weighted, with a source. It records the pair states after the input embedding (loop 0) and after each of 8 loops. Functional similarity is linear CKA over real node pairs. CKA does not change under any permutation, or rotation, of the channels.
+Retrieval asks only whether algorithm labels can be recovered. A stricter test compares weight distances with functional distance. [`atlas/census/activations.py`](../../atlas/census/activations.py) runs the 36 census networks of the 12 graph tasks on one shared probe set: the 32 Bellman–Ford validation graphs, 16 nodes each, weighted, with a source. It records the pair states after the input embedding (loop 0) and after each of 8 loops. Functional similarity is linear CKA over real node pairs. CKA does not change under any permutation, or rotation, of the channels. It measures representational similarity on these inputs. It is not a measure of mechanistic or causal equivalence, and one probe set of Bellman–Ford graphs does not test how the networks respond to other inputs or to interventions.
 
 | Loop | 0 (embedding) | 1 | 2 | 4 | 8 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -130,7 +132,7 @@ Three points:
 
 ## What this changes
 
-- **06A gate: failed.** Theta-200M embeddings are not used as the representation of computation in phase 07. Activations are the stronger signal here: after eight loops, CKA retrieves the algorithm for 91.7% of graph-task networks, above every weight representation on the same networks. The behavior arm remains open.
+- **06A gate: failed.** Pooled Theta-200M latents are not used as the representation of computation. Theta stays as a native weight-reconstruction baseline. Activations are the stronger signal here: after eight loops, CKA retrieves the algorithm for 91.7% of graph-task networks, above every weight representation on the same networks. Whether activation similarity predicts responses to new inputs and interventions is untested. The behavior arm remains open.
 - **Structure-preserving weight processing is necessary but not sufficient.** Exact invariance fixed retrieval and network-level functional tracking; a canonical unit order did not, because it does not establish correspondence across runs. Activation alignment does establish one, and raw weights then retrieve 58% of graph networks, but Theta on aligned weights reaches only 25%. Hand-built invariants still did not capture the computation beyond the interface. A learned encoder must respect the verified symmetries, for example a graph metanetwork over the block's units or an encoder trained on permuted views, and it must be judged by the partialled functional test, not by retrieval.
 - **Teacher population.** The 90 census networks now have a verified symmetry group, a reproducible forward pass, and a functional similarity matrix for the 36 graph-task networks. This expands the six training checkpoints of the [CLRS reconstruction](../process-reconstruction/clrs-discovery.md) by fifteen times under one block configuration.
 

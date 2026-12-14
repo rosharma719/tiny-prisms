@@ -67,7 +67,17 @@ The codes fail both rules fixed before the run. They do not fit their own traini
 
 The loss shows what the codes do carry. Any code, even a wrong-task one, cuts the stub's loss by about half. Most of that is the shape of an ARC answer, not the task. The task-specific part is the gap between the matched and wrong-task codes. It is 0.09 per token from the prelude and 0.18 to 0.23 from the recurrent exits. Recurrence roughly doubles the operation information the encoder can extract over compressed demonstrations. Exit 1 carries the most (0.23), and later exits slightly less. None of it is enough to fix a single answer reliably. Exact transfer of operations through 8 vectors at the input does not work in this form.
 
-This is one seed, one encoder size (8 vectors) and one injection point. Higher capacity and injection deeper in the recipient are the obvious next variants, but the native gap is large: 180 of 192 exact with the demonstrations, against 4 with the best code.
+Every score here is teacher-forced: the recipient sees the gold output prefix and must predict each next token. Free generation was not run. Even under this favorable evaluation, the best code makes 4 of 192 held-out outputs exact.
+
+The result does not show which requirement fails. Four things must work at once:
+- mdlARC must form a reusable representation of the task;
+- 8 learned queries must extract it;
+- 8 vectors must have the capacity to hold it;
+- the recipient must be able to read those vectors as input embeddings.
+
+The encoder did not fit its own training tasks, so the interface itself is not qualified. The next step is an oracle: optimize 8 vectors directly for each task, with no encoder, and test them on that task's unseen queries. If even optimized codes fail, extraction is not the only bottleneck. Capacity and injection point (input embeddings, a deeper layer, or persistent cross-attention memory) are the variables after that.
+
+This is one seed, one encoder size (8 vectors) and one injection point. The native gap is large: 180 of 192 exact with the demonstrations, against 4 with the best code.
 
 
 ## Reproduction
