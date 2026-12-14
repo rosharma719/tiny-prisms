@@ -75,7 +75,7 @@ def embed(h, x):
     A, adj, m = x["A"], x["adj"], x["m"]
     n = A.shape[-1]
     has = (A != 0).to(A.dtype)
-    eye = torch.eye(n, dtype=A.dtype).expand_as(A)
+    eye = torch.eye(n, dtype=A.dtype, device=A.device).expand_as(A)
     T = lambda t: t.transpose(1, 2)
     e = torch.stack([A, T(A), has, T(has), adj, T(adj), eye], -1)
     z = gelu(e @ h["e1"] + h["eb1"]) @ h["e2"] + e @ h["E"] + h["eb"]
@@ -196,7 +196,9 @@ class Triangle(Stateless):
         q, k1, k2, v1, v2 = (split(lin_(t)) for lin_ in (self.q, self.k1, self.k2, self.v1, self.v2))
         logits = (torch.einsum("bhijd,bhikd->bhijk", q, k1) + torch.einsum("bhijd,bhkjd->bhijk", q, k2)) / self.dh ** 0.5
         a = logits.masked_fill(m[:, None, None, None, :] == 0, -1e9).softmax(-1)
-        o = torch.einsum("bhijk,bhikd,bhkjd->bhijd", a, v1, v2)
+        rows = max(1, 2 ** 24 // (B * self.heads * N * N * self.dh))  # query rows per block: <= ~16M entries
+        o = torch.cat([torch.einsum("bhijk,bhikd,bhkjd->bhijd", a[:, :, i:i + rows], v1[:, :, i:i + rows], v2)
+                       for i in range(0, N, rows)], 2)
         o = o.permute(0, 2, 3, 1, 4).reshape(B, N, N, -1) * self.gate(t).sigmoid()
         y = z.permute(0, 2, 3, 1) + self.out(o)
         y = y + self.mlp(self.ln2(y))
@@ -239,24 +241,66 @@ def run(model, z0, m, loops=LOOPS, forced=None, mem=None):
 
 # ------------------------------------------------------------------------------------------- data
 class Graphs:
-    def __init__(self, head, blk):
+    """Splits of fixed size (train, val, test: 16 nodes; size: the official 64-node test split; eval_32, eval_128 from
+    graphs-sizes.npz) and training pools {size: inputs}: train16 (graphs.npz train, optionally its first `count`
+    graphs) and train_8_16, train_8_32 (graphs-sizes.npz). Training batches draw one size uniformly, then graphs."""
+
+    def __init__(self, head, blk, device="cpu", pool="train16", count=None):
         raw = np.load(DATA / "graphs.npz")
+        self.device = torch.device(device)
         self.x = {s: {k: torch.from_numpy(raw[f"{s}/{k}"]) for k in KEYS} for s in ("train", "val", "test", "size")}
         self.gold = {s: torch.from_numpy(raw[f"{s}/gold"]).long() for s in ("val", "test", "size")}
         self.check = {s: (torch.from_numpy(raw[f"check/{s}/z"]), torch.from_numpy(raw[f"check/{s}/pi"]))
                       for s in ("val", "size")}
-        self.head, self.blk = head, blk
+        sizes = np.load(DATA / "graphs-sizes.npz") if (DATA / "graphs-sizes.npz").exists() else None
+        if sizes is not None:
+            for name, n in (("eval_32", 32), ("eval_128", 128)):
+                self.x[name] = {k: torch.from_numpy(sizes[f"{name}/n{n}/{k}"]) for k in KEYS}
+                self.gold[name] = torch.from_numpy(sizes[f"{name}/n{n}/gold"]).long()
+        if pool == "train16":
+            self.pool = {16: {k: v[:count] for k, v in self.x["train"].items()}}
+        else:
+            ns = sorted({int(key.split("/")[1][1:]) for key in sizes.files if key.startswith(pool + "/")})
+            self.pool = {n: {k: torch.from_numpy(sizes[f"{pool}/n{n}/{k}"]) for k in KEYS} for n in ns}
+            if count:  # keep the total, spread evenly over sizes
+                self.pool = {n: {k: v[: -(-count // len(ns))] for k, v in d.items()} for n, d in self.pool.items()}
+        self.head = {k: v.to(self.device) for k, v in head.items()}
+        self.blk = {k: v.to(self.device) for k, v in blk.items()}
 
     def batch(self, split, idx):
-        return {k: v[idx] for k, v in self.x[split].items()}
+        return {k: v[idx].to(self.device) for k, v in self.x[split].items()}
+
+    def sample(self, rng, batch):
+        """One size uniformly, then graphs of it; the batch shrinks with size so that batch x N^3 (the witness
+        step's work and memory) stays at its 16-node level: 16 graphs of 16 nodes, 5 of 24, 2 of 32."""
+        sizes = sorted(self.pool)
+        n = sizes[int(rng.integers(len(sizes)))]
+        d = self.pool[n]
+        batch = max(1, min(batch, round(batch * (16 / n) ** 3)))
+        idx = torch.from_numpy(rng.choice(len(d["m"]), min(batch, len(d["m"])), replace=False))
+        return {k: v[idx].to(self.device) for k, v in d.items()}
 
     def __len__(self):
-        return len(self.x["train"]["m"])
+        return sum(len(d["m"]) for d in self.pool.values())
 
 
 def variances(Z):
     """Per-loop variance of the teacher's states over graphs, pairs and channels, loops 1..L: [L]."""
     return Z[:, 1:].var(dim=(0, 3, 4), unbiased=False).mean(-1).clamp_min(1e-6)
+
+
+def size_variance(data, split, count=32):
+    """The teacher's per-loop state variance on a split's own graphs (scores at each size use their own scale)."""
+    n = min(count, len(data.x[split]["m"]))
+    b = 8 if data.x[split]["m"].shape[1] <= 32 else 2
+    s1 = s2 = cnt = 0  # running per-loop, per-channel sums: the stacked states at 128 nodes run to gigabytes
+    for i in range(0, n, b):
+        Z = teacher_run(data.head, data.blk, data.batch(split, torch.arange(i, min(i + b, n))))[0][:, 1:].cpu().double()
+        s1 = s1 + Z.sum(dim=(0, 3, 4))
+        s2 = s2 + (Z * Z).sum(dim=(0, 3, 4))
+        cnt += Z.shape[0] * Z.shape[3] * Z.shape[4]
+        del Z
+    return (s2 / cnt - (s1 / cnt) ** 2).mean(-1).float().clamp_min(1e-6)
 
 
 def objective(model, head, Z, dec, m, var):
@@ -269,7 +313,7 @@ def objective(model, head, Z, dec, m, var):
 
 
 def train(name, data, var, steps, lr, batch, seed, log=None):
-    model = build(name, seed)
+    model = build(name, seed).to(data.device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
     warm = max(1, steps // 20)
     sched = torch.optim.lr_scheduler.LambdaLR(
@@ -277,7 +321,7 @@ def train(name, data, var, steps, lr, batch, seed, log=None):
     rng = np.random.default_rng(seed)
     started = perf_counter()
     for s in range(steps):
-        x = data.batch("train", torch.from_numpy(rng.choice(len(data), batch, replace=False)))
+        x = data.sample(rng, batch)
         Z, dec = teacher_run(data.head, data.blk, x)
         loss = objective(model, data.head, Z, dec, x["m"], var)
         opt.zero_grad()
@@ -298,8 +342,10 @@ def evaluate(model, data, split, var, count=None, batch=32, interventions=0):
     interventions, the first that many graphs are also edited after each loop in EDIT_AT (shift and swap)."""
     head, blk = data.head, data.blk
     total = len(data.x[split]["m"]) if count is None else count
-    sums = {"roll": torch.zeros(LOOPS), "one": torch.zeros(LOOPS), "agree": torch.zeros(LOOPS)}
+    sums = {"roll": torch.zeros(LOOPS), "one": torch.zeros(LOOPS), "agree": torch.zeros(LOOPS),
+            "local": torch.zeros(LOOPS), "teacher_gold": torch.zeros(LOOPS)}
     exact = gold = nodes = graphs = 0
+    var = var.cpu()
     fields = ("err", "graphs", "agree", "nodes", "changed", "changed_right", "recomputed", "recomputed_right")
     edits = {f"{kind}@{at}": dict.fromkeys(fields, 0) for at in EDIT_AT for kind in ("shift", "swap")}
     rng = np.random.default_rng(7)
@@ -313,14 +359,19 @@ def evaluate(model, data, split, var, count=None, batch=32, interventions=0):
         else:
             roll, _ = run(model, Z[:, 0], m)
             one, _ = run(model, Z[:, 0], m, forced=Z[:, 1:])
-        sums["roll"] += ((roll - Z[:, 1:]) ** 2).mean(dim=(0, 2, 3, 4)) * k
-        sums["one"] += ((one - Z[:, 1:]) ** 2).mean(dim=(0, 2, 3, 4)) * k
-        got = pointer_logits(head, roll.flatten(0, 1), m.repeat_interleave(LOOPS, 0)).argmax(-1).view_as(dec)
-        sums["agree"] += ((got == dec) & real[:, None]).sum(dim=(0, 2)).float()
+        sums["roll"] += (((roll - Z[:, 1:]) ** 2).mean(dim=(0, 2, 3, 4)) * k).cpu()
+        sums["one"] += (((one - Z[:, 1:]) ** 2).mean(dim=(0, 2, 3, 4)) * k).cpu()
+        mm = m.repeat_interleave(LOOPS, 0)
+        got = pointer_logits(head, roll.flatten(0, 1), mm).argmax(-1).view_as(dec)
+        local = pointer_logits(head, one.flatten(0, 1), mm).argmax(-1).view_as(dec)  # one step from the teacher's state
+        sums["agree"] += ((got == dec) & real[:, None]).sum(dim=(0, 2)).float().cpu()
+        sums["local"] += ((local == dec) & real[:, None]).sum(dim=(0, 2)).float().cpu()
+        g = data.gold[split][idx].to(dec.device)
+        sums["teacher_gold"] += ((dec == g[:, None]) & real[:, None]).sum(dim=(0, 2)).float().cpu()
         nodes += int(real.sum())
         graphs += k
         exact += int(((got[:, -1] == dec[:, -1]) | ~real).all(-1).sum())
-        gold += int(((got[:, -1] == data.gold[split][idx]) & real).sum())
+        gold += int(((got[:, -1] == g) & real).sum())
         if begin >= interventions:
             continue
         for key, e in edits.items():
@@ -332,7 +383,7 @@ def evaluate(model, data, split, var, count=None, batch=32, interventions=0):
             else:
                 _, mem = run(model, Z[:, 0], m, loops=at, forced=Z[:, 1:])
                 cont, _ = run(model, start, m, loops=LOOPS - at, mem=mem)
-            e["err"] += float((((cont - Zt[:, 1:]) ** 2).mean(dim=(0, 2, 3, 4)) / var[at:]).mean()) * k
+            e["err"] += float((((cont - Zt[:, 1:]) ** 2).mean(dim=(0, 2, 3, 4)).cpu() / var[at:]).mean()) * k
             g, want = pointer_logits(head, cont[:, -1], m).argmax(-1), dect[:, -1]
             copied = pointer_logits(head, start, m).argmax(-1)  # what carrying the edited state forward reads
             changed = (want != dec[:, -1]) & real
@@ -348,6 +399,8 @@ def evaluate(model, data, split, var, count=None, batch=32, interventions=0):
            "rollout": [round(float(v), 4) for v in sums["roll"] / graphs / var],
            "one_step": [round(float(v), 4) for v in sums["one"] / graphs / var],
            "agreement": [round(float(v), 4) for v in sums["agree"] / nodes],
+           "local_agreement": [round(float(v), 4) for v in sums["local"] / nodes],
+           "teacher_gold": [round(float(v), 4) for v in sums["teacher_gold"] / nodes],
            "graph_exact": exact / graphs, "gold": gold / nodes}
     out["rollout_mean"], out["one_step_mean"] = float(np.mean(out["rollout"])), float(np.mean(out["one_step"]))
     if interventions:
@@ -382,9 +435,9 @@ def verify(args):
 def main_run(args):
     torch.set_num_threads(args.threads)
     head, blk = load_teacher()
-    data = Graphs(head, blk)
+    data = Graphs(head, blk, args.device, args.pool, args.train_count)
     x = data.batch("train", torch.arange(256))
-    var = variances(teacher_run(head, blk, x)[0])
+    var = variances(teacher_run(data.head, data.blk, x)[0])  # always the 16-node train graphs: same across conditions
     out = args.out
     report = json.loads(out.read_text()) if out.exists() else {}
     report["settings"] = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items() if k != "func"}
@@ -393,7 +446,7 @@ def main_run(args):
     save = lambda: out.write_text(json.dumps(report, indent=1))
 
     controls = report.setdefault("controls", {})
-    for name, model in (("teacher", Replica(weights=blk)), ("persistence", None)) if args.controls else ():
+    for name, model in (("teacher", Replica(weights=blk).to(data.device)), ("persistence", None)) if args.controls else ():
         if name not in controls:
             controls[name] = {s: evaluate(model, data, s, var, count=c, interventions=args.interventions if s == "test" else 0,
                                           batch=2 if s == "size" else 32)
@@ -403,7 +456,7 @@ def main_run(args):
                   file=log, flush=True)
 
     sweep = report.setdefault("sweep", {})
-    for name in args.candidates:
+    for name in args.candidates if args.lr is None else ():
         for lr in args.lrs:
             key = f"{name}@{lr:g}"
             if key in sweep:
@@ -418,7 +471,7 @@ def main_run(args):
 
     final = report.setdefault("final", {})
     for name in args.candidates:
-        lr = min(args.lrs, key=lambda v: sweep[f"{name}@{v:g}"]["rollout_mean"])
+        lr = args.lr if args.lr is not None else min(args.lrs, key=lambda v: sweep[f"{name}@{v:g}"]["rollout_mean"])
         for seed in args.seeds:
             key = f"{name}/seed{seed}"
             if key in final:
@@ -431,12 +484,41 @@ def main_run(args):
                           "test": evaluate(model, data, "test", var, count=args.test_count,
                                            interventions=args.interventions),
                           "size": evaluate(model, data, "size", var, batch=2)}
-            torch.save(model.state_dict(), DATA / f"{name}-seed{seed}.pt")
+            for split, b in (("eval_32", 8), ("eval_128", 1)):
+                if split in data.x:
+                    final[key][split] = evaluate(model, data, split, size_variance(data, split), batch=b)
+            torch.save(model.state_dict(), DATA / f"{name}-seed{seed}{args.tag}.pt")
             save()
             t = final[key]["test"]
             print("final", key, json.dumps({"rollout": round(t["rollout_mean"], 4), "agree8": t["agreement"][-1],
                                             "exact": t["graph_exact"], "size_agree8": final[key]["size"]["agreement"][-1]}),
                   file=log, flush=True)
+
+
+def main_sizes(args):
+    """Score saved models (and the two controls) on 16, 32, 64 and 128 nodes."""
+    torch.set_num_threads(args.threads)
+    head, blk = load_teacher()
+    data = Graphs(head, blk, args.device)
+    out = args.out
+    report = json.loads(out.read_text()) if out.exists() else {}
+    splits = (("test", args.test_count, 32), ("eval_32", None, 8), ("size", None, 2), ("eval_128", None, 1))
+    scales = {split: size_variance(data, split) for split, _, _ in splits}
+    models = {"teacher": lambda: Replica(weights=blk), "persistence": lambda: None}
+    for path in sorted(DATA.glob("*-seed*.pt")):
+        name = path.stem.split("-seed")[0]
+        models[path.stem] = (lambda path=path, name=name: build(name).requires_grad_(False)) if name in CANDIDATES else None
+    for key, make in models.items():
+        if key in report or make is None:
+            continue
+        model = make()
+        if model is not None:
+            if key not in ("teacher",):
+                model.load_state_dict(torch.load(DATA / f"{key}.pt", map_location="cpu"))
+            model = model.to(data.device).eval()
+        report[key] = {split: evaluate(model, data, split, scales[split], count=count, batch=b) for split, count, b in splits}
+        out.write_text(json.dumps(report, indent=1))
+        print(key, json.dumps({s: (r["agreement"][-1], r["graph_exact"]) for s, r in report[key].items()}), flush=True)
 
 
 def main():
@@ -456,8 +538,19 @@ def main():
     r.add_argument("--interventions", type=int, default=256)
     r.add_argument("--threads", type=int, default=4)
     r.add_argument("--controls", action="store_true", help="score the teacher replica and persistence")
+    r.add_argument("--pool", default="train16", choices=("train16", "train_8_16", "train_8_32"))
+    r.add_argument("--train-count", type=int, default=None, help="use only this many training graphs")
+    r.add_argument("--lr", type=float, default=None, help="fixed learning rate: skip the sweep")
+    r.add_argument("--tag", default="", help="suffix for saved models, e.g. -n160")
+    r.add_argument("--device", default="cpu")
     r.add_argument("--out", type=Path, default=DATA / "gate1.json")
     r.set_defaults(func=main_run)
+    z = sub.add_parser("sizes")
+    z.add_argument("--test-count", type=int, default=256)
+    z.add_argument("--threads", type=int, default=2)
+    z.add_argument("--device", default="cpu")
+    z.add_argument("--out", type=Path, default=DATA / "gate1-sizes.json")
+    z.set_defaults(func=main_sizes)
     args = parser.parse_args()
     args.func(args)
 

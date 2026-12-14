@@ -64,6 +64,36 @@ A candidate qualifies as a simulator of this teacher if both seeds meet all of t
 
 The 64-node size split is reported but does not gate, since the candidates train only on 16-node graphs. A candidate that passes is the simulator for Gate 2, the conditional model whose encoder must give a reordered network the same code.
 
+## Size conditions (added after launch)
+
+Added on 2026-12-14, after the 16-node runs had started and before any final result was read. They are motivated by the CLRS recipient ceiling (`recipient-ceiling.md`), where recipients trained on a few 16-node graphs solved none of the 64-node graphs. The question is whether the 0/32 at 64 nodes comes from too little data or from training on one size. The pass bar above is unchanged.
+
+**Training conditions.** Each candidate uses the learning rate its 16-node sweep chose, 3,000 steps, and seeds 0 and 1:
+
+| Condition | Training graphs | Nodes | Source |
+|---|---|---|---|
+| `n160` | 160 (the first 160 train graphs) | 16 | `graphs.npz` |
+| baseline | 16,000 | 16 | the runs above |
+| `mix8-16` | 16,000 (about 1,780 per size) | 8–16 | `graphs-sizes.npz`, seeds 660000 + n |
+| `mix8-32` | 16,000 (640 per size) | 8–32 | `graphs-sizes.npz`, seeds 670000 + n |
+
+- Each step draws one size uniformly.
+- The batch shrinks with the cube of the size, max(1, round(16 · (16/n)³)), so a step costs about the same at every size. Mixed conditions therefore see fewer large graphs per step than small ones.
+- The loss normalization (the teacher's per-loop variance) always comes from 16-node train graphs.
+
+**Evaluation sizes.** Every condition, together with the teacher and persistence controls, is scored on 16-node test graphs (256), new 32-node graphs (256, seed 680032), the official 64-node split (32), and new 128-node graphs (32, seed 680128). At sizes other than 16, state errors are normalized by the teacher's variance at that size. All graphs come from the CLRS BFS sampler, and the teacher port matches JAX at 32, 64 and 128 nodes.
+
+**Added scores.**
+- **Local (per-step) accuracy.** At each loop the candidate takes one step from the teacher's true state, and the result is scored against the teacher's next decision.
+- **Error accumulation.** Rollout agreement and rollout 1 − R² per loop, set beside the local scores. The gap between the two at loop t is the error that comes from running the candidate on its own outputs.
+- **Gold accuracy** for both the teacher and the candidate. Exact whole runs are still reported as whole-graph agreement after loop 8.
+
+**Execution.**
+- The three new conditions run on the GPU (MPS, memory capped at about 4 GB), one at a time, after each candidate's sweep finishes.
+- The baseline continues on CPU unchanged.
+- Its saved models are re-scored at every size with `simulator sizes`.
+- Measured step times on the GPU are about 0.65 s for step, 2.5–3.5 s for replica, 1.7 s for triangle and 0.6–1 s for memory, about 5.8 s per step across the four candidates. Three conditions × 3,000 steps therefore take about 14.5 hours per seed and 29 hours for both, plus evaluation.
+
 ## Reproduction
 
 ```
@@ -74,3 +104,12 @@ runs/emergence/theta-env/bin/python -m atlas.census.simulator run --candidates s
 ```
 
 Repeat the last command with `--candidates replica`, `triangle` and `memory`, each with its own `--out` and without `--controls`.
+
+Size conditions:
+
+```
+PYTHONPATH=runs/census/tfstub:runs/census/src/cold-attention:. runs/census/jax-env/bin/python -m atlas.census.simulator_sizes
+runs/emergence/theta-env/bin/python -m atlas.census.simulator run --candidates CAND --device mps --lr LR --steps 3000 --seeds 0 1 \
+    --train-count 160 --tag=-n160 --out runs/census/simulator/gate1-CAND-n160.json      # likewise --pool train_8_16 / train_8_32
+runs/emergence/theta-env/bin/python -m atlas.census.simulator sizes --device mps     # re-score every saved model at 16/32/64/128
+```
