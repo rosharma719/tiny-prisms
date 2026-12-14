@@ -32,6 +32,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from . import jepa as v1
+from .sadl import supply_loss, diagnostics
 from .jepa import C, D, Decoder, InputEmbed, NetPool, Predictor, swap_tests, scratch_baseline
 from .toyworld import H, L, V, all_inputs
 
@@ -158,9 +159,10 @@ def make_encoder(kind):
 
 # ------------------------------------------------------------------ methods
 class Method2(nn.Module):
-    def __init__(self, enc, objective):
+    def __init__(self, enc, objective, supply_weight=0., supply_mode='sadl'):
         super().__init__()
         self.enc_kind, self.objective = enc, objective
+        self.supply_weight, self.supply_mode = supply_weight, supply_mode
         self.enc = make_encoder(enc)
         self.pred = Predictor()
         if objective == "jepa":
@@ -170,6 +172,32 @@ class Method2(nn.Module):
 
     def code(self, b):
         return self.enc(b)
+
+    def code_with_raw(self, b):
+        # Capture the input to the last LayerNorm of the online encoder.
+        # Avoid flattening slot identity into the sample axis.
+        norm = self.enc.e.ln if self.enc_kind == 'stat' else self.enc.block.ln
+        raw = []
+        hook = norm.register_forward_pre_hook(lambda module, args: raw.append(args[0]))
+        try:
+            code = self.code(b)
+        finally:
+            hook.remove()
+        return code, raw[0]
+
+    @staticmethod
+    def demand(z):
+        return F.relu(1 - z.std(0)).mean()
+
+    @torch.no_grad()
+    def geometry(self, b):
+        z, h = self.code_with_raw(b)
+        def measure(a, c):
+            loss, metrics = supply_loss(a, c, self.demand)
+            return dict(H=diagnostics(a), Z=diagnostics(c), supply=float(loss),
+                        **{k: float(v) for k, v in metrics.items()})
+        return dict(mean_code=measure(h.mean(1), z.mean(1)),
+                    slots=[measure(h[:, i], z[:, i]) for i in range(z.shape[1])])
 
     def target_latent(self, b):
         n, Q, _ = b["qx"].shape
@@ -181,13 +209,25 @@ class Method2(nn.Module):
         return F.layer_norm(t, (D,))
 
     def loss(self, b):
-        code = self.code(b)
+        if self.objective == 'jepa' and self.supply_weight:
+            code, raw = self.code_with_raw(b)
+        else:
+            code = self.code(b)
         p = self.pred(code, b["qx"])
         if self.objective == "recon":
             lg = self.head(p).view(*b["qx"].shape[:-1], L, V)
             return F.cross_entropy(lg.reshape(-1, V), b["qy"].reshape(-1))
-        var = F.relu(1 - code.mean(1).std(0)).mean()
-        return F.smooth_l1_loss(p, self.target_latent(b)) + 0.1 * var
+        z = code.mean(1)
+        var = self.demand(z)
+        loss = F.smooth_l1_loss(p, self.target_latent(b)) + 0.1 * var
+        if self.supply_weight:
+            h = raw.mean(1)
+            if self.supply_mode == 'sadl':
+                correction, _ = supply_loss(h, z, self.demand)
+            else:
+                correction = self.demand(h)
+            loss = loss + self.supply_weight * correction
+        return loss
 
     @torch.no_grad()
     def ema(self, m=0.996):
@@ -310,10 +350,16 @@ def main():
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--Q", type=int, default=4)
     ap.add_argument("--threads", type=int, default=1)
+    ap.add_argument("--supply-weight", type=float, default=0.)
+    ap.add_argument("--supply-mode", choices=["sadl", "upstream-var"], default="sadl")
     ap.add_argument("--frozen-steps", type=int, default=2000)
     ap.add_argument("--frozen-dec-steps", type=int, default=1500)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    if a.supply_weight < 0:
+        ap.error("supply weight must be nonnegative")
+    if a.supply_weight and a.method not in ("obs-jepa", "obsw-jepa", "io-jepa"):
+        ap.error("supply ablation is supported on v2 JEPA methods only")
     torch.set_num_threads(a.threads)
     torch.set_flush_denormal(True)
     torch.manual_seed(a.seed)
@@ -356,8 +402,15 @@ def main():
             m2.code = lambda b, m=m: m.enc(b["cx"], b["ca"])
             res["input_only"] = input_only_check(m2, pool, train_nets, a.Q, False, log)
         else:
-            m = Method2(enc, obj)
+            m = Method2(enc, obj, a.supply_weight, a.supply_mode)
+            res.update(supply_weight=a.supply_weight, supply_mode=a.supply_mode)
+            if obj == "jepa":
+                probe = episode(pool, train_nets[:min(64, len(train_nets))], 16, 4,
+                                torch.Generator().manual_seed(712), need_w)
+                res["geometry_initial"] = m.geometry(probe)
             train(m, pool, train_nets, a.steps, a.bs, a.Q, log, a.seed, need_w)
+            if obj == "jepa":
+                res["geometry_final"] = m.geometry(probe)
             dec = train_decoder(m, pool, train_nets, a.dec_steps, a.bs, a.Q, log, a.seed, need_w)
             res["heldout"] = evaluate(m, dec, pool, heldout, [1, 2, 4, 8, 16, 32], 64, need_w)
             res["seen_new_seed"] = evaluate(m, dec, pool, new_impl, [1, 4, 16, 32], 64, need_w)
