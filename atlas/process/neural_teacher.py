@@ -51,6 +51,8 @@ def timed(function, *args, **kwargs):
 
 
 def run(args):
+    from .sequential import train_modules
+
     torch.set_num_threads(1)
     lab = Lab()
     rng = torch.Generator().manual_seed(args.seed + 300_000)
@@ -85,6 +87,10 @@ def run(args):
         fit_per_program, recipient_arch, support, args.source_steps, True, args.seed, False,
         causal=True,
     )
+    local_support = support.transpose(1, 2).flatten(0, 1)
+    module_rng = torch.Generator().set_state(rng.get_state())
+    modules, modular_seconds = timed(train_modules, local_support, args.source_steps, module_rng)
+    modules = modules.unflatten(0, (len(programs), STEPS))
     oracle, oracle_seconds = timed(
         train_reference, lab, programs, recipient_arch, args.source_steps, rng
     )
@@ -96,6 +102,7 @@ def run(args):
             ("graph_from_endpoints", recipient_arch, scratch),
             ("graph_from_traces", recipient_arch, distilled),
             ("graph_from_traces_and_edits", recipient_arch, causal),
+            ("graph_independent_modules", recipient_arch, modules),
             ("graph_from_procedural_labels", recipient_arch, oracle),
         )
     }
@@ -109,6 +116,7 @@ def run(args):
             "teacher_observation": observe_seconds, "compilation": compile_seconds,
             "graph_from_endpoints": scratch_seconds, "graph_from_traces": distilled_seconds,
             "graph_from_traces_and_edits": causal_seconds,
+            "graph_independent_modules": modular_seconds,
             "graph_from_procedural_labels": oracle_seconds,
         },
     }

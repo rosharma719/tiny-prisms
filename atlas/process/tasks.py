@@ -39,8 +39,8 @@ def primitives():
 
 
 class Lab:
-    def __init__(self):
-        self.ops = tuple(primitives())
+    def __init__(self, extra_primitives=()):
+        self.ops = (*primitives(), *extra_primitives)
         self.transitions = torch.stack([op.transition for op in self.ops])
         families = {
             family: [i for i, op in enumerate(self.ops) if op.family == family]

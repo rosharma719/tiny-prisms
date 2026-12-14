@@ -6,6 +6,8 @@ The [compare-exchange follow-up](acquisition.md) tests acquisition of an operati
 
 The [Theta comparison](theta-comparison.md) tests reconstruction of the same independently trained teachers from weights and from functional observations and documents the standalone inference interface.
 
+The [research program](../06-composable-faculties/research-program.md) separates preservation, acquisition, and transfer. Its [controlled follow-up](program-results.md) tests sequential acquisition, an independent module baseline, and weight/process and predictive-state ablations.
+
 ## Setup
 
 Each program runs three operations on a four-cell array of values from 0 to 4. The training vocabulary includes copying between cells, permuting cells, and incrementing individual values modulo five. A set encoder observes 12 support examples and emits three latent codes. A recurrent graph executor and an architecture-conditioned hypernetwork share the codes. The hypernetwork generates the weights of three successive transition modules for either an MLP or a graph network. The compiled module takes query states and its generated weights.

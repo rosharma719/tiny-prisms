@@ -8,7 +8,10 @@ from atlas.process.artifact import load_specialist, parse_states, save_specialis
 from atlas.process.corpus import array_view, observation, selection_trace
 from atlas.process.models import ARCHITECTURES, ProcessAutoencoder, Specialist, rollout
 from atlas.process.neural_teacher import observe
-from atlas.process.tasks import CELLS, PLACE, VALUES, Lab
+from atlas.process.rearc import verifier_trace
+from atlas.process.representations import RepresentationCompiler
+from atlas.process.sequential import FAMILIES, candidate_orders, new_primitives, uniquely_identified
+from atlas.process.tasks import CELLS, PLACE, STATES, VALUES, Lab
 from atlas.process.teacher_weights import ArrayMLP, MLP, pack_mlp
 
 
@@ -149,3 +152,53 @@ def test_compiled_specialists_survive_serialization_and_match_batched_execution(
         restored = Specialist(architecture, torch.zeros_like(weights[0]))
         restored.load_state_dict(torch.load(checkpoint, weights_only=True))
         torch.testing.assert_close(restored(trace[0, :, 0]), reference[0])
+
+
+def test_sequential_families_do_not_change_the_pretraining_programs():
+    lab = Lab(new_primitives())
+    torch.testing.assert_close(lab.train, Lab().train)
+    assert all(lab.ops[int(op)].family not in FAMILIES for op in lab.train.unique())
+
+
+def test_order_candidates_hide_the_teacher_order_and_count_equivalent_programs():
+    lab = Lab()
+    rotate = [i for i, op in enumerate(lab.ops) if op.family == "permute"][:2]
+    programs = torch.tensor([rotate, rotate[::-1]])
+    choices = candidate_orders(programs)
+    torch.testing.assert_close(choices[0], choices[1])
+    starts = STATES[lab.test_inputs[:3]][None].expand(2, -1, -1)
+    expected = lab.suffix(programs, starts, start=0)
+    assert not uniquely_identified(lab, choices, starts, expected).any()
+
+
+@torch.no_grad()
+def test_representation_controls_cannot_read_the_withheld_modality():
+    lab = Lab()
+    support, trace, _, _ = lab.sample(lab.train[:2], 4, 2, torch.Generator().manual_seed(7))
+    weights = torch.randn(2, 3, MLP.count, generator=torch.Generator().manual_seed(8))
+    model = RepresentationCompiler(weights.unsqueeze(1)).eval()
+    process_code = model.codes(weights, support, "process")
+    torch.testing.assert_close(process_code, model.codes(weights.roll(1, dims=0), support, "process"))
+    weight_code = model.codes(weights, support, "weight")
+    torch.testing.assert_close(weight_code, model.codes(weights, support.roll(1, dims=0), "weight"))
+    hybrid = model.codes(weights, support, "hybrid")
+    changed = hybrid.clone()
+    changed[:, 2] += 1
+    before, _ = model.latent_rollout(trace[:, :, 0], hybrid)
+    after, _ = model.latent_rollout(trace[:, :, 0], changed)
+    torch.testing.assert_close(before[:, :, :2], after[:, :, :2])
+
+
+def test_rearc_trace_captures_native_grid_and_branch_values():
+    def verifier(grid):
+        x0 = grid[::-1]
+        x1 = x0 == grid
+        return x0 if x1 else grid
+
+    initial = ((1, 2), (3, 4))
+    output, trace = verifier_trace(verifier, initial, lambda value: isinstance(value, tuple))
+    assert output == initial
+    assert trace == [
+        {"name": "x0", "kind": "grid", "value": ((3, 4), (1, 2))},
+        {"name": "x1", "kind": "bool", "value": False},
+    ]
