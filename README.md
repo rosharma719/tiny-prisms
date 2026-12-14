@@ -14,6 +14,8 @@ Experiments on whether a learned reasoning computation can be reused by another 
 
 Each phase links to individual experiment reports with the design, controls, results, limitations, and reproduction commands.
 
+The [reasoning corpus](experiments/process-reconstruction/corpus.md) combines CLRS trajectories with matched neural binding observations. The [process reconstruction pilot](experiments/process-reconstruction/) compiles standalone neural specialists and tests whether they preserve intermediate computations.
+
 ## Reproduce an experiment
 
 Run the commands in each report from the repository root. The base environment runs the controlled CPU experiments and test suite. Reports that use pretrained models describe their separate dependencies and pinned assets.
