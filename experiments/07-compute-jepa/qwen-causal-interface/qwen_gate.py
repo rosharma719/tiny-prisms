@@ -12,6 +12,7 @@ from torch.nn import functional as F
 class Case:
     base: list; donor: list; cf: list; marker: int; donor_marker: int; cf_marker: int
     u: int; v: int; y: int; yd: int; yc: int
+    prompts: tuple = ()
 
 
 def data(tok, count, seed, n=6):
@@ -24,7 +25,7 @@ def data(tok, count, seed, n=6):
         q=':\nSecond map: '+ '; '.join(f'{symbols[i]} -> {symbols[j]}' for i,j in enumerate(b))+'. Apply the second map to the intermediate state. Final answer:'
         pp=tok.encode(p,add_special_tokens=False); qq=tok.encode(q,add_special_tokens=False)
         assert pp and qq
-        return pp+qq,len(pp)-1
+        return pp+qq,len(pp)-1,(p,q)
     out=[]; seen=set()
     while len(out)<count:
         a=rng.sample(range(n),n); b=rng.sample(range(n),n); d=rng.sample(range(n),n); s,r=rng.sample(range(n),2)
@@ -32,9 +33,21 @@ def data(tok, count, seed, n=6):
         if yd==yc or yd==y: continue
         key=(tuple(a),tuple(b),s)
         if key in seen:continue
-        seen.add(key); x,m=make(a,b,s); xd,md=make(a,d,r); xc,mc=make(a,b,r)
-        out.append(Case(x,xd,xc,m,md,mc,u,v,y,yd,yc))
+        seen.add(key); x,m,pt=make(a,b,s); xd,md,pd=make(a,d,r); xc,mc,pc=make(a,b,r)
+        out.append(Case(x,xd,xc,m,md,mc,u,v,y,yd,yc,(pt,pd,pc)))
     return out
+
+
+def retokenize(cases,tok):
+    rows=[]
+    for c in cases:
+        seq=[]; marks=[]
+        for p,q in c.prompts:
+            a=tok.encode(p,add_special_tokens=False); b=tok.encode(q,add_special_tokens=False)
+            assert a and b
+            seq.append(a+b);marks.append(len(a)-1)
+        rows.append(Case(*seq,*marks,c.u,c.v,c.y,c.yd,c.yc,c.prompts))
+    return rows
 
 
 def candidate_ids(tok,n):
@@ -63,6 +76,20 @@ class Adapter(nn.Module):
         a=F.gelu(self.down(F.layer_norm(h.float(),(h.shape[-1],))))
         return h+self.up(a).to(h.dtype),self.bridge(a)
 
+class LoRA(nn.Module):
+    """Standard low-rank linear update at one native MLP projection, all positions."""
+    def __init__(self,linear,budget):
+        super().__init__(); ni,no=linear.in_features,linear.out_features
+        self.rank=max(1,min(ni,no,round(budget/(ni+no))))
+        self.a=nn.Linear(ni,self.rank,bias=False);self.b=nn.Linear(self.rank,no,bias=False)
+        nn.init.zeros_(self.b.weight)
+    def forward(self,x):return self.b(self.a(x.float()))
+
+
+def lora_site(layer):
+    if hasattr(layer,'mlp') and hasattr(layer.mlp,'down_proj'):return layer.mlp.down_proj
+    return layer.ff  # random smoke model only
+
 class Interface:
     def __init__(self,model,pad,ids,device):
         self.model=model.eval().requires_grad_(False);self.pad=pad;self.device=device
@@ -74,7 +101,7 @@ class Interface:
             def fn(mod,args,out):
                 nonlocal z
                 h=first(out); marker=h[idx,marks]
-                if adapter is not None and i==layer:
+                if adapter is not None and not isinstance(adapter,LoRA) and i==layer:
                     marker,z=adapter(marker)
                 if patch is not None and i==layer:marker=patch.to(h.dtype)
                 if (adapter is not None or patch is not None) and i==layer:
@@ -83,6 +110,9 @@ class Interface:
                 return out
             return fn
         try:
+            if isinstance(adapter,LoRA):
+                def low_rank(mod,args,out):return out+adapter(args[0]).to(out.dtype)
+                handles.append(lora_site(self.layers[layer]).register_forward_hook(low_rank))
             for i in sorted(set(capture)|({layer} if layer is not None else set())):handles.append(self.layers[i].register_forward_hook(hook(i)))
             h=self.model.model(input_ids=ids,attention_mask=mask,use_cache=False,return_dict=True).last_hidden_state[idx,ends]
             logits=F.linear(h.float(),self.w.float(),None if self.b is None else self.b.float())
@@ -150,12 +180,16 @@ def assess_student(iface,cases,adapter,layer,bs,teacher_obs,teacher_edits,n):
 
 
 def fit_student(iface,train,test,train_obs,test_obs,train_h,test_h,train_edit,test_edit,tl,sl,args,arm):
-    t.manual_seed(args.seed);transform,k=fit_pca(train_h['base'][tl],args.latent); z={v:transform(train_h[v][tl]).to(iface.device) for v in train_h}; model=Adapter(iface.width,args.rank,k).to(iface.device);opt=t.optim.AdamW(model.parameters(),lr=args.lr);g=t.Generator().manual_seed(args.seed+1); history=[];start=time.perf_counter()
+    t.manual_seed(args.seed);transform,k=fit_pca(train_h['base'][tl],args.latent); z={v:transform(train_h[v][tl]).to(iface.device) for v in train_h}; model=Adapter(iface.width,args.rank,k).to(iface.device);budget=sum(p.numel() for p in model.parameters());model=LoRA(lora_site(iface.layers[sl]),budget).to(iface.device) if arm=='gold_lora' else model;opt=t.optim.AdamW(model.parameters(),lr=args.lr);g=t.Generator().manual_seed(args.seed+1); history=[];start=time.perf_counter()
     for step in range(1,args.steps+1):
         idx=t.randint(len(train),(args.batch,),generator=g); c=[train[i] for i in idx.tolist()];loss=0.; states={}
         for kind in ('base','donor','cf'):
             p,h,latent=iface.run(c,kind,adapter=model,layer=sl,capture=[sl]);states[kind]=h[sl]
-            loss=loss+distill(p,train_obs[kind][idx].to(iface.device))/3
+            if arm in ('gold_adapter','gold_lora'):
+                label={'base':'y','donor':'yd','cf':'yc'}[kind]
+                loss=loss+F.cross_entropy(p,target(c,label,iface.device))/3
+            else:
+                loss=loss+distill(p,train_obs[kind][idx].to(iface.device))/3
             if arm in ('trace','causal_trace'):
                 loss=loss+args.trace_weight*F.mse_loss(latent,z[kind][idx.to(iface.device)])/3
         if arm in ('causal_behavior','causal_trace'):
@@ -168,7 +202,8 @@ def fit_student(iface,train,test,train_obs,test_obs,train_h,test_h,train_edit,te
     ev,te,btest=assess_student(iface,test,model,sl,args.batch,test_obs,test_edit,args.symbols)
     ev['intermediate_probe']=ridge_accuracy(tfit,target(train,'u','cpu'),te,target(test,'u','cpu'),args.symbols)
     target_z=transform(test_h['base'][tl]);center=target_z-target_z.mean(0)
-    ev['bridge_teacher_latent_r2']=float(1-(btest-target_z).square().mean()/center.square().mean().clamp_min(1e-8))
+    ev['bridge_teacher_latent_r2']=float(1-(btest-target_z).square().mean()/center.square().mean().clamp_min(1e-8)) if btest is not None and arm in ('trace','causal_trace') else None
+    if isinstance(model,LoRA):ev.update(lora_rank=model.rank,adapter_parameter_target=budget)
     # All recipient base parameters remain frozen and gradient-free.
     assert not any(p.grad is not None for p in iface.model.parameters())
     ev['fit']=fit;ev['history']=history;ev['parameters']=sum(p.numel() for p in model.parameters());ev['seconds']=time.perf_counter()-start
@@ -207,12 +242,13 @@ def load(path,device):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--teacher');p.add_argument('--recipient');p.add_argument('--out',default='qwen_gate_results.json');p.add_argument('--device',default='auto');p.add_argument('--seed',type=int,default=17);p.add_argument('--symbols',type=int,default=6);p.add_argument('--cal',type=int,default=64);p.add_argument('--train',type=int,default=256);p.add_argument('--test',type=int,default=128);p.add_argument('--batch',type=int,default=4);p.add_argument('--steps',type=int,default=250);p.add_argument('--rank',type=int,default=64);p.add_argument('--latent',type=int,default=32);p.add_argument('--lr',type=float,default=.001);p.add_argument('--trace-weight',type=float,default=.25);p.add_argument('--functional-gate',type=float,default=.9);p.add_argument('--causal-gate',type=float,default=.7);p.add_argument('--arms',nargs='+',default=['behavior','trace','causal_behavior','causal_trace']);p.add_argument('--smoke',action='store_true');p.add_argument('--preflight-only',action='store_true');a=p.parse_args();t.manual_seed(a.seed);t.set_num_threads(2)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--teacher');p.add_argument('--recipient');p.add_argument('--out',default='qwen_gate_results.json');p.add_argument('--device',default='auto');p.add_argument('--seed',type=int,default=17);p.add_argument('--symbols',type=int,default=6);p.add_argument('--cal',type=int,default=64);p.add_argument('--train',type=int,default=256);p.add_argument('--test',type=int,default=128);p.add_argument('--batch',type=int,default=4);p.add_argument('--steps',type=int,default=250);p.add_argument('--rank',type=int,default=64);p.add_argument('--latent',type=int,default=32);p.add_argument('--lr',type=float,default=.001);p.add_argument('--trace-weight',type=float,default=.25);p.add_argument('--functional-gate',type=float,default=.9);p.add_argument('--causal-gate',type=float,default=.7);p.add_argument('--arms',nargs='+',default=['gold_adapter','gold_lora','behavior','trace','causal_behavior','causal_trace']);p.add_argument('--allow-same-checkpoint',action='store_true');p.add_argument('--smoke',action='store_true');p.add_argument('--preflight-only',action='store_true');a=p.parse_args();t.manual_seed(a.seed);t.set_num_threads(2)
     if a.smoke:a.cal,a.train,a.test,a.batch,a.steps,a.rank,a.latent=6,12,6,3,2,8,4
     device=t.device(('cuda' if t.cuda.is_available() else 'mps' if t.backends.mps.is_available() else 'cpu') if a.device=='auto' else a.device)
     if not a.smoke and (not a.teacher or not a.recipient):p.error('local --teacher and --recipient required')
     if not 5<=a.symbols<=26 or a.rank<1 or a.latent<1 or a.train<2 or a.steps<1:p.error('invalid dimensions')
-    if not set(a.arms)<= {'behavior','trace','causal_behavior','causal_trace'}:p.error('unknown arm')
+    if not set(a.arms)<= {'gold_adapter','gold_lora','behavior','trace','causal_behavior','causal_trace'}:p.error('unknown arm')
+    if not a.smoke and not a.allow_same_checkpoint and Path(a.teacher).resolve()==Path(a.recipient).resolve():p.error('use distinct checkpoints; --allow-same-checkpoint is debugging only')
     result={'config':vars(a),'device':str(device),'scope':'random tiny hook smoke, NOT Qwen' if a.smoke else 'local pretrained teacher; constrained candidate choice, novel instance mappings not novel operation families'}
     def save():Path(a.out).parent.mkdir(parents=True,exist_ok=True);Path(a.out).write_text(json.dumps(result,indent=2))
     teacher,tok=(ToyModel().to(device),ToyTokenizer()) if a.smoke else load(a.teacher,device)
@@ -230,23 +266,25 @@ def main():
         e=patch_logits(T,cal,layer,ch['donor'][layer],a.batch);s=patch_logits(T,cal,layer,ch['base'][layer],a.batch);scan.append(dict(layer=layer,**edit_scores(e,co['base'],cal),sham=score(s,co['base'].argmax(-1))))
     result['scan']=scan;tl=max(scan,key=lambda r:r['correct_and_changed_from_correct_base'])['layer'];result['selected_teacher_layer']=tl;save()
     if not a.smoke and (min(result['teacher_cal_clean'].values())<a.functional_gate or max(r['correct_and_changed_from_correct_base'] for r in scan)<a.causal_gate or min(r['sham'] for r in scan)<.99):result['status']='stopped: teacher functional or internal-edit qualification failed on calibration';save();print(result['status']);return
-    if a.preflight_only:result['status']='preflight passed; no recipient trained';save();print(result['status']);return
-    tr,th=observe(T,train,[tl],a.batch);te,eh=observe(T,test,[tl],a.batch);tr_edit=patch_logits(T,train,tl,th['donor'][tl],a.batch);te_edit=patch_logits(T,test,tl,eh['donor'][tl],a.batch);result['teacher_test_clean']=teacher_scores(te,test);result['teacher_test_edit']=edit_scores(te_edit,te['base'],test)
+    te,eh=observe(T,test,[tl],a.batch);te_edit=patch_logits(T,test,tl,eh['donor'][tl],a.batch);result['teacher_test_clean']=teacher_scores(te,test);result['teacher_test_edit']=edit_scores(te_edit,te['base'],test)
     result['teacher_test_sham']=score(patch_logits(T,test,tl,eh['base'][tl],a.batch),te['base'].argmax(-1))
     result['teacher_test_shuffled']=edit_scores(patch_logits(T,test,tl,eh['donor'][tl].roll(1,0),a.batch),te['base'],test)
-    z,k=fit_pca(th['base'][tl],a.latent);result['teacher_intermediate_probe']=ridge_accuracy(z(th['base'][tl]),target(train,'u','cpu'),z(eh['base'][tl]),target(test,'u','cpu'),a.symbols)
+    if not a.preflight_only:
+        tr,th=observe(T,train,[tl],a.batch);tr_edit=patch_logits(T,train,tl,th['donor'][tl],a.batch)
+        z,k=fit_pca(th['base'][tl],a.latent);result['teacher_intermediate_probe']=ridge_accuracy(z(th['base'][tl]),target(train,'u','cpu'),z(eh['base'][tl]),target(test,'u','cpu'),a.symbols)
     n_layers=len(T.layers);del T,teacher
     if device.type=='cuda':t.cuda.empty_cache()
     recipient,rtok=(ToyModel().to(device),ToyTokenizer()) if a.smoke else load(a.recipient,device)
-    # Require token alignment for this first same-family interface. Never silently reuse incompatible IDs.
-    if not a.smoke:
-        for c in cal[:8]:
-            for name in ('base','donor','cf'):
-                row=getattr(c,name); assert rtok.decode(row)==tok.decode(row),'tokenizer mismatch on prompts'
-        assert candidate_ids(rtok,a.symbols)==ids,'answer tokenizer mismatch'
-    S=Interface(recipient,pad,ids,device);sl=min(len(S.layers)-2,round(tl/max(n_layers-1,1)*(len(S.layers)-1)));result['selected_recipient_layer']=sl
+    # Semantic cases are identical but each model uses its own tokenizer/marker.
+    train,test=retokenize(train,rtok),retokenize(test,rtok)
+    rids=candidate_ids(rtok,a.symbols);rpad=rtok.pad_token_id if rtok.pad_token_id is not None else rtok.eos_token_id
+    S=Interface(recipient,rpad,rids,device);sl=min(len(S.layers)-2,round(tl/max(n_layers-1,1)*(len(S.layers)-1)));result['selected_recipient_layer']=sl
     ro,rh=observe(S,test,[sl],a.batch);re=patch_logits(S,test,sl,rh['donor'][sl],a.batch);result['frozen_recipient']={'gold':teacher_scores(ro,test),'edit':edit_scores(re,ro['base'],test)}
+    if a.preflight_only:
+        result['status']='preflight complete; compare held-out teacher and frozen recipient before training';save();print(result['status']);return
     rtr,rth=observe(S,train,[sl],a.batch);result['frozen_recipient']['intermediate_probe']=ridge_accuracy(rth['base'][sl],target(train,'u','cpu'),rh['base'][sl],target(test,'u','cpu'),a.symbols);save()
+    if not a.smoke and (min(result['teacher_test_clean'].values())<a.functional_gate or result['teacher_test_edit']['correct_and_changed_from_correct_base']<a.causal_gate or result['teacher_test_sham']<.99):
+        result['status']='stopped: teacher held-out qualification failed';save();print(result['status']);return
     result['arms']={}
     result['accounting']={'teacher_cal_forward_examples':len(cal)*(3+2*len(layers)),'teacher_train_test_forward_examples':4*(len(train)+len(test))+2*len(test),'student_training_forward_examples_per_arm':{arm:a.steps*a.batch*(4 if arm.startswith('causal') else 3) for arm in a.arms},'note':'counts exclude student evaluation; wall seconds logged; FLOPs not measured'}
     for arm in a.arms:

@@ -1,41 +1,30 @@
-# Qwen causal-interface qualification — 2026-12-14
+# Qwen causal interface — revised qualification protocol
 
-**Status: implementation and CPU smoke passed; no pretrained Qwen run.** This environment has 4 effective CPU cores, a 4 GiB cgroup memory limit, no CUDA/MPS, no Transformers package, no local Qwen checkpoints, and Hugging Face DNS resolution fails. The small random causal transformer used in `--smoke` is strictly a test double, not a scientific teacher. No claim of Qwen transfer, trained JEPA, or novel operation-family acquisition follows from the smoke.
+This revision supersedes the runner in the original reproduction archive, retained for provenance. Original methodological description remains in the previous commit. No pretrained Qwen result yet; CPU random-model smoke tests only.
 
-## Motivation and change from previous grafts
-The repository's `experiments/05-arc-graft/operation-transfer.md` reports that the older Qwen graft did not fit its own training cases even at 1,024 updates. Do not train another global encoder until we qualify an actual local computational interface. This pilot uses constrained two-hop random-map reasoning on Qwen; it tests whether a prefix state can carry an intermediate value, whether transferring that state causes the right counterfactual, and whether a frozen recipient can acquire the interface with less supervision. Random instance maps are new, but the algorithm family is familiar; this is not the final new-operation acquisition benchmark.
-
-## Task and intervention
-For a base prompt with maps f and g and start s, the required output is g(f(s)). A donor uses the same first map, a different start r, and an independently sampled second map d. Its answer d(f(r)) is required to differ from both the base answer and the desired counterfactual g(f(r)). A third ordinary prompt substitutes r into the base context. The capture point is the last token of a prefix containing f and s (or r) and an instruction to apply f, **before** g or d is seen. Donor and counterfactual prefixes are identical. A layerwise causal prefix-isolation check verifies that these states do not depend on later tokens (tolerance 0.05 absolute for native low-precision runs). Replace the base marker residual with the donor marker residual at the selected layer, then run the remainder of the original base prompt. The correct alternative is g(f(r)), not the donor's final answer. The teacher scan selects from three relative depths on calibration only; clean base/donor/counterfactual candidate accuracy must each be at least 90%, joint correct-clean/correct-edit accuracy at least 70%, and sham agreement at least 99%. These are proposed preflight thresholds, not previously established results. If a teacher fails, the script stops instead of training an unqualified recipient.
-
-Use native causal masks and native Qwen transformer blocks. Only selected marker activations and six answer logits per example are retained. The full vocabulary distribution is not evaluated: the experiment is constrained six-choice classification rather than free language generation. Input prompts are tokenized as prefix and suffix separately to identify the exact marker. Base prompts are checked for disjointness across calibration, training and held-out splits; semantic novelty beyond new instance mappings is not asserted. No target answer is inserted in the prompt.
-
-## GPU protocol
-Install PyTorch and a Qwen3-compatible Transformers release (e.g. `transformers>=4.51`); use local model snapshots. CUDA and MPS paths are implemented but untested here. Existing Tiny Prisms recipient path is normally `runs/glass/upstream/qwen3-0.6b`; point teacher to an independently available Qwen3-1.7B or 4B snapshot (or a task-qualified fine-tuned checkpoint). Start by qualifying the same local Qwen3-0.6B model as a teacher for interface debugging if no larger checkpoint is available; same-model qualification is not education. Teacher and recipient are loaded sequentially. BF16 on CUDA/MPS, FP32 CPU, frozen native model, SDPA. Token compatibility is checked; this initial runner does not handle unrelated tokenizers. On OOM reduce batch size to 1 or use a smaller teacher. No exact GPU time or memory measurement yet.
+## Local preflight (no training)
+Use the existing Qwen2.5-1.5B teacher and Qwen3-0.6B recipient, or Qwen3-1.7B if available. Wait until Gate 1 releases the Mac GPU; do not disrupt ongoing jobs. Both models loaded sequentially, each with its own tokenizer and answer IDs. Same checkpoint path is rejected unless explicitly allowed for debugging. Distinct paths alone do not prove distinct checkpoint contents: record checkpoint revisions/hashes locally.
 
 ```sh
-python qwen_gate.py --teacher /path/to/qwen3-1.7b --recipient /path/to/qwen3-0.6b --device cuda --preflight-only --out runs/qwen/preflight.json
-python qwen_gate.py --teacher /path/to/qwen3-1.7b --recipient /path/to/qwen3-0.6b --device cuda --seed 17 --steps 250 --batch 4 --out runs/qwen/s17_250.json
-# Repeat for seeds 18,19 and 1000 steps; compare acquisition curves at matched budget.
+python qwen_gate.py --teacher /path/to/qwen2.5-1.5b --recipient /path/to/qwen3-0.6b --device mps --batch 1 --preflight-only --out runs/qwen/preflight.json
 ```
 
-On Apple Silicon use `--device mps` (GPU dtype and memory may require adjustment). Do not interpret an unqualified teacher or a recipient that fails to fit as evidence against the abstraction hypothesis. Rank 64 and latent width 32 are initial design choices. The adapter is a two-linear residual bottleneck at the marker (not LoRA merged into Qwen weights), with a latent readout branch. PCA on teacher training markers provides an initial alignment target; this is not a learned JEPA, and does not assume native coordinates align. The recipient layer is selected at corresponding relative depth, not separately optimized. No donor model is needed for recipient inference, apart from computing a recipient donor prompt for causal evaluation. 
+The preflight screens three teacher depths using calibration only (clean accuracy >=90%, joint clean/correct edited output >=70%, sham >=99%). If calibration passes, it also reports held-out teacher fidelity and frozen recipient functional/causal fidelity, then stops without training. If the recipient already solves the task, this is interface qualification only; it cannot establish new capability acquisition. Select a harder or genuinely novel family on validation data before a transfer claim. Different checkpoint sizes are preferred. Native models must be qualified; the teacher's donor answer differs from the recipient counterfactual, and the captured prefix precedes the second map. A whole residual patch can transmit multiple variables, so the intervention is evidence for this interface, not unique localization of a variable.
 
-| Arm | Natural base/donor/input-edited teacher probabilities | Aligned passive marker trace | Teacher internal-patch probabilities |
-|---|---|---|---|
-| behavior | yes | no | no |
-| trace | yes | yes | no |
-| causal_behavior | yes | no | yes |
-| causal_trace | yes | yes | yes |
+## Matched comparison
+Run the same command without --preflight-only and with --steps 250 or 1000, separate output paths and seeds 17/18/19. Real training stops if the held-out teacher does not pass the predeclared qualification bars. (Use a separate untouched confirmatory split for later model selection.)
 
-The first two arms have equal number of student forward calls, as do the last two. The causal pair receives an additional internal intervention and forward call; do not directly claim an information-matched gain versus the natural pair. The same adapter parameterization is used in every arm; its bridge head has no loss in behavior arms and is not a learned alignment there. Logs include train update counts, measured wall times, forward example counts (excluding evaluation), fitting/held-out fidelity and adapter checkpoints. FLOPs, matched compute-to-threshold, longer-budget calibration learning curves, recipient causal shuffling and unrelated-task retention are not implemented yet. This is a qualification runner rather than the full acquisition experiment.
+| Arm | Supervision | Interface |
+|---|---|---|
+| frozen recipient | none | native |
+| gold_adapter | task labels only | same residual bottleneck |
+| gold_lora | task labels only | standard low-rank update of selected MLP down projection |
+| behavior | teacher natural candidate probabilities | same residual bottleneck |
+| trace | behavior + teacher PCA marker traces | same residual bottleneck |
+| causal_behavior | behavior + teacher edited candidate probabilities | same residual bottleneck |
+| causal_trace | trace + teacher edited candidate probabilities | same residual bottleneck |
 
-## Fidelity readouts
-- Functional: teacher and recipient exact candidate-choice accuracy on base, donor and natural input-edited cases; teacher agreement, both fit and held-out. Compare frozen recipient.
-- Representational: training-only PCA and ridge probe of the intermediate symbol in the teacher and recipient marker; bridge prediction R² versus held-out aligned teacher latent. Probe scores alone do not establish causal use; R² is meaningful primarily in trace-supervised arms.
-- Causal: actual internal substitution, gold correct alternative, donor answer rate, base answer rate, changed decisions, correct-and-changed from correct base, conditional correct alternative, teacher edit agreement, sham. Teacher also receives mismatched donor control. Evaluate these separately, not a single aggregate score.
+The two gold controls do not use teacher targets in their training loss; the layer choice and nominal bottleneck budget are shared, and evaluation uses common teacher reference. LoRA rank is rounded to nearest feasible parameter budget and actual count is logged; it acts across positions, unlike the marker adapter. Match training examples and report forward calls and measured time, not a claim of equal FLOPs. Causal arms use an extra forward, so trace vs causal-trace is not automatically compute matched. Compare at fixed updates and at matched forward count/time; for a stronger control add an extra natural forward to trace-only. Causal-trace must beat trace distillation at matched cost and fidelity, not just frozen recipient. Functional, representational and causal measures remain separate. Restricted candidate-choice task; no free generation or novel operation-family claim.
 
-If qualified, next add persistent variable slots and action-conditioned cross-view latent prediction over selected causal states, then compare against this direct trace-distillation baseline. Do not add JEPA complexity unless this simpler interface works. Next benchmark must hold out entire operation families, not just map instances; add actual learned teacher operations, intervention locations, size/depth extrapolation, and a recipient-independent new operation compiler. 
-
-## Executed smoke
-`python qwen_gate.py --smoke --out smoke.json` and `python qwen_gate.py --smoke --preflight-only --out preflight_smoke.json` both completed; Python compile passed. 6 calibration / 12 training / 6 test cases, four arms × 2 steps, 428 adapter parameters per arm. Prefix isolation error exactly zero at both scanned layers, 100% sham agreement in all four recipient arms. Base parameters had no gradients. Random model accuracy is meaningless and is retained in the raw JSON only for debugging. No pretrained weights or GPU runtime used. The smoke deliberately bypasses the preflight teacher-quality gate so every branch of the code can run; real mode does not bypass it. No repository mutation in this turn.
+## Executed checks
+`python qwen_gate.py --smoke --out smoke.json` and `python qwen_gate.py --smoke --preflight-only --out preflight_smoke.json` succeeded on CPU. Random toy model is not scientific evidence. No CUDA/MPS/real tokenizer or pretrained checkpoint tested.

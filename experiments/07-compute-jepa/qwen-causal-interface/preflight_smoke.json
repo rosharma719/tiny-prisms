@@ -2,7 +2,7 @@
   "config": {
     "teacher": null,
     "recipient": null,
-    "out": "preflight_smoke.json",
+    "out": "/mnt/data/qwen_fidelity_v2/preflight_smoke.json",
     "device": "auto",
     "seed": 17,
     "symbols": 6,
@@ -18,11 +18,14 @@
     "functional_gate": 0.9,
     "causal_gate": 0.7,
     "arms": [
+      "gold_adapter",
+      "gold_lora",
       "behavior",
       "trace",
       "causal_behavior",
       "causal_trace"
     ],
+    "allow_same_checkpoint": false,
     "smoke": true,
     "preflight_only": true
   },
@@ -60,5 +63,43 @@
     }
   ],
   "selected_teacher_layer": 0,
-  "status": "preflight passed; no recipient trained"
+  "teacher_test_clean": {
+    "base": 0.1666666716337204,
+    "donor": 0.5,
+    "cf": 0.0
+  },
+  "teacher_test_edit": {
+    "correct_alternative": 0.0,
+    "donor_answer": 0.5,
+    "base_answer": 0.1666666716337204,
+    "changed": 0.0,
+    "correct_and_changed_from_correct_base": 0.0,
+    "conditional_on_clean_correct": 0.0
+  },
+  "teacher_test_sham": 1.0,
+  "teacher_test_shuffled": {
+    "correct_alternative": 0.0,
+    "donor_answer": 0.5,
+    "base_answer": 0.1666666716337204,
+    "changed": 0.0,
+    "correct_and_changed_from_correct_base": 0.0,
+    "conditional_on_clean_correct": 0.0
+  },
+  "selected_recipient_layer": 0,
+  "frozen_recipient": {
+    "gold": {
+      "base": 0.0,
+      "donor": 0.1666666716337204,
+      "cf": 0.5
+    },
+    "edit": {
+      "correct_alternative": 0.5,
+      "donor_answer": 0.1666666716337204,
+      "base_answer": 0.0,
+      "changed": 0.0,
+      "correct_and_changed_from_correct_base": 0.0,
+      "conditional_on_clean_correct": null
+    }
+  },
+  "status": "preflight complete; compare held-out teacher and frozen recipient before training"
 }
