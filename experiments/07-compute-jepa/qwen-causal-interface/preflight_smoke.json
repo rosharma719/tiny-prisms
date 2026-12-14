@@ -1,0 +1,64 @@
+{
+  "config": {
+    "teacher": null,
+    "recipient": null,
+    "out": "preflight_smoke.json",
+    "device": "auto",
+    "seed": 17,
+    "symbols": 6,
+    "cal": 6,
+    "train": 12,
+    "test": 6,
+    "batch": 3,
+    "steps": 2,
+    "rank": 8,
+    "latent": 4,
+    "lr": 0.001,
+    "trace_weight": 0.25,
+    "functional_gate": 0.9,
+    "causal_gate": 0.7,
+    "arms": [
+      "behavior",
+      "trace",
+      "causal_behavior",
+      "causal_trace"
+    ],
+    "smoke": true,
+    "preflight_only": true
+  },
+  "device": "cpu",
+  "scope": "random tiny hook smoke, NOT Qwen",
+  "teacher_cal_clean": {
+    "base": 0.1666666716337204,
+    "donor": 0.5,
+    "cf": 0.0
+  },
+  "prefix_isolation_max_error": {
+    "0": 0.0,
+    "1": 0.0
+  },
+  "scan": [
+    {
+      "layer": 0,
+      "correct_alternative": 0.0,
+      "donor_answer": 0.5,
+      "base_answer": 0.1666666716337204,
+      "changed": 0.0,
+      "correct_and_changed_from_correct_base": 0.0,
+      "conditional_on_clean_correct": 0.0,
+      "sham": 1.0
+    },
+    {
+      "layer": 1,
+      "correct_alternative": 0.0,
+      "donor_answer": 0.5,
+      "base_answer": 0.1666666716337204,
+      "changed": 0.0,
+      "correct_and_changed_from_correct_base": 0.0,
+      "conditional_on_clean_correct": 0.0,
+      "sham": 1.0
+    }
+  ],
+  "selected_teacher_layer": 0,
+  "status": "preflight passed; no recipient trained"
+}
