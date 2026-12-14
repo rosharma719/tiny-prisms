@@ -98,6 +98,11 @@ def validate(args):
 
 def model_strings(names):
     strings = set()
+    if "process-mlp" in names:
+        from atlas.process.teacher_weights import ArrayMLP
+
+        strings |= {layer_string(key, tuple(value.shape))
+                    for key, value in ArrayMLP().state_dict().items()}
     if "stage9" in names:
         from atlas.stage9.model import Reasoner, WitnessReasoner
         for width in (8, 16, 48):

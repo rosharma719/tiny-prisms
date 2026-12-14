@@ -4,6 +4,8 @@ Can a code inferred from a few observations generate an executable specialist th
 
 The [compare-exchange follow-up](acquisition.md) tests acquisition of an operation absent from pretraining and separates the effects of intervention evidence and training losses.
 
+The [Theta comparison](theta-comparison.md) tests reconstruction of the same independently trained teachers from weights and from functional observations and documents the standalone inference interface.
+
 ## Setup
 
 Each program runs three operations on a four-cell array of values from 0 to 4. The training vocabulary includes copying between cells, permuting cells, and incrementing individual values modulo five. A set encoder observes 12 support examples and emits three latent codes. A recurrent graph executor and an architecture-conditioned hypernetwork share the codes. The hypernetwork generates the weights of three successive transition modules for either an MLP or a graph network. The compiled module takes query states and its generated weights.

@@ -4,10 +4,12 @@ import pytest
 import torch
 
 from atlas.process.acquisition import Acquisition, standalone_observations
+from atlas.process.artifact import load_specialist, parse_states, save_specialist
 from atlas.process.corpus import array_view, observation, selection_trace
 from atlas.process.models import ARCHITECTURES, ProcessAutoencoder, Specialist, rollout
 from atlas.process.neural_teacher import observe
 from atlas.process.tasks import CELLS, PLACE, VALUES, Lab
+from atlas.process.teacher_weights import ArrayMLP, MLP, pack_mlp
 
 
 def test_composition_split_removes_behavioral_aliases():
@@ -99,6 +101,31 @@ def test_latent_updates_compile_without_changing_familiar_primitive_weights():
     familiar = ~torch.isin(torch.arange(len(lab.ops)), novel)
     torch.testing.assert_close(original[familiar], updated[familiar])
     assert (original[novel] != updated[novel]).any(dim=-1).all()
+
+
+def test_theta_teacher_layout_preserves_the_existing_mlp_execution():
+    weights = torch.randn(3, MLP.count, generator=torch.Generator().manual_seed(12))
+    states = torch.tensor([[0, 1, 2, 3], [3, 0, 4, 2]])
+    teacher = ArrayMLP()
+    teacher.set_packed(weights)
+    torch.testing.assert_close(pack_mlp(teacher.state_dict()), weights)
+    expected = Specialist(MLP, weights)(states, start=1)
+    torch.testing.assert_close(teacher(states, start=1), expected)
+
+
+def test_portable_specialist_preserves_its_architecture_and_trace(tmp_path):
+    states = parse_states("[[0,1,2,3],[3,0,4,2]]")
+    rng = torch.Generator().manual_seed(9)
+    for architecture in ARCHITECTURES:
+        specialist = Specialist(architecture, torch.randn(3, architecture.count, generator=rng))
+        path = tmp_path / f"{architecture.name}.safetensors"
+        save_specialist(specialist, path)
+        loaded = load_specialist(path)
+        assert loaded.architecture == architecture
+        torch.testing.assert_close(loaded(states, start=1), specialist(states, start=1))
+
+    with pytest.raises(ValueError, match="integers"):
+        parse_states("[[true,1,2,3]]")
 
 
 @torch.no_grad()

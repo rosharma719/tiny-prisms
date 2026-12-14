@@ -30,12 +30,15 @@ def train_reference(lab, programs, arch, steps, rng):
 
 
 @torch.no_grad()
-def observe(architecture, weights, support_inputs, rng):
+def observe(architecture, weights, support_inputs, rng, *, intervention_plan=None):
     """Record the teacher's own predictions and responses to edits of its states."""
     predictions = rollout(architecture.transition, weights, support_inputs).argmax(-1)
     before = torch.cat((support_inputs.unsqueeze(2), predictions[:, :, :-1]), dim=2)
-    positions = torch.randint(CELLS, (*before.shape[:-1], 1), generator=rng)
-    change = torch.randint(1, VALUES, positions.shape, generator=rng)
+    if intervention_plan is None:
+        positions = torch.randint(CELLS, (*before.shape[:-1], 1), generator=rng)
+        change = torch.randint(1, VALUES, positions.shape, generator=rng)
+    else:
+        positions, change = intervention_plan
     edited = before.scatter(-1, positions, (before.gather(-1, positions) + change) % VALUES)
     after_edit = local_transitions(architecture.transition, weights, edited).argmax(-1)
     return torch.stack((before, predictions, edited, after_edit), dim=3)

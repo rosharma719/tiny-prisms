@@ -19,7 +19,7 @@ def loss(logits, target):
     return F.cross_entropy(logits.flatten(0, -2), target.flatten())
 
 
-def fit(lab, evidence, args, seed, *, causal_loss=None):
+def fit(lab, evidence, args, seed, *, causal_loss=None, episodes=None):
     if causal_loss is None:
         causal_loss = evidence == "causal"
     torch.manual_seed(seed)
@@ -27,10 +27,15 @@ def fit(lab, evidence, args, seed, *, causal_loss=None):
     model = ProcessAutoencoder()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.002)
     for step in range(args.steps):
-        indices = torch.randint(len(lab.train), (args.batch,), generator=rng)
-        support, trace, interventions, effects = lab.sample(
-            lab.train[indices], args.shots, args.train_queries, rng
-        )
+        if episodes is None:
+            indices = torch.randint(len(lab.train), (args.batch,), generator=rng)
+            programs = lab.train[indices]
+            support, trace, interventions, effects = lab.sample(
+                programs, args.shots, args.train_queries, rng
+            )
+            continuation = lab.suffix(programs, interventions[:, :, 1], start=1) if causal_loss else None
+        else:
+            support, trace, interventions, effects, continuation = episodes(rng)
         code = model.encoder(support, evidence)
         architecture = step % len(ARCHITECTURES)
         targets = [(ARCHITECTURES[architecture].transition, model.weights(code, architecture))]
@@ -49,7 +54,7 @@ def fit(lab, evidence, args, seed, *, causal_loss=None):
                 objective = objective + loss(local_transitions(transition, parameters, interventions), effects)
                 objective = objective + loss(
                     rollout(transition, parameters, interventions[:, :, 1], start=1)[:, :, -1],
-                    lab.suffix(lab.train[indices], interventions[:, :, 1], start=1),
+                    continuation,
                 )
             objectives.append(objective)
         optimizer.zero_grad()

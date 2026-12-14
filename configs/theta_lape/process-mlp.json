@@ -1,0 +1,14 @@
+[
+ "name: steps.0.input.bias, shape: (24,)",
+ "name: steps.0.input.weight, shape: (24, 20)",
+ "name: steps.0.output.bias, shape: (20,)",
+ "name: steps.0.output.weight, shape: (20, 24)",
+ "name: steps.1.input.bias, shape: (24,)",
+ "name: steps.1.input.weight, shape: (24, 20)",
+ "name: steps.1.output.bias, shape: (20,)",
+ "name: steps.1.output.weight, shape: (20, 24)",
+ "name: steps.2.input.bias, shape: (24,)",
+ "name: steps.2.input.weight, shape: (24, 20)",
+ "name: steps.2.output.bias, shape: (20,)",
+ "name: steps.2.output.weight, shape: (20, 24)"
+]
