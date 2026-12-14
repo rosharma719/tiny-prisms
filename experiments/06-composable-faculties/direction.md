@@ -28,6 +28,32 @@ Progress on one is not evidence for another. The census shows identification can
 
 A network is treated as a dynamical system. Its weights specify the dynamics, and its activations show them in action. The aim is a learned model of another network: one that can observe its activations, probe it with new inputs, intervene on its states, and predict how it responds. Reconstruction and transfer come after that model works. Weights are an input to it (structure, connectivity, transition functions, a source of informative probes), not something to compress into one vector first. No faculty taxonomy, operation labels or fixed computational boundaries are supplied.
 
+## Framing: a predictive model of computation
+
+The program can be read as JEPA applied to learned computation. A conventional JEPA learns a world model of physical reality from images or video. Here the world model is of computation, learned from the behavior of neural networks.
+
+| Conventional JEPA | Computational JEPA |
+| --- | --- |
+| Images or video | Weights, activations, execution traces |
+| Physical objects | Computational concepts and structures |
+| Physical laws | Learned operations and transformations |
+| Motion through space | Evolution of computational states |
+| Different camera angles | Functionally equivalent neural implementations |
+| Physical interventions | Interventions on neural computation |
+
+The aim is not to reconstruct weights or predict every activation. It is to predict computation in a learned abstract representation and so capture the predictable structure beneath the raw implementation. Beyond prediction, the program adds four steps:
+
+- **Discover** the concepts, structures and operations underlying computation.
+- **Intervene** to establish their causal properties.
+- **Compose** learned operations into computations not seen before.
+- **Transfer** those capabilities to other networks.
+
+Theta is a possible source of structural evidence, JEPA is the representation-learning framework, and neural compilation is the downstream application.
+
+This sharpens what the benchmark should test. The primary measure is not whether a BFS network can be reconstructed. It is whether observing BFS, sorting and shortest-path networks yields abstractions that help understand or acquire a different algorithm (the held-out-algorithm split of the dynamics track, and the Acquisition track).
+
+The central hypothesis is that computation has a learnable, transferable latent structure. JEPA is the proposed mechanism for finding it, not the hypothesis. Keeping the two apart keeps the hypothesis falsifiable: a failed JEPA does not refute it, and a working JEPA must still show transfer to count as evidence for it.
+
 ## Tracks
 
 | Priority | Track | First experiment | Counts as progress |

@@ -15,3 +15,4 @@ runs/emergence/
 /runs/glass/upstream/
 /runs/census/src/
 !runs/trackc_modadd/frozen.json
+/runs/interpbench/src/
