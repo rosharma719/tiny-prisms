@@ -92,7 +92,8 @@ Added on 2026-12-14, after the 16-node runs had started and before any final res
 - The three new conditions run on the GPU (MPS, memory capped at about 4 GB), one at a time, after each candidate's sweep finishes.
 - The baseline continues on CPU unchanged.
 - Its saved models are re-scored at every size with `simulator sizes`.
-- Measured step times on the GPU are about 0.65 s for step, 2.5–3.5 s for replica, 1.7 s for triangle and 0.6–1 s for memory, about 5.8 s per step across the four candidates. Three conditions × 3,000 steps therefore take about 14.5 hours per seed and 29 hours for both, plus evaluation.
+- Measured step times on the GPU are about 0.65 s for step, 2.5–3.5 s for replica, 1.7 s for triangle and 0.6–1 s for memory, about 5.8 s per step across the four candidates. Three conditions × 3,000 steps therefore take about 14.5 hours per seed and 29 hours for both. Evaluating at all four sizes adds about 15 minutes per model, about 6 hours over the 24 runs.
+- Late loops are easy on local accuracy: the teacher has settled by loop 3, so one step from its true state keeps the decision. Read local accuracy at loops 1–3.
 
 ## Reproduction
 
