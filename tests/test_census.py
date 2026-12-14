@@ -46,3 +46,17 @@ def test_census_invariants_are_exact_under_the_verified_symmetries_and_not_under
     for kind in KINDS:
         moved = invariants(convert(permute(flat, kind, rng)))
         assert np.allclose(moved, base, atol=1e-5) == (kind != "broken"), kind
+
+
+def test_canonical_order_is_the_same_for_every_symmetric_copy():
+    from atlas.census.symmetry import canonical, permute
+
+    rng = np.random.default_rng(1)
+    D, M, h = 8, 6, 4
+    shapes = {"blk/a": (D, D), "blk/b": (D, D), "blk/g": (D, D), "blk/o": (D, D), "blk/f1": (D, M), "blk/f2": (M, D),
+              "blk/ba": (D,), "blk/bb": (D,), "blk/bg": (D,), "blk/bo": (D,), "blk/bf1": (M,), "blk/bf2": (D,),
+              "blk/th_t": (h,), "in30/e2": (3, D), "w_mask": (D,)}
+    flat = {k: rng.normal(size=s).astype(np.float32) for k, s in shapes.items()}
+    reference = canonical(flat)
+    copy = canonical(permute(flat, "all", rng))
+    assert all(np.array_equal(reference[k], copy[k]) for k in reference)

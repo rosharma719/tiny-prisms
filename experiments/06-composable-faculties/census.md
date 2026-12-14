@@ -57,6 +57,19 @@ Each census network then got three functionally identical copies, each under a f
 
 To Theta, a reordered copy of a network is as far from its original as another seed of the same algorithm. Theta chunks each tensor into tokens in stored order and averages the latents. Whatever it learned about weights, it learned in one coordinate system per network, so two trained networks can be compared only if their units happen to align. This is the bottleneck the CLRS reconstruction review suspected in pooled weight encoders, measured directly.
 
+### Canonical order does not rescue Theta
+
+If unit order were Theta's only problem, giving every network one canonical order should fix it. `symmetry.canonical` sorts each verified group by a key the other groups leave unchanged: residual channels by the norm of their row across a, b, g and f1, then count pairs, witness channels and MLP units by the norms of their incoming weights. Any two symmetric copies become bit-identical, and the canonical network's predictions equal the original's after every loop (checked on BFS, insertion sort and LCS).
+
+| Core weights, canonical order | Top-1 | mAP | Nearest neighbor shares the seed |
+| --- | ---: | ---: | ---: |
+| Released Theta | 1.1% | 0.072 | 41% (was 100%) |
+| Random Theta | 0.0% | 0.047 | 32% |
+| Raw weights | 5.6% | 0.101 | 38% |
+| Singular-value spectra (unchanged) | 71.1% | 0.781 | 22% |
+
+Canonical order removes the shared-initialization confound but does not align units that do the same job in different seeds. Norm order is a canonical form, not a correspondence. Theta's between-algorithm functional correlation falls from 0.41 to 0.12 under it. That signal is not specific to same-seed pairs: computed from same-seed pairs alone it is 0.21, and from cross-seed pairs alone 0.22, neither significant on its own. It is weak, and it depends on the stored coordinates. Using Theta on networks from independent runs would need a true alignment, for example weight or activation matching across seeds, before encoding.
+
 ## Do weights track what networks compute?
 
 Retrieval asks only whether algorithm labels can be recovered. A stricter test compares weight distances with functional distance. [`atlas/census/activations.py`](../../atlas/census/activations.py) runs the 36 census networks of the 12 graph tasks on one shared probe set: the 32 Bellman–Ford validation graphs, 16 nodes each, weighted, with a source. It records the pair states after the input embedding (loop 0) and after each of 8 loops. Functional similarity is linear CKA over real node pairs. CKA does not change under any permutation, or rotation, of the channels.
@@ -99,7 +112,7 @@ Three points:
 ## What this changes
 
 - **06A gate: failed.** Theta-200M embeddings are not used as the representation of computation in phase 07. Activations are the stronger signal here: after eight loops, CKA retrieves the algorithm for 91.7% of graph-task networks, above every weight representation on the same networks. The behavior arm remains open.
-- **Structure-preserving weight processing is necessary but not sufficient.** Exact invariance fixed retrieval and network-level functional tracking. Hand-built invariants still did not capture the computation beyond the interface. A learned encoder must respect the verified symmetries, for example a graph metanetwork over the block's units or an encoder trained on permuted views, and it must be judged by the partialled functional test, not by retrieval.
+- **Structure-preserving weight processing is necessary but not sufficient.** Exact invariance fixed retrieval and network-level functional tracking; a canonical unit order did not, because it does not establish correspondence across runs. Hand-built invariants still did not capture the computation beyond the interface. A learned encoder must respect the verified symmetries, for example a graph metanetwork over the block's units or an encoder trained on permuted views, and it must be judged by the partialled functional test, not by retrieval.
 - **Teacher population.** The 90 census networks now have a verified symmetry group, a reproducible forward pass, and a functional similarity matrix for the 36 graph-task networks. This expands the six training checkpoints of the [CLRS reconstruction](../process-reconstruction/clrs-discovery.md) by fifteen times under one block configuration.
 
 ## Reproduce
@@ -123,6 +136,7 @@ runs/emergence/theta-env/bin/python -m atlas.census.embed
 runs/emergence/theta-env/bin/python -m atlas.census.analyze
 runs/emergence/theta-env/bin/python -m atlas.census.theta_views
 runs/emergence/theta-env/bin/python -m atlas.census.functional
+runs/emergence/theta-env/bin/python -m atlas.census.canonical_theta
 ```
 
 The first LAPE run left out Theta's layer prompt and failed its own reproduction check against Theta's stored vectors (mean cosine 0.74). With the prompt, it passed at 0.9997 mean and 0.9988 minimum over 40 stored strings, and only then embedded the 59 Cold Attention layer strings.
