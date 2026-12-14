@@ -68,7 +68,26 @@ If unit order were Theta's only problem, giving every network one canonical orde
 | Raw weights | 5.6% | 0.101 | 38% |
 | Singular-value spectra (unchanged) | 71.1% | 0.781 | 22% |
 
-Canonical order removes the shared-initialization confound but does not align units that do the same job in different seeds. Norm order is a canonical form, not a correspondence. Theta's between-algorithm functional correlation falls from 0.41 to 0.12 under it. That signal is not specific to same-seed pairs: computed from same-seed pairs alone it is 0.21, and from cross-seed pairs alone 0.22, neither significant on its own. It is weak, and it depends on the stored coordinates. Using Theta on networks from independent runs would need a true alignment, for example weight or activation matching across seeds, before encoding.
+Canonical order removes the shared-initialization confound but does not align units that do the same job in different seeds. Norm order is a canonical form, not a correspondence. Theta's between-algorithm functional correlation falls from 0.41 to 0.12 under it. That signal is not specific to same-seed pairs: computed from same-seed pairs alone it is 0.21, and from cross-seed pairs alone 0.22, neither significant on its own. It is weak, and it depends on the stored coordinates. It is also fragile: z-scored over the 36 graph-task networks instead of all 90 census networks, the same correlation is 0.05.
+
+### Activation alignment helps raw weights more than Theta
+
+A true correspondence needs units matched by what they do. [`atlas/census/align.py`](../../atlas/census/align.py) matches every graph-task network to one reference (BFS seed 0), using activations on the shared probe graphs and Hungarian matching on correlation within each verified group:
+- residual channels by pair states;
+- count pairs and witness channels by test scores;
+- MLP units by their hidden activations.
+
+The matched reordering is a composition of verified symmetries, so each aligned network computes what its original does. Matched units correlate at 0.43 on average for residual channels (0.65 to 0.76 between seeds of BFS itself), 0.40 to 0.41 for test channels, and 0.20 for MLP units.
+
+| 36 graph-task networks, core weights | Top-1 | mAP | Nearest neighbor shares the seed |
+| --- | ---: | ---: | ---: |
+| Raw weights, stored order | 0.0% | | 100% |
+| Raw weights, activation-aligned | 58.3% | 0.680 | 22% |
+| Released Theta, stored order | 0.0% | 0.072 | 100% |
+| Released Theta, activation-aligned | 25.0% | 0.307 | 28% |
+| Singular-value spectra | 86.1% | 0.913 | 14% |
+
+Alignment is a real correspondence: raw weights go from useless to 58% retrieval. Theta improves, but it falls well below the aligned raw weights it encodes, so its encoding loses algorithm information that the coordinates carry. None of the four aligned or unaligned representations tracks loop-8 function once loop-0 similarity is partialled out (all partial correlations between −0.07 and 0.03, p > 0.4).
 
 ## Do weights track what networks compute?
 
@@ -106,13 +125,13 @@ They are exactly invariant under every verified symmetry; the largest change is 
 Three points:
 
 - **Network level.** The invariants track functional distance best (0.39), and Theta not at all (0.02). The unit-order effect above swamps Theta's network-level distances.
-- **Algorithm level.** Averaging over seeds cancels the ordering noise. Theta's task-averaged distances then track between-algorithm functional similarity best of all (0.41). Released Theta carries information about the computation that random Theta does not, hidden under the coordinate-dependent component.
+- **Algorithm level.** Averaging over seeds cancels the ordering noise. Theta's task-averaged distances then track between-algorithm functional similarity best of all (0.41), where random Theta shows nothing. This signal is fragile: it falls to 0.12 under a canonical unit order and to 0.05 when z-scored over the 36 graph networks alone (see above).
 - **The interface confound.** Every representation tracks loop-0 similarity at least as well as loop-8 similarity. Loop 0 is the input embedding alone, before any computation. With it partialled out, nothing reaches p < 0.05. What weights reveal about algorithm similarity here is mostly which algorithms read similar inputs, not how they process them.
 
 ## What this changes
 
 - **06A gate: failed.** Theta-200M embeddings are not used as the representation of computation in phase 07. Activations are the stronger signal here: after eight loops, CKA retrieves the algorithm for 91.7% of graph-task networks, above every weight representation on the same networks. The behavior arm remains open.
-- **Structure-preserving weight processing is necessary but not sufficient.** Exact invariance fixed retrieval and network-level functional tracking; a canonical unit order did not, because it does not establish correspondence across runs. Hand-built invariants still did not capture the computation beyond the interface. A learned encoder must respect the verified symmetries, for example a graph metanetwork over the block's units or an encoder trained on permuted views, and it must be judged by the partialled functional test, not by retrieval.
+- **Structure-preserving weight processing is necessary but not sufficient.** Exact invariance fixed retrieval and network-level functional tracking; a canonical unit order did not, because it does not establish correspondence across runs. Activation alignment does establish one, and raw weights then retrieve 58% of graph networks, but Theta on aligned weights reaches only 25%. Hand-built invariants still did not capture the computation beyond the interface. A learned encoder must respect the verified symmetries, for example a graph metanetwork over the block's units or an encoder trained on permuted views, and it must be judged by the partialled functional test, not by retrieval.
 - **Teacher population.** The 90 census networks now have a verified symmetry group, a reproducible forward pass, and a functional similarity matrix for the 36 graph-task networks. This expands the six training checkpoints of the [CLRS reconstruction](../process-reconstruction/clrs-discovery.md) by fifteen times under one block configuration.
 
 ## Reproduce
@@ -137,6 +156,8 @@ runs/emergence/theta-env/bin/python -m atlas.census.analyze
 runs/emergence/theta-env/bin/python -m atlas.census.theta_views
 runs/emergence/theta-env/bin/python -m atlas.census.functional
 runs/emergence/theta-env/bin/python -m atlas.census.canonical_theta
+PYTHONPATH=runs/census/src/cold-attention:. runs/census/jax-env/bin/python -m atlas.census.align record
+runs/emergence/theta-env/bin/python -m atlas.census.align embed
 ```
 
 The first LAPE run left out Theta's layer prompt and failed its own reproduction check against Theta's stored vectors (mean cosine 0.74). With the prompt, it passed at 0.9997 mean and 0.9988 minimum over 40 stored strings, and only then embedded the 59 Cold Attention layer strings.
