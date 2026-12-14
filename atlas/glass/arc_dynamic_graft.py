@@ -74,6 +74,30 @@ def prompt_for(case, shape, suggestion=None):
     return text + f"Output dimensions: {h} rows, {w} columns.\nOutput:"
 
 
+def recipient_prompt(arm, case, shape, suggestion):
+    """The recipient's prompt. Only the delegation arms see the native grid."""
+    h, w = shape
+    dims = f"Output dimensions: {h} rows, {w} columns.\n"
+    if arm == "tool":
+        return prompt_for(case, shape, suggestion)
+    if arm == "tool-answer":
+        # The solver's grid sits after the query, framed as this query's answer.
+        text = question(case).removesuffix("Output:")
+        return (
+            text
+            + f"A verified solver's output for this input is: {grid_text(suggestion)};\n"
+            + "Copy that output exactly.\n"
+            + dims
+            + "Output:"
+        )
+    if arm == "copy":
+        # The qualified copy contract, with no demonstrations.
+        from .arc_oracle_v2 import copy_prompt
+
+        return copy_prompt(suggestion).removesuffix("Output:") + dims + "Output:"
+    return prompt_for(case, shape)
+
+
 def refresh_indices(events_by_position):
     """Map each color position to the most recent scheduled readout position."""
     colors = 0
@@ -342,13 +366,15 @@ def rollout(
     head,
     recovery,
     device,
+    donor_cases=None,
 ):
     logits_interface = arm.startswith("logit")
     closed = arm.endswith(("-closed", "-shuffled")) or arm == "native"
     shuffled = arm.endswith("-shuffled")
     static = arm.endswith("-static")
     native_only = arm == "native"
-    aliases = donor_order(arm, cases)
+    # A caller that splits a panel passes each row's donor case explicitly.
+    aliases = donor_cases if donor_cases is not None else donor_order(arm, cases)
     # The shuffled permutation stays within the exposed and screened panels.
     if shuffled and any(
         a.panel != b.panel or a.family == b.family
@@ -362,7 +388,7 @@ def rollout(
         else QwenCursor(
             decoder,
             [
-                prompt_for(c, shape, suggestions[j] if arm == "tool" else None)
+                recipient_prompt(arm, c, shape, suggestions[j])
                 for j, (c, shape) in enumerate(zip(cases, shapes, strict=True))
             ],
         )
@@ -474,7 +500,7 @@ def ideal_cost(
         for i, (c, shape) in enumerate(zip(cases, shapes, strict=True)):
             pre = len(
                 decoder.pre_ids(
-                    prompt_for(c, shape, suggestions[i] if arm == "tool" else None)
+                    recipient_prompt(arm, c, shape, suggestions[i])
                 )
             ) + len(decoder.post_ids)
             ev = events(shape)

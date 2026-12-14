@@ -327,3 +327,31 @@ def test_dynamic_graft_refresh_counts_only_colors_and_scores_recovery_suffix():
     row = scores_for([case], [[[0, 8, 7]]], recovery=True)[0]
     assert row["first_error"] and row["exact"] and row["cell_correct"] == 2
     assert not scores_for([case], [[[0, 8]]], recovery=True)[0]["exact"]
+
+
+def test_delegation_prompts_place_the_native_grid_as_framed():
+    from atlas.glass.arc_dynamic_graft import recipient_prompt
+    from atlas.glass.arc_graft_data import Case
+
+    task = {"train": [{"input": [[1]], "output": [[2]]}], "test": [{"input": [[3]], "output": [[4]]}]}
+    case = Case("one", "one", "fixture", task)
+    grid = [[4, 5]]
+    tool = recipient_prompt("tool", case, (1, 2), grid)
+    answer = recipient_prompt("tool-answer", case, (1, 2), grid)
+    copy = recipient_prompt("copy", case, (1, 2), grid)
+    plain = recipient_prompt("frozen", case, (1, 2), grid)
+    assert tool.index("suggests: 45;") < tool.index("Input: 3")
+    assert answer.index("Input: 3") < answer.index("is: 45;")
+    assert "Input: 1" not in copy and "Grid: 45;" in copy
+    assert "45" not in plain
+    assert all(p.endswith("Output dimensions: 1 rows, 2 columns.\nOutput:") for p in (tool, answer, copy, plain))
+
+
+def test_operation_code_split_is_by_task_and_never_shows_the_query():
+    from atlas.glass.arc_operation_code import items, split
+
+    rows = items()
+    train, held = split(rows)
+    assert {r[0] for r in train}.isdisjoint({r[0] for r in held})
+    for _task, demos, query in rows[:50]:
+        assert query not in demos and len(demos) >= 2

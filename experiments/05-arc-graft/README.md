@@ -6,6 +6,7 @@
 - [Representation and decoding audit](representation-audit.md) compares pooled and structured native states, the native autoregressive suffix, and frozen Qwen's ability to reproduce a supplied correct grid.
 - [Native decoding and output qualification](native-decoding-audit.md) verifies the native post-loop readout, tests structured copying on pilot and random grids, and checks a stepwise cursor for scheduled donor access.
 - [Dynamic recurrent and post-coda grafts](dynamic-boundaries.md) ablates native recurrence depth by phase and compares static, open-loop, closed-loop and wrong-puzzle donor readouts at two boundaries, with an error-recovery assay. Deep prefill with shallow decoding reproduced every 6/6 grid at 92% of its estimated FLOPs. No learned graft solved a compact case; the native continuation solved 5/6.
+- [Bounded graft budget, delegation, and operation codes](operation-transfer.md) explains the delegation failure (demonstrations in context override the supplied grid; with a bare copy prompt Qwen copied 6/6), and refits the dynamic graft up to 1,024 updates. It never fitted its own training cases, so the architecture is deprioritized. The operation-code assay is in progress.
 - [Evaluation protocol](protocol.md) defines what a capability claim would require, how to qualify the data split, and how to compare compute and retention.
 
 The pilot uses exposed public ARC-AGI-2 items for reproduction and screened ARC-Mini families for a separate diagnostic. A defensible held-out ARC-AGI-2 panel is still needed for a headline result.
