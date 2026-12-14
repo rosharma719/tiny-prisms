@@ -1,0 +1,93 @@
+{
+ "method": "obs-recon",
+ "seed": 2,
+ "world": "corpus",
+ "n_train": 300,
+ "n_train_nets": 585,
+ "n_heldout_nets": 90,
+ "n_params": 217059,
+ "heldout": {
+  "1": {
+   "token_acc": 0.42572916666666666,
+   "exact": 0.14322916666666666
+  },
+  "2": {
+   "token_acc": 0.4593055555555556,
+   "exact": 0.15034722222222222
+  },
+  "4": {
+   "token_acc": 0.460625,
+   "exact": 0.1439236111111111
+  },
+  "8": {
+   "token_acc": 0.46774305555555556,
+   "exact": 0.13090277777777778
+  },
+  "16": {
+   "token_acc": 0.46836805555555555,
+   "exact": 0.13559027777777777
+  },
+  "32": {
+   "token_acc": 0.47069444444444447,
+   "exact": 0.13767361111111112
+  }
+ },
+ "seen_new_seed": {
+  "1": {
+   "token_acc": 0.3681066176470588,
+   "exact": 0.11534926470588236
+  },
+  "4": {
+   "token_acc": 0.40441176470588236,
+   "exact": 0.10753676470588236
+  },
+  "16": {
+   "token_acc": 0.4365808823529412,
+   "exact": 0.11534926470588236
+  },
+  "32": {
+   "token_acc": 0.4430147058823529,
+   "exact": 0.11534926470588236
+  }
+ },
+ "swap_heldout_K16": {
+  "own": 0.44166030696175695,
+  "swap_donor": 0.44216908335453237,
+  "swap_recipient": 0.10120410412956839,
+  "half_donor": 0.3257016874417027,
+  "half_recipient": 0.3069193589417451
+ },
+ "collapse": {
+  "train": {
+   "n_nets": 585,
+   "code_before_norm": {
+    "eff_rank": 23.63,
+    "spread": 0.8816,
+    "signal": 21.054,
+    "scale": 10.6771
+   },
+   "code_after_norm": {
+    "eff_rank": 24.48,
+    "spread": 0.8882,
+    "signal": 20.14,
+    "scale": 7.8436
+   }
+  },
+  "heldout": {
+   "n_nets": 90,
+   "code_before_norm": {
+    "eff_rank": 20.79,
+    "spread": 0.7771,
+    "signal": 18.518,
+    "scale": 10.8208
+   },
+   "code_after_norm": {
+    "eff_rank": 21.57,
+    "spread": 0.7575,
+    "signal": 17.721,
+    "scale": 7.9035
+   }
+  }
+ },
+ "seconds": 1009
+}

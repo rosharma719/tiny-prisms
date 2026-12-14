@@ -9,6 +9,7 @@ computes its program exactly, but their hidden units are arranged differently.
 from __future__ import annotations
 
 import itertools
+import os
 import time
 from dataclasses import dataclass
 
@@ -16,6 +17,8 @@ import torch
 import torch.nn.functional as F
 
 L, V = 5, 7
+# CPU by default; the rented-GPU runner sets CJEPA_DEVICE=cuda
+DEVICE = torch.device(os.environ.get("CJEPA_DEVICE", "cpu"))
 
 
 def _sort(x):
@@ -58,7 +61,7 @@ EXTRA = {
     "countless": lambda x: (x.unsqueeze(-2) < x.unsqueeze(-1)).sum(-1),
     "firstall": lambda x: x[..., :1].expand_as(x),
     "shiftin0": lambda x: torch.cat([torch.zeros_like(x[..., :1]), x[..., :-1]], -1),
-    "maskodd": lambda x: x * torch.tensor([1, 0, 1, 0, 1]),
+    "maskodd": lambda x: x * torch.tensor([1, 0, 1, 0, 1], device=x.device),
     "keepup": lambda x: torch.where(x > _prev(x), x, torch.zeros_like(x)),
     "diff": lambda x: torch.cat([x[..., :1], (x[..., 1:] - x[..., :-1]) % V], -1),
 }
@@ -68,7 +71,7 @@ REGISTRY = {**PRIMITIVES, **EXTRA}
 
 
 def all_inputs():
-    return torch.tensor(list(itertools.product(range(V), repeat=L)))
+    return torch.tensor(list(itertools.product(range(V), repeat=L))).to(DEVICE)
 
 
 @dataclass(frozen=True)
@@ -144,12 +147,13 @@ def train_bank(programs, seeds, steps=3000, batch=1024, lr=3e-3, log=print):
         nets.append(s)
     n = len(programs) * len(seeds)
     prog_index = torch.arange(len(programs)).repeat(len(seeds))
-    bank = MLPBank(n, seed=1000 + seeds[0])
+    bank = MLPBank(n, seed=1000 + seeds[0]).to(DEVICE)
+    prog_index = prog_index.to(DEVICE)
     opt = torch.optim.Adam(bank.parameters(), lr=lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
     g = torch.Generator().manual_seed(seeds[0])
     for step in range(steps):
-        ix = torch.randint(0, X.shape[0], (n, batch), generator=g)
+        ix = torch.randint(0, X.shape[0], (n, batch), generator=g).to(DEVICE)
         x = X[ix]  # (n, B, L)
         y = targets[prog_index.unsqueeze(1), ix]  # (n, B, L)
         logits, _ = bank(x)
@@ -162,4 +166,4 @@ def train_bank(programs, seeds, steps=3000, batch=1024, lr=3e-3, log=print):
         for i in range(n):
             lg, _ = bank(X, idx=slice(i, i + 1))
             acc.append((lg[0].argmax(-1) == targets[prog_index[i]]).all(-1).float().mean().item())
-    return bank, prog_index, torch.tensor(acc)
+    return bank.cpu(), prog_index.cpu(), torch.tensor(acc)

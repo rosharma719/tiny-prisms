@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import os
 import json
 import math
 import time
@@ -39,9 +40,9 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .splits import composition_split, toy_programs
-from .toyworld import H, L, V, MLPBank, Program, all_inputs, PRIMITIVES
+from .toyworld import DEVICE, H, L, V, MLPBank, Program, all_inputs, PRIMITIVES
 
-D, C = 64, 8
+D, C = int(os.environ.get("CJEPA_D", 64)), 8  # width can be raised for the GPU runs
 N_NEURONS = 2 * H + L * V
 
 
@@ -54,6 +55,7 @@ class NetPool:
         for b in blob["banks"]:
             bank = MLPBank(b["state"]["w1"].shape[0])
             bank.load_state_dict(b["state"])
+            bank.to(DEVICE)
             bank.requires_grad_(False)
             self.banks.append(bank)
         self.X = all_inputs()
@@ -77,7 +79,7 @@ class InputEmbed(nn.Module):
         self.e = nn.Embedding(L * V, D)
 
     def forward(self, x):  # (..., L) -> (..., D)
-        return self.e(x + V * torch.arange(L)).sum(-2)
+        return self.e(x + V * torch.arange(L, device=x.device)).sum(-2)
 
 
 class NeuronEncoder(nn.Module):
@@ -157,7 +159,7 @@ def episode(pool, nets, K, Q, g):
         sel = [i for i, (ss, _) in enumerate(nets) if ss == s]
         a, lg = pool.run(s, [nets[i][1] for i in sel], xs[sel])
         acts.append((sel, a)); logits.append((sel, lg))
-    A = torch.zeros(n, K + Q, N_NEURONS)
+    A = torch.zeros(n, K + Q, N_NEURONS, device=pool.X.device)
     for sel, a in acts:
         A[sel] = a
     y = torch.stack([pool.programs[p](xs[i]) for i, (_, p) in enumerate(nets)])
@@ -207,7 +209,7 @@ class Method(nn.Module):
         code2 = self.enc(qx, qa)
         z1, z2 = F.normalize(self.proj(code.flatten(1)), dim=-1), F.normalize(self.proj(code2.flatten(1)), dim=-1)
         logits = z1 @ z2.T / 0.1
-        lab = torch.arange(n)
+        lab = torch.arange(n, device=logits.device)
         return 0.5 * (F.cross_entropy(logits, lab) + F.cross_entropy(logits.T, lab))
 
     @torch.no_grad()
@@ -220,7 +222,7 @@ class Method(nn.Module):
 def train_method(kind, pool, train_nets, steps, bs, Q, log, seed=0):
     torch.manual_seed(seed)
     g = torch.Generator().manual_seed(seed)
-    m = Method(kind)
+    m = Method(kind).to(DEVICE)
     opt = torch.optim.AdamW([p for p in m.parameters() if p.requires_grad], lr=5e-4, weight_decay=0.01)
     t0 = time.time()
     for step in range(steps):
@@ -237,7 +239,7 @@ def train_method(kind, pool, train_nets, steps, bs, Q, log, seed=0):
 def train_decoder(m, pool, train_nets, steps, bs, Q, log, seed=1):
     g = torch.Generator().manual_seed(seed)
     m.requires_grad_(False).eval()
-    dec = Decoder(m.d_feat())
+    dec = Decoder(m.d_feat()).to(DEVICE)
     opt = torch.optim.AdamW(dec.parameters(), lr=1e-3, weight_decay=0.01)
     for step in range(steps):
         nets = [train_nets[i] for i in torch.randint(0, len(train_nets), (bs,), generator=g)]
@@ -308,7 +310,7 @@ def scratch_baseline(pool, nets, Ks, Q, steps=300, seed=7):
     for K in Ks:
         cx, ca, qx, qa, qy = episode(pool, nets, K, Q, g)
         cy = torch.stack([pool.programs[p](cx[i]) for i, (_, p) in enumerate(nets)])
-        bank = MLPBank(len(nets), seed=seed)
+        bank = MLPBank(len(nets), seed=seed).to(DEVICE)
         opt = torch.optim.Adam(bank.parameters(), lr=3e-3)
         for _ in range(steps):
             lg, _ = bank(cx)

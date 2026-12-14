@@ -1,0 +1,61 @@
+{
+ "method": "obs-jepa",
+ "seed": 0,
+ "world": "corpus",
+ "n_train": 300,
+ "n_train_nets": 585,
+ "n_heldout_nets": 90,
+ "collapse": {
+  "train": {
+   "n_nets": 585,
+   "code_before_norm": {
+    "eff_rank": 18.1,
+    "spread": 0.9428,
+    "signal": 37.691,
+    "scale": 14.5583
+   },
+   "code_after_norm": {
+    "eff_rank": 19.77,
+    "spread": 0.925,
+    "signal": 32.708,
+    "scale": 10.1615
+   },
+   "target_before_norm": {
+    "eff_rank": 26.6,
+    "spread": 0.9829,
+    "scale": 10.0098
+   },
+   "target_after_norm": {
+    "eff_rank": 26.59,
+    "spread": 0.9831,
+    "scale": 8.0
+   }
+  },
+  "heldout": {
+   "n_nets": 90,
+   "code_before_norm": {
+    "eff_rank": 16.51,
+    "spread": 0.8406,
+    "signal": 32.412,
+    "scale": 14.1778
+   },
+   "code_after_norm": {
+    "eff_rank": 17.95,
+    "spread": 0.7911,
+    "signal": 25.47,
+    "scale": 10.197
+   },
+   "target_before_norm": {
+    "eff_rank": 26.49,
+    "spread": 0.9405,
+    "scale": 10.0258
+   },
+   "target_after_norm": {
+    "eff_rank": 26.48,
+    "spread": 0.9414,
+    "scale": 8.0
+   }
+  }
+ },
+ "collapse_from": "runs/computejepa/v2/c300_obs-jepa_s0.json.ckpt"
+}

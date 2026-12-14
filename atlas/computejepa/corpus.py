@@ -28,7 +28,7 @@ torch.set_flush_denormal(True)
 
 
 def fingerprint(y):
-    return hashlib.sha1(y.numpy().astype("int8").tobytes()).hexdigest()
+    return hashlib.sha1(y.cpu().numpy().astype("int8").tobytes()).hexdigest()
 
 
 def enumerate_functions(depth4_samples=30000, seed=0, log=print):
@@ -66,6 +66,7 @@ def enumerate_functions(depth4_samples=30000, seed=0, log=print):
 
 
 def make_split(funcs, n_heldout_pairs=6, n_test=30, train_sizes=(35, 100, 300, 1000), seed=0):
+    # the same arguments give the same split on any machine
     rng = random.Random(seed)
     prims = sorted(REGISTRY)
     pairs = [frozenset(p) for p in itertools.combinations(prims, 2)]
@@ -95,20 +96,37 @@ def make_split(funcs, n_heldout_pairs=6, n_test=30, train_sizes=(35, 100, 300, 1
                 train_sizes=list(train_sizes))
 
 
-def build_banks(programs, seeds, path, steps, chunk, log=print):
-    """Train implementations in chunks of `chunk` programs; keep only exact nets."""
+def _train_chunk(job):
+    programs, seed, steps, threads = job
+    torch.set_num_threads(threads)
+    torch.set_flush_denormal(True)
+    progs = [Program(tuple(p)) for p in programs]
+    bank, _, acc = train_bank(progs, [seed], steps=steps, log=lambda s: None)
+    return bank.state_dict(), acc
+
+
+def build_banks(programs, seeds, path, steps, chunk, log=print, workers=1, threads=2):
+    """Train implementations in chunks of `chunk` programs. With workers > 1,
+    chunks train in parallel processes (one per CPU core group). Nets that are
+    not exact are kept but flagged by `acc`, and runs skip them."""
     out = dict(programs=[tuple(p) for p in programs], banks=[])
     for seed in seeds:
-        states, accs = [], []
-        for c0 in range(0, len(programs), chunk):
-            t0 = time.time()
-            progs = [Program(tuple(p)) for p in programs[c0:c0 + chunk]]
-            bank, _, acc = train_bank(progs, [seed * 1000 + c0], steps=steps, log=lambda s: None)
-            states.append(bank.state_dict()); accs.append(acc)
-            log(f"seed {seed} programs {c0}-{c0+len(progs)}: exact>=0.99 {int((acc>=0.99).sum())}/{len(progs)} ({time.time()-t0:.0f}s)")
-        # stitch chunk banks into one
-        st = {k: torch.cat([s[k] for s in states]) for k in states[0]}
-        out["banks"].append(dict(state=st, acc=torch.cat(accs)))
+        jobs = [(programs[c0:c0 + chunk], seed * 1000 + c0, steps, threads) for c0 in range(0, len(programs), chunk)]
+        t0 = time.time()
+        if workers > 1:
+            import multiprocessing as mp
+            with mp.get_context("spawn").Pool(workers) as pool:
+                results = pool.map(_train_chunk, jobs)
+        else:
+            results = []
+            for j in jobs:
+                results.append(_train_chunk(j))
+                log(f"seed {seed} chunk {len(results)}/{len(jobs)} ({time.time()-t0:.0f}s)")
+        states, accs = zip(*results)
+        acc = torch.cat(accs)
+        log(f"seed {seed}: exact>=0.99 {int((acc>=0.99).sum())}/{len(programs)} ({time.time()-t0:.0f}s)")
+        st = {k: torch.cat([s_[k] for s_ in states]) for k in states[0]}
+        out["banks"].append(dict(state=st, acc=acc))
         torch.save(out, path)
     return out
 
@@ -124,12 +142,14 @@ if __name__ == "__main__":
     ap.add_argument("--split-only", action="store_true")
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--reuse-split", action="store_true")
+    ap.add_argument("--workers", type=int, default=1, help="parallel chunk trainers (CPU); keep 1 on a GPU")
+    ap.add_argument("--seed2-all", action="store_true", help="train the third implementation for every program")
     a = ap.parse_args()
     if a.reuse_split:
         split = json.load(open(a.split_out))
     else:
         funcs = enumerate_functions()
-        split = make_split(funcs)
+        split = make_split(funcs, train_sizes=(35, 100, 300, max(1000, a.n_train)))
     from collections import Counter
     split["depth_counts_train_order"] = dict(Counter(len(s) for s in split["train_order"]))
     if not a.reuse_split:
@@ -141,7 +161,9 @@ if __name__ == "__main__":
         progs = split["test"] + split["train_order"][: a.n_train]
         # seeds 0 and 1 for every program; seed 2 (unseen implementations) for
         # the test programs and the first 35 training programs only
-        out = build_banks(progs, [0, 1], a.bank_out, a.steps, a.chunk)
-        extra = build_banks(progs[: len(split["test"]) + 35], [2], a.bank_out + ".seed2", a.steps, a.chunk)
+        kw = dict(workers=a.workers, threads=a.threads)
+        out = build_banks(progs, [0, 1], a.bank_out, a.steps, a.chunk, **kw)
+        third = progs if a.seed2_all else progs[: len(split["test"]) + 35]
+        extra = build_banks(third, [2], a.bank_out + ".seed2", a.steps, a.chunk, **kw)
         out["banks"].append(extra["banks"][0])
         torch.save(out, a.bank_out)

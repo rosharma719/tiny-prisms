@@ -33,7 +33,7 @@ import torch.nn.functional as F
 
 from . import jepa as v1
 from .jepa import C, D, Decoder, InputEmbed, NetPool, Predictor, swap_tests, scratch_baseline
-from .toyworld import H, L, V, all_inputs
+from .toyworld import DEVICE, H, L, V, all_inputs
 
 N_IN = L * V
 N = 2 * H + L * V
@@ -43,8 +43,9 @@ N = 2 * H + L * V
 def episode(pool, nets, K, Q, g, need_w=False):
     n = len(nets)
     xs = pool.X[torch.randint(0, pool.X.shape[0], (n, K + Q), generator=g)]
-    A = torch.zeros(n, K + Q, N)
-    W = [torch.zeros(n, N_IN, H), torch.zeros(n, H, H), torch.zeros(n, H, N_IN)] if need_w else None
+    dev = pool.X.device
+    A = torch.zeros(n, K + Q, N, device=dev)
+    W = [torch.zeros(n, N_IN, H, device=dev), torch.zeros(n, H, H, device=dev), torch.zeros(n, H, N_IN, device=dev)] if need_w else None
     for s in sorted({s for s, _ in nets}):
         sel = [i for i, (ss, _) in enumerate(nets) if ss == s]
         ids = [nets[i][1] for i in sel]
@@ -172,13 +173,16 @@ class Method2(nn.Module):
         return self.enc(b)
 
     def target_latent(self, b):
+        return F.layer_norm(self.target_raw(b), (D,))
+
+    def target_raw(self, b):
         n, Q, _ = b["qx"].shape
         sub = dict(cx=b["qx"].reshape(n * Q, 1, L), ca=b["qa"].reshape(n * Q, 1, -1),
                    cy=b["qy"].reshape(n * Q, 1, L),
                    W=None if b["W"] is None else [w.repeat_interleave(Q, 0) for w in b["W"]])
         with torch.no_grad():
             t = self.target(sub).mean(1).view(n, Q, D)
-        return F.layer_norm(t, (D,))
+        return t
 
     def loss(self, b):
         code = self.code(b)
@@ -200,22 +204,39 @@ def sample_K(g):
     return int(2 ** torch.randint(0, 6, (1,), generator=g).item())
 
 
-def train(m, pool, nets, steps, bs, Q, log, seed, need_w):
+def train(m, pool, nets, steps, bs, Q, log, seed, need_w, ckpt=None, ckpt_every=1000, time_only=0):
+    """Train; with `ckpt`, save and resume model, optimiser, step and sampler
+    state. With `time_only` > 0, run that many steps and return seconds/step."""
+    import os
     g = torch.Generator().manual_seed(seed)
     opt = torch.optim.AdamW([p for p in m.parameters() if p.requires_grad], lr=5e-4, weight_decay=0.01)
+    start = 0
+    if ckpt and os.path.exists(ckpt):
+        st = torch.load(ckpt, map_location=DEVICE, weights_only=False)
+        m.load_state_dict(st["model"]); opt.load_state_dict(st["opt"]); g.set_state(st["gen"]); start = st["step"]
+        log(f"resumed at step {start}")
     t0 = time.time()
-    for step in range(steps):
+    for step in range(start, time_only or steps):
+        if time_only and step == 10:
+            t0 = time.time()  # skip warm-up
         batch = [nets[i] for i in torch.randint(0, len(nets), (bs,), generator=g)]
         loss = m.loss(episode(pool, batch, sample_K(g), Q, g, need_w))
         opt.zero_grad(); loss.backward(); opt.step(); m.ema()
         if step % 500 == 0 or step == steps - 1:
             log(f"step {step} loss {loss.item():.4f} ({time.time()-t0:.0f}s)")
+        if ckpt and not time_only and (step + 1) % ckpt_every == 0:
+            torch.save(dict(model=m.state_dict(), opt=opt.state_dict(), gen=g.get_state(), step=step + 1), ckpt + ".tmp")
+            os.replace(ckpt + ".tmp", ckpt)
+    if time_only:
+        if DEVICE.type == "cuda":
+            torch.cuda.synchronize()
+        return (time.time() - t0) / max(time_only - 10, 1)
 
 
 def train_decoder(m, pool, nets, steps, bs, Q, log, seed, need_w):
     g = torch.Generator().manual_seed(seed + 101)
     m.requires_grad_(False).eval()
-    dec = Decoder(D)
+    dec = Decoder(D).to(DEVICE)
     opt = torch.optim.AdamW(dec.parameters(), lr=1e-3, weight_decay=0.01)
     for step in range(steps):
         batch = [nets[i] for i in torch.randint(0, len(nets), (bs,), generator=g)]
@@ -267,7 +288,7 @@ def input_only_check(m, pool, nets, Q, need_w, log, steps=800, seed=5):
     """How much of the JEPA target can be predicted from the query input alone,
     against how much the trained predictor (code + input) explains."""
     g = torch.Generator().manual_seed(seed)
-    probe = nn.Sequential(InputEmbed(), nn.Linear(D, 256), nn.GELU(), nn.Linear(256, D))
+    probe = nn.Sequential(InputEmbed(), nn.Linear(D, 256), nn.GELU(), nn.Linear(256, D)).to(DEVICE)
     opt = torch.optim.Adam(probe.parameters(), lr=1e-3)
     for _ in range(steps):
         batch = [nets[i] for i in torch.randint(0, len(nets), (32,), generator=g)]
@@ -290,12 +311,15 @@ def input_only_check(m, pool, nets, Q, need_w, log, steps=800, seed=5):
 
 
 # ------------------------------------------------------------------ main
+MIN_ACC = 0.99  # only implementations that compute their program exactly
+
+
 def nets_for(pool, prog_ids, seeds):
     out = []
     for s in seeds:
         acc = pool.acc[s]
         size = pool.banks[s].w1.shape[0]
-        out += [(s, p) for p in prog_ids if p < size and (acc is None or acc[p] >= 0.99)]
+        out += [(s, p) for p in prog_ids if p < size and (acc is None or acc[p] >= MIN_ACC)]
     return out
 
 
@@ -313,7 +337,14 @@ def main():
     ap.add_argument("--frozen-steps", type=int, default=2000)
     ap.add_argument("--frozen-dec-steps", type=int, default=1500)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--corpus-dir", default="runs/computejepa", help="folder with corpus_bank.pt and corpus_split.json")
+    ap.add_argument("--time-only", type=int, default=0, help="run this many steps, write seconds per step, exit")
+    ap.add_argument("--ckpt-every", type=int, default=1000)
+    ap.add_argument("--collapse-only", default="", help="load this saved model or checkpoint, run only the collapse check")
+    ap.add_argument("--min-acc", type=float, default=0.99, help="only for timing on an untrained corpus")
     a = ap.parse_args()
+    global MIN_ACC
+    MIN_ACC = a.min_acc
     torch.set_num_threads(a.threads)
     torch.set_flush_denormal(True)
     torch.manual_seed(a.seed)
@@ -327,10 +358,10 @@ def main():
         tr = [names.index(n) for n in split["train"]]
         te = [names.index(n) for n in split["test"]]
     else:
-        pool = NetPool("runs/computejepa/corpus_bank.pt")
-        blob = torch.load("runs/computejepa/corpus_bank.pt")
+        pool = NetPool(f"{a.corpus_dir}/corpus_bank.pt")
+        blob = torch.load(f"{a.corpus_dir}/corpus_bank.pt")
         pool.acc = [b["acc"] for b in blob["banks"]]
-        sp = json.load(open("runs/computejepa/corpus_split.json"))
+        sp = json.load(open(f"{a.corpus_dir}/corpus_split.json"))
         n_test = len(sp["test"])
         te = list(range(n_test))
         tr = list(range(n_test, n_test + a.n_train))
@@ -355,18 +386,56 @@ def main():
             m2.pred = m.pred
             m2.code = lambda b, m=m: m.enc(b["cx"], b["ca"])
             res["input_only"] = input_only_check(m2, pool, train_nets, a.Q, False, log)
+            res["collapse"] = _collapse_v1(m, pool, train_nets, heldout)
         else:
-            m = Method2(enc, obj)
-            train(m, pool, train_nets, a.steps, a.bs, a.Q, log, a.seed, need_w)
+            m = Method2(enc, obj).to(DEVICE)
+            if a.collapse_only:
+                st = torch.load(a.collapse_only, map_location=DEVICE, weights_only=False)
+                m.load_state_dict(st.get("model", st) if isinstance(st, dict) and "model" in st else st)
+                res["collapse"] = _collapse_v2(m, pool, train_nets, heldout, need_w, obj)
+                res["collapse_from"] = a.collapse_only
+                log(json.dumps(res["collapse"]))
+                json.dump(res, open(a.out, "w"), indent=1)
+                return
+            res["n_params"] = sum(p.numel() for n_, p in m.named_parameters() if not n_.startswith("target"))
+            if a.time_only:
+                sps = train(m, pool, train_nets, a.steps, a.bs, a.Q, log, a.seed, need_w, time_only=a.time_only)
+                json.dump(dict(method=a.method, sec_per_step=sps, n_params=res["n_params"]), open(a.out, "w"))
+                log(f"{sps:.3f} s/step, {res['n_params']} parameters")
+                return
+            train(m, pool, train_nets, a.steps, a.bs, a.Q, log, a.seed, need_w,
+                  ckpt=a.out + ".ckpt", ckpt_every=a.ckpt_every)
+            torch.save(m.state_dict(), a.out + ".model.pt")
             dec = train_decoder(m, pool, train_nets, a.dec_steps, a.bs, a.Q, log, a.seed, need_w)
             res["heldout"] = evaluate(m, dec, pool, heldout, [1, 2, 4, 8, 16, 32], 64, need_w)
             res["seen_new_seed"] = evaluate(m, dec, pool, new_impl, [1, 4, 16, 32], 64, need_w)
             res["swap_heldout_K16"] = swap(m, dec, pool, heldout, 16, 64, need_w)
             if obj == "jepa":
                 res["input_only"] = input_only_check(m, pool, train_nets, a.Q, need_w, log)
+            res["collapse"] = _collapse_v2(m, pool, train_nets, heldout, need_w, obj)
     res["seconds"] = round(time.time() - t0)
     log(json.dumps(res))
     json.dump(res, open(a.out, "w"), indent=1)
+
+
+def _collapse_v2(m, pool, train_nets, heldout, need_w, obj):
+    from .collapse import collapse_stats, find_final_ln
+    m.eval()
+    tfn = m.target_raw if obj == "jepa" else None
+    ln = find_final_ln(m.enc)
+    return dict(train=collapse_stats(m.code, ln, episode, pool, train_nets, need_w=need_w, target_pre_fn=tfn),
+                heldout=collapse_stats(m.code, ln, episode, pool, heldout, need_w=need_w, target_pre_fn=tfn))
+
+
+def _collapse_v1(m, pool, train_nets, heldout):
+    from .collapse import collapse_stats
+
+    def tfn(b):
+        n, Q, _ = b["qx"].shape
+        return m.target(b["qx"].reshape(n * Q, 1, L), b["qa"].reshape(n * Q, 1, -1)).mean(1).view(n, Q, D)
+    code = lambda b: m.enc(b["cx"], b["ca"])
+    return dict(train=collapse_stats(code, m.enc.ln, episode, pool, train_nets, target_pre_fn=tfn),
+                heldout=collapse_stats(code, m.enc.ln, episode, pool, heldout, target_pre_fn=tfn))
 
 
 def _v1_target(m, b):

@@ -1,0 +1,41 @@
+{
+ "method": "obs-recon",
+ "seed": 1,
+ "world": "corpus",
+ "n_train": 300,
+ "n_train_nets": 585,
+ "n_heldout_nets": 90,
+ "collapse": {
+  "train": {
+   "n_nets": 585,
+   "code_before_norm": {
+    "eff_rank": 25.74,
+    "spread": 0.8749,
+    "signal": 18.366,
+    "scale": 9.588
+   },
+   "code_after_norm": {
+    "eff_rank": 26.58,
+    "spread": 0.88,
+    "signal": 16.866,
+    "scale": 7.8514
+   }
+  },
+  "heldout": {
+   "n_nets": 90,
+   "code_before_norm": {
+    "eff_rank": 22.43,
+    "spread": 0.7904,
+    "signal": 18.393,
+    "scale": 9.9706
+   },
+   "code_after_norm": {
+    "eff_rank": 23.35,
+    "spread": 0.7708,
+    "signal": 15.908,
+    "scale": 7.9107
+   }
+  }
+ },
+ "collapse_from": "runs/computejepa/v2/c300_obs-recon_s1.json.ckpt"
+}

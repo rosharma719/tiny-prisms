@@ -22,6 +22,7 @@ import argparse
 import itertools
 import json
 import math
+import os
 import random
 import time
 
@@ -34,7 +35,7 @@ from .toyworld import REGISTRY, V
 PRIMS = ["add1", "add3", "double", "square", "add2", "triple", "neg", "min3", "isbig",
          "reverse", "rotate", "rotright", "cummax", "cummin", "sort", "maxall", "minall",
          "countless", "firstall", "shiftin0", "keepup", "diff"]
-D = 64
+D = int(os.environ.get("CJEPA_PRIM_D", 64))  # executor width; 64 in the CPU runs
 MAXPOS = 32
 
 
@@ -100,7 +101,7 @@ def sample_x(B, g, lengths=(4, 5, 6)):
     return torch.randint(0, V, (B, L), generator=g)
 
 
-def train_arm(arm, train, steps, bs, seed, log):
+def train_arm(arm, train, steps, bs, seed, log, time_only=False):
     g = torch.Generator().manual_seed(seed)
     torch.manual_seed(seed)
     E = Executor()
@@ -113,6 +114,8 @@ def train_arm(arm, train, steps, bs, seed, log):
     opt = torch.optim.AdamW([{"params": E.parameters()}, {"params": [codes], "weight_decay": 0.0}], lr=1e-3, weight_decay=0.01)
     t0 = time.time()
     for step in range(steps):
+        if time_only and step == 10:
+            t0 = time.time()
         idx = torch.randint(0, len(units), (bs,), generator=g)
         x = sample_x(bs, g)
         outs = E.run(codes[idx], x)
@@ -131,6 +134,8 @@ def train_arm(arm, train, steps, bs, seed, log):
         opt.zero_grad(); loss.backward(); opt.step()
         if step % 1000 == 0 or step == steps - 1:
             log(f"[{arm}] step {step} loss {loss.item():.4f} ({time.time()-t0:.0f}s)")
+    if time_only:
+        return (time.time() - t0) / max(steps - 10, 1)
     return E, codes.detach()
 
 
@@ -178,13 +183,21 @@ def main():
     ap.add_argument("--steps", type=int, default=6000)
     ap.add_argument("--bs", type=int, default=64)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--threads", type=int, default=1)
+    ap.add_argument("--time-only", action="store_true", help="train --steps steps, write seconds per step, exit")
+    ap.add_argument("--lengths", default="5,8,12", help="test lengths; training uses 4 to 6")
     a = ap.parse_args()
-    torch.set_num_threads(1)
+    lengths = tuple(int(v) for v in a.lengths.split(","))
+    torch.set_num_threads(a.threads)
     torch.set_flush_denormal(True)
     log = lambda s: print(s, flush=True)
     train, test = make_split(0)
-    res = dict(arm=a.arm, seed=a.seed, n_train_programs=len(train), n_test_programs=len(test),
+    res = dict(arm=a.arm, seed=a.seed, width=D, steps=a.steps, n_train_programs=len(train), n_test_programs=len(test),
                test_programs=[">".join(p) for p in test], results={})
+    if a.time_only:
+        sps = train_arm("whole" if a.arm == "scratch" else a.arm, train, a.steps, a.bs, a.seed, log, time_only=True)
+        json.dump(dict(arm=a.arm, sec_per_step=sps, width=D), open(a.out, "w"))
+        return
     t0 = time.time()
     if a.arm == "scratch":
         E, bank = Executor(), torch.randn(16, 2, D) * 0.1
@@ -196,7 +209,7 @@ def main():
         g = torch.Generator().manual_seed(100 + K)
         codes = fit_codes(E, bank, test, K, g, fit_weights=(a.arm == "scratch"),
                           iters=300 if a.arm == "scratch" else 150)
-        res["results"][K] = evaluate(E, codes, test, g)
+        res["results"][K] = evaluate(E, codes, test, g, lengths)
         log(f"[{a.arm}] K={K} {res['results'][K]}")
         if a.arm == "scratch":
             E = Executor()  # fresh weights per K
@@ -205,7 +218,7 @@ def main():
         g = torch.Generator().manual_seed(999)
         seen = [train[i] for i in torch.randperm(len(train), generator=g)[:40].tolist()]
         codes = fit_codes(E, bank, seen, 16, g)
-        res["training_pairs_K16"] = evaluate(E, codes, seen, g)
+        res["training_pairs_K16"] = evaluate(E, codes, seen, g, lengths)
         log(f"[{a.arm}] training pairs K=16 {res['training_pairs_K16']}")
     res["seconds"] = round(time.time() - t0)
     json.dump(res, open(a.out, "w"), indent=1)

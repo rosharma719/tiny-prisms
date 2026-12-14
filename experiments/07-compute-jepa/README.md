@@ -1,4 +1,4 @@
-# 07 · Compute-JEPA, first pieces (cloud sandbox, CPU only)
+# 07 · Compute-JEPA (cloud sandbox, CPU only)
 
 Started on 2026-12-14 in a cloud sandbox with 4 CPU cores and no GPU, while the four-model capacity test runs on the Mac. This covers the parts of the sprint that fit here: an InterpBench inventory, grouped splits, a CPU timing, and a toy qualification run of an activation-only Compute-JEPA with the swap test. Nothing here touches `atlas/census` or `atlas/process`.
 
@@ -68,10 +68,114 @@ On seen programs run by an unseen seed: JEPA 35%, contrastive 43%, reconstructio
 
 **Next, in order:** (1) fix the encoder so accuracy rises with K on seen programs (richer per-neuron features, more steps) before comparing methods; (2) make the JEPA target depend on the network, for example by predicting the target from the code of other inputs rather than a single input, and check it against reconstruction; (3) rerun with 3 split seeds and the family splits. Gate 0 should pass on seen programs before any Gate 3 claim.
 
+## 5. Round two: a fixed encoder, an examples-only rival and a bigger corpus (`v2.py`, `corpus.py`)
+
+All numbers below are per-token accuracy on unseen program families, mean over seeds with the range in brackets. K is how many inputs each unseen program was observed on. Chance is 14%. Results: `results/v2/`.
+
+**Methods.**
+
+- **Fixed encoder (`obs`):** one token per observation instead of one summary per neuron. Each neuron's activations are attended across the K observations, the neurons are pooled per observation, and a transformer runs across observations. `obsw` also passes messages along the network's real weights.
+- **Examples only (`io`, the meta-learning rival):** the same model size, but it sees only the (input, output) pairs, never the network.
+- Each encoder is trained by reconstruction (`recon`) or JEPA (`jepa`, with a variance term), then frozen; a separate decoder is trained on training programs only and used for every test.
+- **Frozen old JEPA (`stat-jepa`):** the first-round model, unchanged, as a baseline.
+- **Scratch:** a fresh network trained on the K examples of each unseen program.
+
+**Input-only check.** Can the JEPA target be predicted from the query input alone, without the code? For the old JEPA the answer is mostly yes in a telling way: the predictor explains 97% of the target, the input alone only 9%, and yet its codes carry little about outputs, so the old target tracks which network it is rather than what it computes. The new JEPA target is not an input shortcut either (input alone 1 to 7%).
+
+**35 programs from the toy world** (3 seeds, 2,500 steps):
+
+| method | K=1 | K=4 | K=16 | K=32 | seen programs, new implementation, K=16 |
+|---|---|---|---|---|---|
+| examples only | 28 | 35 | 36 | 37 | 60 |
+| fixed encoder, JEPA | 28 | 29 | 29 | 29 | 47 |
+| fixed encoder, reconstruction | 29 | 34 | 35 | 35 | 60 |
+| fixed encoder with weights, reconstruction | 33 | 35 | 36 | 36 | 63 |
+| old JEPA (frozen) | 23 | 23 | 24 | 23 | 35 |
+| scratch | 27 | 38 | 54 | 67 | — |
+
+Seeds agree within 2 points. The fixed encoder now improves with more observations on programs it has seen (47% at K=1 to 61% at K=32), so the first-round flatness was the encoder. On unseen compositions it barely improves, and it does no better than examples alone.
+
+**The corpus.** Every sequence of 1 to 4 of 24 primitives (43,272 sequences), run on all 16,807 inputs and deduplicated by exact outputs: 18,784 distinct non-constant functions. Six unordered primitive pairs are held out; a function is a test function if any sequence computing it uses a held-out pair, and no training program uses one. 30 test programs; nested training sets of 35, 100 and 300. Two implementations of each program for training, a third for the "new implementation" test. 709 of 725 networks compute their program exactly; the rest are skipped.
+
+**Diversity sweep** (same model size, same 2,500 training steps, same test programs):
+
+| method | programs | seeds | K=1 | K=4 | K=16 | K=32 | seen programs, new implementation, K=16 |
+|---|---|---|---|---|---|---|---|
+| examples only | 35 | 3 | 32 (31-32) | 36 | 36 | 38 (37-38) | 64 |
+| | 100 | 3 | 39 | 43 | 44 | 45 | 48 |
+| | 300 | 3 | 41 (41-42) | 46 | 47 | 47 | 44 |
+| fixed encoder, reconstruction | 35 | 3 | 32 (32-32) | 37 | 38 | 38 (38-39) | 65 |
+| | 100 | 1 | 39 | 44 | 46 | 47 | 49 |
+| | 300 | 3 | 42 (42-43) | 46 | 47 | 48 (47-48) | 45 |
+| fixed encoder, JEPA | 35 | 1 | 34 | 37 | 38 | 39 | 62 |
+| | 100 | 1 | 39 | 41 | 42 | 42 | 46 |
+| | 300 | 1 | 42 | 45 | 46 | 46 | 43 |
+| scratch | (any) | 3 | 43 (42-45) | 50 | 62 | 71 | — |
+
+- **More programs help, with diminishing returns:** about +9 points from 35 to 100 programs and +1 to +3 from 100 to 300, for every learned method.
+- **Watching the network adds nothing over examples.** The fixed encoder and examples-only are within 1 to 2 points at every size; JEPA matches reconstruction on the corpus but not on the toy world.
+- **Scratch is still best beyond one example.** The learned codes plateau around K=4 while scratch keeps climbing.
+- **Longer training memorises, it doesn't generalise.** Examples-only at 35 programs: 2,500 steps 38%, 10,000 steps 35%, 40,000 steps 33% on unseen programs, while seen programs rise to 97%. At 300 programs: 47% at 2,500, 10,000 and 40,000 steps.
+
+## 6. Round three: primitives or whole programs (`primitives_exp.py`, `results/prim/`)
+
+A shared executor (a small transformer applied once per step, width 64) is given a learned code per step. After training, the executor is frozen and two codes are fitted to each unseen program from K examples (scratch fits the executor's weights too). Three arms, at the same number of training examples (8,000 steps of 64):
+
+- **whole:** two-step programs, final outputs only
+- **traced:** the same programs, also supervised on the intermediate state
+- **prims:** single primitives only, never a composition
+
+Test: 61 unseen two-step compositions (40 held-out primitive pairs, both orders), trained on lists of length 4 to 6, tested at 5, 8 and 12. 3 seeds.
+
+| arm | K=4, length 5 | K=32, length 5 | K=32, length 12 | whole answer right, K=32, length 5 / 8 / 12 | training programs, K=16 |
+|---|---|---|---|---|---|
+| whole | 56 (54-58) | 88 (87-90) | 54 (52-55) | 75 / 32 / 15 | 83 |
+| traced | 69 (67-71) | 83 (82-85) | 52 (50-55) | 71 / 33 / 15 | 78 |
+| prims | 61 (59-63) | 76 (74-77) | 47 (47-48) | 59 / 29 / 15 | 74 |
+| scratch | 38 (37-39) | 61 (58-64) | 40 (39-41) | 35 / 19 / 13 | — |
+
+- **All three arms beat scratch clearly**, so a frozen executor plus fitted codes does transfer to unseen compositions, unlike the encoders in section 5.
+- **Traces speed up learning but don't raise the ceiling:** traced is best with few examples (69 vs 56 at K=4) and slightly below whole at K=32.
+- **Primitives alone get most of the way** (76 vs 88 at K=32) without ever seeing a composition.
+- **Longer lists break every arm.** Whole answers right drop from 59-75% at length 5 to 15% at length 12, and scratch too, so none of these learned a length-general step.
+
+## 7. Collapse check (`collapse.py`)
+
+Following arXiv 2611.21596 (SADL), which shows a normalised projector can hide a collapsed encoder, we measured the code just before and just after the encoder's last normalisation. Ours is a LayerNorm (per example) rather than the paper's BatchNorm, so the mechanism may not apply. "Share of energy varying across networks" is variance across networks divided by the mean squared length (near 0 means every network gets nearly the same vector). "Signal" is variance across networks divided by the variance between two independent sets of observations of the same network. Held-out networks, K=16. Effective rank is out of 64.
+
+| model | programs | accuracy, K=32 | share of energy varying across networks, before / after the norm | effective rank, before / after | signal, before / after |
+|---|---|---|---|---|---|
+| old JEPA (frozen) | 35 | 19 | 0.96 / 0.91 | 4.5 / 5.9 | 384 / 136 |
+| fixed encoder, JEPA | 35 | 39 | 0.94 / 0.90 | 12.4 / 15.7 | 70 / 39 |
+| fixed encoder, JEPA (step 2,000 of 2,500) | 300 | 46 | 0.84 / 0.79 | 16.5 / 18.0 | 32 / 25 |
+| fixed encoder, reconstruction (step 2,000 of 2,500) | 300 | 48 | 0.79 / 0.77 | 22.4 / 23.4 | 18 / 16 |
+| examples only | 35 | 37 | 0.62 / 0.65 | 13.8 / 14.5 | 23 / 20 |
+
+For the JEPA targets, 86 to 94% of the energy varies across query inputs, the same before and after the norm. One seed each.
+
+- **No hidden collapse.** Before the normalisation, 84 to 96% of every JEPA encoder's energy varies from network to network, against the 0.11% the SADL demonstration showed for a collapsed encoder. The normalisation changes these numbers only a little, so it is not hiding anything.
+- **The old JEPA is narrow, not collapsed.** Its codes tell networks apart extremely well (signal 384) but use only about 5 of 64 directions, a third of the new encoders. That fits the input-only check in section 5: it learned which network it is looking at, in a few directions, and little about what the network computes.
+- **So collapse does not explain the JEPA results here.** The bottleneck is what the code is about, not whether it survives. A SADL comparison is still cheap to add on the GPU, but these numbers predict little gain.
+
+Every run from now on records this check (`collapse` in its results file).
+
+## 8. Where this fell short
+
+- **1,000 programs deferred**, as agreed; 35, 100 and 300 only.
+- **Fewer seeds where they agreed.** Examples-only and scratch have 3 seeds at every size; the fixed encoder with reconstruction has 3 at 35 and 300 but 1 at 100; JEPA has 1 seed per size. Where 3 seeds exist they agree within about 1 point.
+- **Short training and small models** (2,500 steps, about 200k parameters), set by the 4-core sandbox. Longer training was checked only for examples-only.
+- **One split.** One set of held-out primitive pairs per experiment.
+- **Still no real InterpBench or Tracr weights** (Hugging Face is not reachable from the sandbox).
+
+## 9. Next
+
+- **Rented GPU run:** `cloud/README.md` has a ready script for one GPU and many CPU cores: a 1,000 to 3,000 program corpus, the fixed encoder at about 1M and 5M parameters for 10,000 to 50,000 steps, every method above with 3 seeds, the primitive experiment with lists up to length 16, and an estimate of hours and cost before anything big runs.
+- **Planned: learning the rule library from teachers.** Four arms, compared as learning curves (accuracy against examples and updates, several seeds), not one checkpoint: (1) outputs only, (2) ground-truth traces, (3) a teacher network's activations, aligned to the steps, (4) the same activations shuffled out of alignment, as a control. Teacher activations count as useful only if they beat ground-truth traces, since on synthetic tasks they are otherwise trace supervision under another name; the honest case for teachers is tasks with no ground-truth trace.
+
 ## Not done here
 
 - Real InterpBench and Tracr weights: Hugging Face and Tracr's sources are not reachable from this sandbox, so nothing was trained or recorded on them.
-- Meta-learning and decompiler baselines, transfer to a fresh recipient (Gate 4), and the compiled-versus-trained shortcut test (Gate 1).
+- A decompiler baseline, transfer to a fresh recipient (Gate 4), and the compiled-versus-trained shortcut test (Gate 1).
 
 ## Reproduce
 
@@ -80,6 +184,14 @@ python3 -m atlas.computejepa.cpu_timing
 python3 -m atlas.computejepa.splits
 python3 -m atlas.computejepa.build_bank          # about 4 min per seed on 4 cores
 python3 -m atlas.computejepa.jepa --steps 2000 --dec-steps 1500 --Q 4   # about 20 min
+# round two and three
+python3 -m atlas.computejepa.corpus --n-train 300                       # the corpus
+python3 -m atlas.computejepa.v2 --world corpus --n-train 35 --method obs-recon --seed 0 \
+  --steps 2500 --dec-steps 1000 --bs 16 --out runs/computejepa/v2/c35_obs-recon_s0.json   # about 20 min
+python3 -m atlas.computejepa.primitives_exp --arm traced --seed 0 --steps 8000 --out runs/computejepa/prim/traced_s0.json
+python3 -m atlas.computejepa.summarize c35; python3 -m atlas.computejepa.prim_summary
 ```
+
+Methods for `v2`: `obs-recon`, `obs-jepa`, `obsw-recon`, `io-recon`, `stat-jepa`, `scratch`. On a rented GPU, use `cloud/README.md` instead.
 
 Set `torch.set_flush_denormal(True)` on CPU; without it the network training ran several times slower.
