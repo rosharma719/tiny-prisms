@@ -35,7 +35,40 @@ Under the rule fixed before the run, held-out results count only after the inter
 
 The fitting and held-out free rollouts at 256 and 1,024 updates ran in batches of two cases to stay within the laptop's memory. At 16 and 64 updates they ran as single batches. The wrong-puzzle pairings were kept fixed across the split. Batch composition can shift bfloat16 results by a few cells.
 
-<!-- operation-codes -->
+## Operation codes
+
+Does mdlARC hold a transformation that can be carried to a query the donor never saw? The donor is frozen mdlARC. It reads a task's demonstrations with one pair held out, so it never sees the query. An encoder of 8 learned queries attends over the donor's states at one exit and produces 8 vectors. The recipient is the same frozen mdlARC, given only a one-cell stub demonstration whose input-cell embeddings are overwritten by the code, followed by the held-out query. Only the encoder trains: 500 updates of 2 tasks each, with teacher-forced loss on the query's output.
+
+Exit 0 is the prelude output: the demonstrations in context, before any recurrence. It tests whether a code carries more than compressed demonstrations. Exits 1 to 6 follow the recurrent loop.
+
+The tasks are ARC-AGI-2 training tasks of at most 100 cells per grid, split by task: 885 training items and 192 held-out items from 64 tasks. The screened set adds 45 items from 15 ARC-TGI families. The fit probe uses 192 training items. Controls are the native recipient with the full demonstrations, the stub with no code, and a code from another task.
+
+| Held-out (192 items, 64 tasks) | Exact | Loss per token |
+| --- | ---: | ---: |
+| Native: full demonstrations | 180 | 0.003 |
+| Stub, no code | 0 | 0.875 |
+| Exit 0 (prelude), matched / wrong task | 2 / 0 | 0.269 / 0.355 |
+| Exit 1, matched / wrong task | 3 / 0 | 0.222 / 0.455 |
+| Exit 2, matched / wrong task | 4 / 1 | 0.225 / 0.436 |
+| Exit 4, matched / wrong task | 4 / 0 | 0.222 / 0.404 |
+| Exit 6, matched / wrong task | 3 / 0 | 0.239 / 0.437 |
+
+| Fit probe (192 training items) and screened ARC-TGI (45 items) | Fit exact, matched | Fit loss, matched / wrong | Screened exact, matched | Screened loss, matched / wrong |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 179 | 0.005 | 27 | 0.185 |
+| Stub | 1 | 0.932 | 0 | 0.772 |
+| Exit 0 | 1 | 0.292 / 0.381 | 0 | 0.356 / 0.426 |
+| Exit 1 | 7 | 0.204 / 0.489 | 0 | 0.305 / 0.488 |
+| Exit 2 | 6 | 0.201 / 0.483 | 0 | 0.318 / 0.496 |
+| Exit 4 | 5 | 0.204 / 0.448 | 0 | 0.322 / 0.464 |
+| Exit 6 | 4 | 0.224 / 0.459 | 0 | 0.356 / 0.501 |
+
+The codes fail both rules fixed before the run. They do not fit their own training tasks: at most 7 of 192 fit items are exact, against 179 for the native recipient. On held-out tasks, a matched code beats the wrong-task code by at most 4 items, far short of the required 20 points.
+
+The loss shows what the codes do carry. Any code, even a wrong-task one, cuts the stub's loss by about half. Most of that is the shape of an ARC answer, not the task. The task-specific part is the gap between the matched and wrong-task codes. It is 0.09 per token from the prelude and 0.18 to 0.23 from the recurrent exits. Recurrence roughly doubles the operation information the encoder can extract over compressed demonstrations. Exit 1 carries the most (0.23), and later exits slightly less. None of it is enough to fix a single answer reliably. Exact transfer of operations through 8 vectors at the input does not work in this form.
+
+This is one seed, one encoder size (8 vectors) and one injection point. Higher capacity and injection deeper in the recipient are the obvious next variants, but the native gap is large: 180 of 192 exact with the demonstrations, against 4 with the best code.
+
 
 ## Reproduction
 
@@ -49,7 +82,7 @@ $ARC_PYTHON -m atlas.glass.arc_graft_budget --budgets 16
 $ARC_PYTHON -m atlas.glass.arc_graft_budget --budgets 64
 $ARC_PYTHON -m atlas.glass.arc_graft_budget --budgets 256
 $ARC_PYTHON -m atlas.glass.arc_graft_budget --budgets 1024
-$ARC_PYTHON -m atlas.glass.arc_operation_code --steps 500 --batch 2
+$ARC_PYTHON -m atlas.glass.arc_operation_code --steps 500 --batch 2 --exits 0 1 2 4 6
 ```
 
 The commands write `arc-delegation.json`, `arc-graft-budget.json` and `arc-operation-code.json` under `runs/glass/`, with the fitted operation encoders alongside.
