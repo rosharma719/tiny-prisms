@@ -1,0 +1,6 @@
+{
+ "sample": 40,
+ "mean_cosine": 0.9997465401887894,
+ "min_cosine": 0.9988488554954529,
+ "passed": true
+}
