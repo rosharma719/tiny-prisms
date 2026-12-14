@@ -38,6 +38,35 @@ KIND = {"add1": "map", "add3": "map", "double": "map", "square": "map",
         "reverse": "seq", "rotate": "seq", "cummax": "seq", "sort": "seq"}
 
 
+def _prev(x):
+    return torch.cat([x[..., :1], x[..., :-1]], -1)
+
+
+# Extra primitives for the larger corpus (corpus.py). The 45-program world above
+# uses PRIMITIVES only.
+EXTRA = {
+    "add2": lambda x: (x + 2) % V,
+    "triple": lambda x: (3 * x) % V,
+    "neg": lambda x: (-x) % V,
+    "min3": lambda x: x.clamp(max=3),
+    "isbig": lambda x: (x >= 4).long(),
+    "rotright": lambda x: x.roll(1, -1),
+    "swappairs": lambda x: x[..., [1, 0, 3, 2, 4]],
+    "cummin": lambda x: x.cummin(-1).values,
+    "maxall": lambda x: x.max(-1, keepdim=True).values.expand_as(x),
+    "minall": lambda x: x.min(-1, keepdim=True).values.expand_as(x),
+    "countless": lambda x: (x.unsqueeze(-2) < x.unsqueeze(-1)).sum(-1),
+    "firstall": lambda x: x[..., :1].expand_as(x),
+    "shiftin0": lambda x: torch.cat([torch.zeros_like(x[..., :1]), x[..., :-1]], -1),
+    "maskodd": lambda x: x * torch.tensor([1, 0, 1, 0, 1]),
+    "keepup": lambda x: torch.where(x > _prev(x), x, torch.zeros_like(x)),
+    "diff": lambda x: torch.cat([x[..., :1], (x[..., 1:] - x[..., :-1]) % V], -1),
+}
+KIND.update({k: "map" for k in ("add2", "triple", "neg", "min3", "isbig")})
+KIND.update({k: "seq" for k in EXTRA if k not in KIND})
+REGISTRY = {**PRIMITIVES, **EXTRA}
+
+
 def all_inputs():
     return torch.tensor(list(itertools.product(range(V), repeat=L)))
 
@@ -52,7 +81,7 @@ class Program:
 
     def __call__(self, x):
         for p in self.prims:
-            x = PRIMITIVES[p](x)
+            x = REGISTRY[p](x)
         return x
 
 

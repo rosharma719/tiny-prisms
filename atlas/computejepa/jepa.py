@@ -52,7 +52,7 @@ class NetPool:
         self.programs = [Program(tuple(p)) for p in blob["programs"]]
         self.banks = []
         for b in blob["banks"]:
-            bank = MLPBank(len(self.programs))
+            bank = MLPBank(b["state"]["w1"].shape[0])
             bank.load_state_dict(b["state"])
             bank.requires_grad_(False)
             self.banks.append(bank)
