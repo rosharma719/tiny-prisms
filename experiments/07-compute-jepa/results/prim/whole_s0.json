@@ -1,0 +1,142 @@
+{
+ "arm": "whole",
+ "seed": 0,
+ "n_train_programs": 337,
+ "n_test_programs": 61,
+ "test_programs": [
+  "triple>reverse",
+  "reverse>triple",
+  "cummax>diff",
+  "diff>cummax",
+  "firstall>diff",
+  "triple>firstall",
+  "firstall>triple",
+  "add1>rotright",
+  "rotright>add1",
+  "square>rotate",
+  "rotate>square",
+  "min3>cummax",
+  "cummax>min3",
+  "neg>keepup",
+  "keepup>neg",
+  "triple>sort",
+  "sort>triple",
+  "cummin>shiftin0",
+  "square>diff",
+  "diff>square",
+  "neg>firstall",
+  "firstall>neg",
+  "add2>firstall",
+  "firstall>add2",
+  "isbig>firstall",
+  "firstall>isbig",
+  "double>countless",
+  "countless>double",
+  "min3>rotright",
+  "rotright>min3",
+  "add3>minall",
+  "minall>add3",
+  "square>minall",
+  "minall>square",
+  "cummax>keepup",
+  "keepup>cummax",
+  "add3>triple",
+  "triple>add3",
+  "square>isbig",
+  "min3>firstall",
+  "firstall>min3",
+  "reverse>rotright",
+  "rotright>reverse",
+  "add3>firstall",
+  "firstall>add3",
+  "add2>neg",
+  "neg>add2",
+  "add3>neg",
+  "neg>add3",
+  "add1>shiftin0",
+  "shiftin0>add1",
+  "rotate>diff",
+  "diff>rotate",
+  "add2>rotright",
+  "rotright>add2",
+  "neg>minall",
+  "minall>neg",
+  "isbig>cummax",
+  "cummax>isbig",
+  "add2>countless",
+  "countless>add2"
+ ],
+ "results": {
+  "1": {
+   "5": {
+    "token_acc": 0.35794058442115784,
+    "exact": 0.13908810913562775
+   },
+   "8": {
+    "token_acc": 0.34740009903907776,
+    "exact": 0.12781761586666107
+   },
+   "12": {
+    "token_acc": 0.34464651346206665,
+    "exact": 0.13319672644138336
+   }
+  },
+  "4": {
+   "5": {
+    "token_acc": 0.5486680269241333,
+    "exact": 0.27663934230804443
+   },
+   "8": {
+    "token_acc": 0.4929879605770111,
+    "exact": 0.16623975336551666
+   },
+   "12": {
+    "token_acc": 0.41980448365211487,
+    "exact": 0.10860655456781387
+   }
+  },
+  "16": {
+   "5": {
+    "token_acc": 0.8542520403862,
+    "exact": 0.6762295365333557
+   },
+   "8": {
+    "token_acc": 0.6676485538482666,
+    "exact": 0.3045594394207001
+   },
+   "12": {
+    "token_acc": 0.5127220153808594,
+    "exact": 0.12884221971035004
+   }
+  },
+  "32": {
+   "5": {
+    "token_acc": 0.8965676426887512,
+    "exact": 0.7628073692321777
+   },
+   "8": {
+    "token_acc": 0.6970735192298889,
+    "exact": 0.3191598355770111
+   },
+   "12": {
+    "token_acc": 0.5471311211585999,
+    "exact": 0.16214139759540558
+   }
+  }
+ },
+ "training_pairs_K16": {
+  "5": {
+   "token_acc": 0.7985156178474426,
+   "exact": 0.619921863079071
+  },
+  "8": {
+   "token_acc": 0.7002929449081421,
+   "exact": 0.404296875
+  },
+  "12": {
+   "token_acc": 0.55419921875,
+   "exact": 0.17460937798023224
+  }
+ },
+ "seconds": 760
+}

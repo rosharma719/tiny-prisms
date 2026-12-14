@@ -337,7 +337,7 @@ def main():
     train_nets = nets_for(pool, tr, (0, 1))
     new_impl = nets_for(pool, tr, (2,))
     heldout = nets_for(pool, te, (0, 1, 2))
-    enc, obj = a.method.split("-")
+    enc, obj = (a.method.split("-") + [""])[:2]
     need_w = enc == "obsw"
     t0 = time.time()
     res = dict(method=a.method, seed=a.seed, world=a.world, n_train=len(tr),
