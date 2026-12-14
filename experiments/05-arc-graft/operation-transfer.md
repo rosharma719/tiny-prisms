@@ -79,6 +79,48 @@ The encoder did not fit its own training tasks, so the interface itself is not q
 
 This is one seed, one encoder size (8 vectors) and one injection point. The native gap is large: 180 of 192 exact with the demonstrations, against 4 with the best code.
 
+### Oracle codes
+
+The oracle removes the encoder: is the interface itself usable? For each item, a code is optimized directly on that item's own demonstration pairs, and then tested on the query it never saw (`atlas/glass/arc_code_oracle.py`).
+
+**Setup.**
+- **Items:** the first held-out item of each of the first 32 held-out tasks, with 119 demonstration pairs in all.
+- **Recipient:** frozen mdlARC. The code replaces the activations at the stub demonstration's input cells.
+- **Injection points:** three.
+  - Token embedding.
+  - Prelude output, once before the loop.
+  - Loop output at every iteration, so the code is re-asserted each loop.
+- **Capacities:** 8, 32 and 128 vectors.
+- **Optimization:** codes start from the stub's own activations, then take up to 150 Adam steps, stopping early once every demonstration is exact.
+- **Wrong-task control:** another item's code, applied to this item's query.
+- **Native reference:** the same 32 queries with the full demonstrations in context.
+
+**Results.** Out of 32 queries; the native model, with the full demonstrations in context, solves 31 (NLL 0.0011 per token).
+
+| Injection | Vectors | Demonstrations fitted | Held-out exact (teacher-forced) | Held-out exact (greedy) | Held-out NLL / token | Wrong-task exact | Wrong-task NLL / token |
+|---|---|---|---|---|---|---|---|
+| Embedding | 8 | 119/119 | 8 | 8 | 0.113 | 0 | 0.652 |
+| Embedding | 32 | 119/119 | **14** | **14** | 0.092 | 0 | 0.680 |
+| Embedding | 128 | 118/119 | 13 | 13 | 0.069 | 0 | 0.793 |
+| Prelude | 8 | 118/119 | 7 | 7 | 0.108 | 0 | 0.436 |
+| Prelude | 32 | 119/119 | 6 | 6 | 0.090 | 0 | 0.494 |
+| Prelude | 128 | 119/119 | 5 | 5 | 0.078 | 0 | 0.497 |
+| Every loop | 8 | 119/119 | 6 | 6 | 0.104 | 0 | 0.586 |
+| Every loop | 32 | 119/119 | 9 | 9 | 0.081 | 0 | 0.671 |
+| Every loop | 128 | 119/119 | 7 | 7 | 0.101 | 0 | 0.920 |
+
+**Reading.**
+- **The interface is usable but lossy.** Every configuration fits its own demonstrations. The best code (32 vectors at the embedding) carries enough of the task to solve 14 of 32 unseen queries, against 0 for a wrong-task code and 4 of 192 for the trained encoder.
+- **Codes mostly memorize their demonstrations rather than capture the rule.** A code that fits all of an item's demonstrations still fails on its query in more than half the items. Held-out loss falls with more vectors, while exact accuracy peaks at 32. Fitting stops as soon as the demonstrations are exact, so nothing pushes a code toward the general rule.
+- **Injecting deeper does not help.** The embedding beats both the prelude and the per-loop injection. A code re-asserted at every loop does not behave like a better persistent memory here.
+- **Greedy decoding matches teacher-forced exactness in every configuration.** No answer is lost to free generation.
+
+**Implication for extraction.** An encoder cannot beat this oracle, so the ceiling for operation codes through this interface is about 14 of 32 queries. That is half the native rate, and it is achieved with per-item optimization. Before training another extractor, the interface needs a training signal that rewards generalization. Two options:
+- **Leave-one-out fitting:** fit on all but one demonstration and select on the held-out one.
+- **Cross-attention memory:** rather than overwriting the stub's cells.
+
+These figures come from one item per task, 32 tasks and one seed.
+
 
 ## Reproduction
 
@@ -93,6 +135,8 @@ $ARC_PYTHON -m atlas.glass.arc_graft_budget --budgets 64
 $ARC_PYTHON -m atlas.glass.arc_graft_budget --budgets 256
 $ARC_PYTHON -m atlas.glass.arc_graft_budget --budgets 1024
 $ARC_PYTHON -m atlas.glass.arc_operation_code --steps 500 --batch 2 --exits 0 1 2 4 6
+PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.5 PYTORCH_MPS_LOW_WATERMARK_RATIO=0.4 \
+  $ARC_PYTHON -m atlas.glass.arc_code_oracle --tasks 32 --steps 150 --points embed prelude loop --shapes 1x8 4x8 8x16
 ```
 
-The commands write `arc-delegation.json`, `arc-graft-budget.json` and `arc-operation-code.json` under `runs/glass/`, with the fitted operation encoders alongside.
+The commands write `arc-delegation.json`, `arc-graft-budget.json`, `arc-operation-code.json` and `arc-code-oracle-32.json` under `runs/glass/`, with the fitted operation encoders alongside.
