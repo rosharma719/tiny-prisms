@@ -86,7 +86,7 @@ class NeuronEncoder(nn.Module):
         self.inp = InputEmbed()
         self.layer = nn.Embedding(3, D)
         self.out_id = nn.Embedding(L * V, D)
-        self.phi = nn.Sequential(nn.Linear(2 * D + 1, 2 * D), nn.GELU(), nn.Linear(2 * D, D))
+        self.phi = nn.Sequential(nn.Linear(2 * D + 3, 2 * D), nn.GELU(), nn.Linear(2 * D, D))
         enc = nn.TransformerEncoderLayer(D, 4, 2 * D, dropout=0.0, batch_first=True, norm_first=True)
         self.tf = nn.TransformerEncoder(enc, 2, enable_nested_tensor=False)
         self.q = nn.Parameter(torch.randn(C, D) * 0.1)
@@ -98,11 +98,13 @@ class NeuronEncoder(nn.Module):
     def forward(self, x, acts):
         """x: (n, K, L); acts: (n, K, N). Returns code (n, C, D)."""
         n, K, N = acts.shape
-        a = acts / (acts.abs().mean(1, keepdim=True) + 1e-3)  # per-neuron scale
+        a = acts / (acts.abs().mean((1, 2), keepdim=True) + 1e-3)  # one scale per network
         ex = self.inp(x)  # (n, K, D)
         lay = self.layer(self.lid)  # (N, D)
-        z = torch.cat([ex.unsqueeze(2).expand(n, K, N, D), lay.expand(n, K, N, D), a.unsqueeze(-1)], -1)
-        tok = self.phi(z).mean(1)  # (n, N, D)
+        # each neuron: activation-weighted mean of the inputs it saw, plus moments
+        prof = torch.einsum("nkj,nkd->njd", a, ex) / K
+        mom = torch.stack([a.mean(1), a.std(1, unbiased=False), (a > 0).float().mean(1)], -1)
+        tok = self.phi(torch.cat([prof, lay.expand(n, N, D), mom], -1))
         tok = tok + lay
         tok[:, 2 * H:] = tok[:, 2 * H:] + self.out_id.weight
         h = self.tf(tok)
@@ -327,9 +329,11 @@ def main():
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--Q", type=int, default=8)
     ap.add_argument("--methods", default="jepa,recon,contrast")
+    ap.add_argument("--scratch-steps", type=int, default=300)
     ap.add_argument("--out", default="runs/computejepa/toy_jepa.json")
     a = ap.parse_args()
     torch.set_num_threads(4)
+    torch.set_flush_denormal(True)
     log = lambda s: print(s, flush=True)
     pool = NetPool(a.bank)
     names = [p.name for p in pool.programs]
@@ -341,7 +345,7 @@ def main():
     heldout = [(s, p) for s in (0, 1, 2) for p in te_ids]           # unseen compositions
     Ks = [1, 2, 4, 8, 16, 32]
     out = dict(split=split, config=vars(a), results={})
-    out["results"]["scratch"] = dict(heldout=scratch_baseline(pool, heldout, Ks, 64))
+    out["results"]["scratch"] = dict(heldout=scratch_baseline(pool, heldout, Ks, 64, steps=a.scratch_steps))
     log(f"scratch {out['results']['scratch']}")
     for kind in a.methods.split(","):
         t0 = time.time()

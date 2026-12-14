@@ -1,0 +1,317 @@
+{
+  "split": {
+    "kind": "composition",
+    "seed": 0,
+    "train": [
+      "add1>cummax",
+      "add1>double",
+      "add1>reverse",
+      "add1>rotate",
+      "add3>cummax",
+      "add3>double",
+      "add3>reverse",
+      "add3>rotate",
+      "add3>sort",
+      "add3>square",
+      "cummax>add1",
+      "cummax>add3",
+      "cummax>double",
+      "cummax>rotate",
+      "cummax>sort",
+      "cummax>square",
+      "double>add1",
+      "double>add3",
+      "double>cummax",
+      "double>rotate",
+      "double>sort",
+      "double>square",
+      "reverse>rotate",
+      "reverse>sort",
+      "rotate>cummax",
+      "rotate>reverse",
+      "sort>add3",
+      "sort>double",
+      "sort>reverse",
+      "sort>rotate",
+      "square>add3",
+      "square>cummax",
+      "square>double",
+      "square>reverse",
+      "square>rotate"
+    ],
+    "test": [
+      "add1>add3",
+      "add1>sort",
+      "add1>square",
+      "cummax>reverse",
+      "double>reverse",
+      "reverse>cummax",
+      "sort>add1",
+      "sort>square",
+      "square>add1",
+      "square>sort"
+    ],
+    "n_groups": 26,
+    "n_test_groups": 6
+  },
+  "config": {
+    "bank": "runs/computejepa/toy_bank.pt",
+    "split_seed": 0,
+    "steps": 2000,
+    "dec_steps": 1500,
+    "bs": 32,
+    "Q": 4,
+    "methods": "jepa,recon,contrast",
+    "scratch_steps": 300,
+    "out": "runs/computejepa/toy_jepa.json"
+  },
+  "results": {
+    "scratch": {
+      "heldout": {
+        "1": {
+          "token_acc": 0.27281248569488525,
+          "exact": 0.0072916666977107525
+        },
+        "2": {
+          "token_acc": 0.32770833373069763,
+          "exact": 0.02291666716337204
+        },
+        "4": {
+          "token_acc": 0.38218748569488525,
+          "exact": 0.02031249925494194
+        },
+        "8": {
+          "token_acc": 0.43166667222976685,
+          "exact": 0.02604166604578495
+        },
+        "16": {
+          "token_acc": 0.5276041626930237,
+          "exact": 0.06406249850988388
+        },
+        "32": {
+          "token_acc": 0.6620833277702332,
+          "exact": 0.18437500298023224
+        }
+      }
+    },
+    "jepa": {
+      "train_seconds": 455,
+      "seen_programs_new_seed": {
+        "1": {
+          "token_acc": 0.3469642996788025,
+          "exact": 0.0223214291036129
+        },
+        "2": {
+          "token_acc": 0.3621428608894348,
+          "exact": 0.01964285783469677
+        },
+        "4": {
+          "token_acc": 0.35830357670783997,
+          "exact": 0.02098214253783226
+        },
+        "8": {
+          "token_acc": 0.3598214387893677,
+          "exact": 0.02723214216530323
+        },
+        "16": {
+          "token_acc": 0.3556250035762787,
+          "exact": 0.02633928507566452
+        },
+        "32": {
+          "token_acc": 0.35526785254478455,
+          "exact": 0.02544642798602581
+        }
+      },
+      "heldout": {
+        "1": {
+          "token_acc": 0.2173958271741867,
+          "exact": 0.004166666883975267
+        },
+        "2": {
+          "token_acc": 0.2227083295583725,
+          "exact": 0.0036458333488553762
+        },
+        "4": {
+          "token_acc": 0.21781249344348907,
+          "exact": 0.0015625000232830644
+        },
+        "8": {
+          "token_acc": 0.2266666740179062,
+          "exact": 0.0031250000465661287
+        },
+        "16": {
+          "token_acc": 0.22708334028720856,
+          "exact": 0.004166666883975267
+        },
+        "32": {
+          "token_acc": 0.2173958271741867,
+          "exact": 0.004166666883975267
+        }
+      },
+      "swap_heldout_K16": {
+        "own_code_matches_own": 0.22822401496550918,
+        "swapped_code_matches_donor": 0.2296270314509529,
+        "swapped_code_matches_recipient": 0.1687127323746054,
+        "half_swap_matches_donor": 0.22319653922600258,
+        "half_swap_matches_recipient": 0.19840991464983046,
+        "null_code_matches_recipient": 0.18975797965626096,
+        "note": "agreement counted only on output tokens where the two programs differ"
+      },
+      "swap_seen_K16": {
+        "own_code_matches_own": 0.33662049861495846,
+        "swapped_code_matches_donor": 0.3283102493074792,
+        "swapped_code_matches_recipient": 0.19313019390581718,
+        "half_swap_matches_donor": 0.2617174515235457,
+        "half_swap_matches_recipient": 0.25850415512465375,
+        "null_code_matches_recipient": 0.19623268698060942,
+        "note": "agreement counted only on output tokens where the two programs differ"
+      }
+    },
+    "recon": {
+      "train_seconds": 195,
+      "seen_programs_new_seed": {
+        "1": {
+          "token_acc": 0.5243750214576721,
+          "exact": 0.18348214030265808
+        },
+        "2": {
+          "token_acc": 0.5311607122421265,
+          "exact": 0.20133928954601288
+        },
+        "4": {
+          "token_acc": 0.5791071653366089,
+          "exact": 0.2562499940395355
+        },
+        "8": {
+          "token_acc": 0.592589259147644,
+          "exact": 0.26249998807907104
+        },
+        "16": {
+          "token_acc": 0.5856249928474426,
+          "exact": 0.2745535671710968
+        },
+        "32": {
+          "token_acc": 0.5874999761581421,
+          "exact": 0.2874999940395355
+        }
+      },
+      "heldout": {
+        "1": {
+          "token_acc": 0.3265624940395355,
+          "exact": 0.03593749925494194
+        },
+        "2": {
+          "token_acc": 0.32072916626930237,
+          "exact": 0.02083333395421505
+        },
+        "4": {
+          "token_acc": 0.31718748807907104,
+          "exact": 0.04114583507180214
+        },
+        "8": {
+          "token_acc": 0.33510416746139526,
+          "exact": 0.04531250149011612
+        },
+        "16": {
+          "token_acc": 0.33395832777023315,
+          "exact": 0.0416666679084301
+        },
+        "32": {
+          "token_acc": 0.3308333456516266,
+          "exact": 0.04843749850988388
+        }
+      },
+      "swap_heldout_K16": {
+        "own_code_matches_own": 0.3352040219805916,
+        "swapped_code_matches_donor": 0.32620133286566116,
+        "swapped_code_matches_recipient": 0.10288787559920495,
+        "half_swap_matches_donor": 0.27955103472465803,
+        "half_swap_matches_recipient": 0.2199228340933006,
+        "null_code_matches_recipient": 0.15363030515608558,
+        "note": "agreement counted only on output tokens where the two programs differ"
+      },
+      "swap_seen_K16": {
+        "own_code_matches_own": 0.5869252077562327,
+        "swapped_code_matches_donor": 0.5792797783933518,
+        "swapped_code_matches_recipient": 0.10393351800554017,
+        "half_swap_matches_donor": 0.31157894736842107,
+        "half_swap_matches_recipient": 0.33850415512465376,
+        "null_code_matches_recipient": 0.18382271468144043,
+        "note": "agreement counted only on output tokens where the two programs differ"
+      }
+    },
+    "contrast": {
+      "train_seconds": 307,
+      "seen_programs_new_seed": {
+        "1": {
+          "token_acc": 0.38955357670783997,
+          "exact": 0.07946428656578064
+        },
+        "2": {
+          "token_acc": 0.4451785683631897,
+          "exact": 0.11517857015132904
+        },
+        "4": {
+          "token_acc": 0.4174107015132904,
+          "exact": 0.10446428507566452
+        },
+        "8": {
+          "token_acc": 0.43294641375541687,
+          "exact": 0.14151786267757416
+        },
+        "16": {
+          "token_acc": 0.4468750059604645,
+          "exact": 0.14776785671710968
+        },
+        "32": {
+          "token_acc": 0.43017858266830444,
+          "exact": 0.1428571492433548
+        }
+      },
+      "heldout": {
+        "1": {
+          "token_acc": 0.2628124952316284,
+          "exact": 0.02083333395421505
+        },
+        "2": {
+          "token_acc": 0.2666666805744171,
+          "exact": 0.01666666753590107
+        },
+        "4": {
+          "token_acc": 0.2616666555404663,
+          "exact": 0.01770833320915699
+        },
+        "8": {
+          "token_acc": 0.2776041626930237,
+          "exact": 0.03020833246409893
+        },
+        "16": {
+          "token_acc": 0.2822916805744171,
+          "exact": 0.02708333358168602
+        },
+        "32": {
+          "token_acc": 0.27145832777023315,
+          "exact": 0.03177083283662796
+        }
+      },
+      "swap_heldout_K16": {
+        "own_code_matches_own": 0.27791418215830704,
+        "swapped_code_matches_donor": 0.25955804980708524,
+        "swapped_code_matches_recipient": 0.15737168245060212,
+        "half_swap_matches_donor": 0.22226119490237345,
+        "half_swap_matches_recipient": 0.16742663392961535,
+        "null_code_matches_recipient": 0.17970302817724776,
+        "note": "agreement counted only on output tokens where the two programs differ"
+      },
+      "swap_seen_K16": {
+        "own_code_matches_own": 0.44797783933518004,
+        "swapped_code_matches_donor": 0.41839335180055404,
+        "swapped_code_matches_recipient": 0.12376731301939058,
+        "half_swap_matches_donor": 0.28997229916897505,
+        "half_swap_matches_recipient": 0.2730193905817174,
+        "null_code_matches_recipient": 0.16642659279778393,
+        "note": "agreement counted only on output tokens where the two programs differ"
+      }
+    }
+  }
+}

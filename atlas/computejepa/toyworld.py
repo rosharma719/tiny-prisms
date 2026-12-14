@@ -9,6 +9,7 @@ computes its program exactly, but their hidden units are arranged differently.
 from __future__ import annotations
 
 import itertools
+import time
 from dataclasses import dataclass
 
 import torch
@@ -30,11 +31,11 @@ PRIMITIVES = {
     # sequence operations
     "reverse": lambda x: x.flip(-1),
     "rotate": lambda x: x.roll(-1, -1),
-    "cumsum": lambda x: x.cumsum(-1) % V,
+    "cummax": lambda x: x.cummax(-1).values,
     "sort": _sort,
 }
 KIND = {"add1": "map", "add3": "map", "double": "map", "square": "map",
-        "reverse": "seq", "rotate": "seq", "cumsum": "seq", "sort": "seq"}
+        "reverse": "seq", "rotate": "seq", "cummax": "seq", "sort": "seq"}
 
 
 def all_inputs():
@@ -126,7 +127,7 @@ def train_bank(programs, seeds, steps=3000, batch=1024, lr=3e-3, log=print):
         loss = F.cross_entropy(logits.reshape(-1, V), y.reshape(-1))
         opt.zero_grad(); loss.backward(); opt.step(); sched.step()
         if step % 500 == 0 or step == steps - 1:
-            log(f"step {step} loss {loss.item():.4f}")
+            log(f"step {step} loss {loss.item():.4f} t={time.time():.0f}")
     with torch.no_grad():
         acc = []
         for i in range(n):

@@ -1,0 +1,6 @@
+seed 0: min exact 1.000, mean 1.0000, 766s
+  below 99% exact: []
+seed 1: min exact 1.000, mean 1.0000, 949s
+  below 99% exact: []
+seed 2: min exact 1.000, mean 1.0000, 1144s
+  below 99% exact: []

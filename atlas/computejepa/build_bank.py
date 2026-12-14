@@ -1,5 +1,6 @@
 """Train three seeds of a small MLP for every toy program and save them."""
 import time, torch
+torch.set_flush_denormal(True)
 from .toyworld import all_programs, train_bank
 
 if __name__ == "__main__":
