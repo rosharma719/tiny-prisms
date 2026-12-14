@@ -2,6 +2,8 @@
 
 This document extends the [phase 06 protocol](protocol.md). The original census, structure, and operation-code experiments keep their own hypotheses and recorded splits. This program sets the order and interpretation of the new experiments.
 
+The [discovery protocol](discovery.md) makes evidence access and representation objectives separate experimental factors. It treats independently stored modules as a baseline and uses verified behavior, interventions and cross-architecture execution to test whether reusable structure emerges.
+
 ## Objectives and evidence so far
 
 | Objective | Claim tested | Current evidence |

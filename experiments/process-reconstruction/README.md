@@ -6,6 +6,8 @@ The [compare-exchange follow-up](acquisition.md) tests acquisition of an operati
 
 The [Theta comparison](theta-comparison.md) tests reconstruction of the same independently trained teachers from weights and from functional observations and documents the standalone inference interface.
 
+The [external CLRS study](clrs-discovery.md) replays released reasoners and tests native preservation, held-out recipient execution, and full-checkpoint and activation evidence. Its [discovery protocol](../06-composable-faculties/discovery.md) separates evidence access from the learning objective.
+
 The [research program](../06-composable-faculties/research-program.md) separates preservation, acquisition, and transfer. Its [controlled follow-up](program-results.md) tests sequential acquisition, an independent module baseline, and weight/process and predictive-state ablations.
 
 ## Setup
