@@ -3,10 +3,11 @@ import io
 import pytest
 import torch
 
+from atlas.process.acquisition import Acquisition, standalone_observations
 from atlas.process.corpus import array_view, observation, selection_trace
 from atlas.process.models import ARCHITECTURES, ProcessAutoencoder, Specialist, rollout
 from atlas.process.neural_teacher import observe
-from atlas.process.tasks import CELLS, VALUES, Lab
+from atlas.process.tasks import CELLS, PLACE, VALUES, Lab
 
 
 def test_composition_split_removes_behavioral_aliases():
@@ -69,6 +70,35 @@ def test_neural_observations_use_teacher_rollouts_and_edited_teacher_states():
     assert torch.equal(after, before.roll(1, dims=-1))
     assert ((edited != before).sum(dim=-1) == 1).all()
     assert torch.equal(after_edit, edited.roll(1, dims=-1))
+
+
+def test_standalone_acquisition_evidence_respects_the_input_split():
+    lab = Lab()
+    initial, after, edited, after_edit = standalone_observations(
+        lab, len(lab.train_inputs), torch.Generator().manual_seed(4)
+    ).unbind(dim=2)
+    for states in (initial, edited):
+        ids = (states * PLACE).sum(-1)
+        assert torch.isin(ids, lab.train_inputs).all()
+        assert not torch.isin(ids, lab.test_inputs).any()
+    assert ((edited != initial).sum(-1) == 1).all()
+    indices = torch.arange(len(lab.ops))
+    torch.testing.assert_close(after, lab.step(indices, initial))
+    torch.testing.assert_close(after_edit, lab.step(indices, edited))
+
+
+@torch.no_grad()
+def test_latent_updates_compile_without_changing_familiar_primitive_weights():
+    lab = Lab()
+    novel = torch.tensor([i for i, op in enumerate(lab.ops) if op.family == "compare"])
+    evidence = standalone_observations(lab, 4, torch.Generator().manual_seed(4))
+    model = Acquisition(ProcessAutoencoder(), "latent", len(novel)).eval()
+    original = model.bank(evidence, novel)
+    model.offset.fill_(1)
+    updated = model.bank(evidence, novel)
+    familiar = ~torch.isin(torch.arange(len(lab.ops)), novel)
+    torch.testing.assert_close(original[familiar], updated[familiar])
+    assert (original[novel] != updated[novel]).any(dim=-1).all()
 
 
 @torch.no_grad()

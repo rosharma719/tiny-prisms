@@ -19,7 +19,9 @@ def loss(logits, target):
     return F.cross_entropy(logits.flatten(0, -2), target.flatten())
 
 
-def fit(lab, evidence, args, seed):
+def fit(lab, evidence, args, seed, *, causal_loss=None):
+    if causal_loss is None:
+        causal_loss = evidence == "causal"
     torch.manual_seed(seed)
     rng = torch.Generator().manual_seed(seed)
     model = ProcessAutoencoder()
@@ -43,7 +45,7 @@ def fit(lab, evidence, args, seed):
                 objective = objective + loss(
                     local_transitions(transition, parameters, trace[:, :, :-1]), trace[:, :, 1:]
                 )
-            if evidence == "causal":
+            if causal_loss:
                 objective = objective + loss(local_transitions(transition, parameters, interventions), effects)
                 objective = objective + loss(
                     rollout(transition, parameters, interventions[:, :, 1], start=1)[:, :, -1],
@@ -135,9 +137,13 @@ def evaluate(lab, models, args, seed):
                         lab, arch.transition, weights, programs, trace, interventions, paired
                     )
         for arch in ARCHITECTURES:
-            for name in ("scratch", "distillation"):
+            controls = ("scratch", "distillation", "causal_distillation") if paired else (
+                "scratch", "distillation"
+            )
+            for name in controls:
                 weights = fit_per_program(
-                    arch, support, args.adapt_steps, name == "distillation", seed, paired
+                    arch, support, args.adapt_steps, name != "scratch", seed, paired,
+                    causal=name == "causal_distillation",
                 )
                 results[panel][f"{name}/{arch.name}"] = scores(
                     lab, arch.transition, weights, programs, trace, interventions, paired

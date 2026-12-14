@@ -2,6 +2,8 @@
 
 Can a code inferred from a few observations generate an executable specialist that preserves how a program responds to a change in its intermediate state? The CPU experiments start with a finite symbolic teacher and then observe independently trained MLP teachers on withheld compositions. The [reasoning corpus](corpus.md) collects CLRS and existing neural binding evidence for subsequent experiments.
 
+The [compare-exchange follow-up](acquisition.md) tests acquisition of an operation absent from pretraining and separates the effects of intervention evidence and training losses.
+
 ## Setup
 
 Each program runs three operations on a four-cell array of values from 0 to 4. The training vocabulary includes copying between cells, permuting cells, and incrementing individual values modulo five. A set encoder observes 12 support examples and emits three latent codes. A recurrent graph executor and an architecture-conditioned hypernetwork share the codes. The hypernetwork generates the weights of three successive transition modules for either an MLP or a graph network. The compiled module takes query states and its generated weights.
