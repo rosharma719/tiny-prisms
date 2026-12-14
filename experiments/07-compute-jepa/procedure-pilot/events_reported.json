@@ -1,0 +1,146 @@
+[
+  {
+    "held_teacher": 11,
+    "arm": "io",
+    "ari": 0.045029,
+    "accuracy": 0.198568
+  },
+  {
+    "held_teacher": 11,
+    "arm": "behavior",
+    "ari": 0.026656,
+    "accuracy": 0.161458
+  },
+  {
+    "held_teacher": 11,
+    "arm": "soft_behavior",
+    "ari": 0.033359,
+    "accuracy": 0.182943
+  },
+  {
+    "held_teacher": 11,
+    "arm": "behavior_dependency",
+    "ari": 0.603371,
+    "accuracy": 0.658203
+  },
+  {
+    "held_teacher": 11,
+    "arm": "soft_dependency",
+    "ari": 0.604222,
+    "accuracy": 0.663411
+  },
+  {
+    "held_teacher": 11,
+    "arm": "hidden",
+    "ari": 0.596823,
+    "accuracy": 0.655599
+  },
+  {
+    "held_teacher": 11,
+    "arm": "combined",
+    "ari": 0.538131,
+    "accuracy": 0.651693
+  },
+  {
+    "held_teacher": 11,
+    "arm": "shuffled_hidden",
+    "ari": 0.000597,
+    "accuracy": 0.126953
+  },
+  {
+    "held_teacher": 22,
+    "arm": "io",
+    "ari": 0.041742,
+    "accuracy": 0.210938
+  },
+  {
+    "held_teacher": 22,
+    "arm": "behavior",
+    "ari": 0.025986,
+    "accuracy": 0.170573
+  },
+  {
+    "held_teacher": 22,
+    "arm": "soft_behavior",
+    "ari": 0.04082,
+    "accuracy": 0.191406
+  },
+  {
+    "held_teacher": 22,
+    "arm": "behavior_dependency",
+    "ari": 0.568357,
+    "accuracy": 0.616536
+  },
+  {
+    "held_teacher": 22,
+    "arm": "soft_dependency",
+    "ari": 0.565425,
+    "accuracy": 0.587891
+  },
+  {
+    "held_teacher": 22,
+    "arm": "hidden",
+    "ari": 0.531283,
+    "accuracy": 0.576172
+  },
+  {
+    "held_teacher": 22,
+    "arm": "combined",
+    "ari": 0.49825,
+    "accuracy": 0.541667
+  },
+  {
+    "held_teacher": 22,
+    "arm": "shuffled_hidden",
+    "ari": -0.00116,
+    "accuracy": 0.130859
+  },
+  {
+    "held_teacher": 33,
+    "arm": "io",
+    "ari": 0.048189,
+    "accuracy": 0.199219
+  },
+  {
+    "held_teacher": 33,
+    "arm": "behavior",
+    "ari": 0.028002,
+    "accuracy": 0.16862
+  },
+  {
+    "held_teacher": 33,
+    "arm": "soft_behavior",
+    "ari": 0.048111,
+    "accuracy": 0.220703
+  },
+  {
+    "held_teacher": 33,
+    "arm": "behavior_dependency",
+    "ari": 0.594741,
+    "accuracy": 0.674479
+  },
+  {
+    "held_teacher": 33,
+    "arm": "soft_dependency",
+    "ari": 0.574678,
+    "accuracy": 0.654297
+  },
+  {
+    "held_teacher": 33,
+    "arm": "hidden",
+    "ari": 0.546095,
+    "accuracy": 0.588542
+  },
+  {
+    "held_teacher": 33,
+    "arm": "combined",
+    "ari": 0.531808,
+    "accuracy": 0.60612
+  },
+  {
+    "held_teacher": 33,
+    "arm": "shuffled_hidden",
+    "ari": 0.000772,
+    "accuracy": 0.127604
+  }
+]
