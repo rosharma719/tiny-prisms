@@ -1,0 +1,40 @@
+{
+  "case63_like": {
+    "cfg": {
+      "n_layers": 2,
+      "d_model": 24,
+      "n_heads": 4,
+      "d_head": 6,
+      "d_mlp": 96,
+      "n_ctx": 10,
+      "d_vocab": 11,
+      "d_out": 10
+    },
+    "n_params": 15202,
+    "steps_to_100pct": 2600,
+    "steps_run": 2600,
+    "behaviour_seconds": 42.8,
+    "behaviour_step_ms": 16.44,
+    "siit_step_ms": 50.43,
+    "threads": 4
+  },
+  "case21_like": {
+    "cfg": {
+      "n_layers": 4,
+      "d_model": 50,
+      "n_heads": 4,
+      "d_head": 12,
+      "d_mlp": 200,
+      "n_ctx": 10,
+      "d_vocab": 11,
+      "d_out": 10
+    },
+    "n_params": 122536,
+    "steps_to_100pct": 600,
+    "steps_run": 600,
+    "behaviour_seconds": 26.8,
+    "behaviour_step_ms": 44.63,
+    "siit_step_ms": 141.96,
+    "threads": 4
+  }
+}
