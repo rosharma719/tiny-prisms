@@ -83,6 +83,17 @@ Using the embeddings to initialize a recipient belongs in stage 07, after this s
 - **Generalization claims** need the same margin on held-out algorithms. Failure there with success on held-out seeds means the representation recognizes trained algorithms but does not describe computation in general. That is reported as a limit, not a failure of the stage.
 - **Activations or behavior winning** is a meaningful result in its own right. If activation embeddings pass and weight embeddings do not, phase 07 uses activations.
 
+### First run, fixed before any Theta embedding was computed
+
+The first run (`atlas/census/`) is the weights arm only, with retrieval as plain nearest neighbor, so there is no fitted probe to split. It departs from the plan above as follows.
+
+- **Networks.** 149 of the 152 networks are used: 90 census (30 algorithms × 3 seeds), 32 compare_first, 18 pair_numbers and 9 cold. The three census_bilinear networks are excluded because their core has a different shape. The core is the 13 tensors of the looped block. The 11 of those that compare_first shares are used across block types.
+- **Strong baseline.** A dry run with random stand-ins for Theta measured the baselines first. Singular-value spectra of the core reach 71% top-1 within the census, where chance is 2%. The 15-point gate therefore requires Theta to reach about 86%.
+- **Seed confound.** Seeds share an initialization across algorithms. In raw weights, every network's nearest neighbor has the same seed and a different algorithm. A secondary protocol subtracts each method's per-seed mean before comparison. It is applied identically to every method and is reported next to the primary protocol, which the gate uses.
+- **Generalization.** Leave-one-algorithm-out ridge regression on 10 principal components predicts each network's released test score. This replaces accuracy at 64 items, which the zoo does not ship. Held-out-algorithm retrieval is not defined for nearest neighbor, so this regression is the only held-out-algorithm test.
+- **Shared subroutines.** These are tested with the CLRS paper's eight categories. The statistic is an AUC over per-algorithm mean embeddings, with 10,000 label permutations.
+- **Not run yet.** The decoding feasibility gate, activation and behavior embeddings, and interventions.
+
 ## 06B · Structure versus operation
 
 MetaOthello varies the rules and the vocabulary independently. The classic game and its scrambled-vocabulary copy share every rule. NoMidFlip and DelFlank change the transition rules while keeping the board structure.
@@ -104,7 +115,7 @@ The operation-code assay asks whether a transformation inferred from demonstrati
 - **Track A (mdlARC, TRM).** A first mdlARC version runs on ARC-AGI-2 training tasks in this sprint (see the phase 05 operation-code report). Phase 03 already showed that full late-state patches move reflection and quarter-turn rules between scenes with different inputs, and that a learned rank-128 subspace generalized within panel selection but not to other rule families.
 - **Track B (designed interoperability).** Train small specialists on CLRS algorithms and our own generators across equivalent views: grid, sequence, text. The operation code computed from one view's demonstrations must solve a query in another view. Compare three specialists with the same parameter count: one trained on a single view, one on several views, and one on several views with codes swapped across views during training. The swap objective is the deliberate interoperability intervention.
 
-Controls for every code: a code from a different operation, no code, and the recipient given the demonstrations directly.
+Controls for every code: a code from a different operation, no code, and the recipient given the demonstrations directly. For mdlARC there is a fourth control: the same encoder reading the prelude output (exit 0), which holds the demonstrations in context before any recurrence. A code counts as carrying an operation only if it beats exit 0. Otherwise the encoder has learned to compress demonstrations, and the recurrence adds nothing to it.
 
 Pass condition: a matched code beats both the wrong-operation code and no code by at least 20 points of exact accuracy on held-out operations, paired across at least 30 operations at the 5% level. For Track B the swap-trained specialist must also beat the multi-view specialist without swaps on cross-view transfer. If it does not, this objective does not produce interoperability, and Track B stops there.
 

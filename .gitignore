@@ -13,4 +13,5 @@ runs/emergence/
 /runs/iteration3/
 /runs/iteration6/upstream/
 /runs/glass/upstream/
+/runs/census/src/
 !runs/trackc_modadd/frozen.json

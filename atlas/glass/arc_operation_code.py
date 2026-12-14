@@ -31,7 +31,7 @@ from .benchmark import OUT
 
 SEED = 520113
 K = 8
-EXITS = (1, 2, 4, 6)
+EXITS = (0, 1, 2, 4, 6)  # exit 0 is the prelude output: the demos in context, before recurrence
 TASKS = Path("runs/iteration3/upstream/arc-agi-2/data/training")
 MAX_AREA = 100
 STUB = {"input": [[0] * K], "output": [[0]]}
@@ -107,24 +107,30 @@ def batch(contexts, device):
 
 
 class Exits:
-    """Record the state after the last looped block at each recurrent exit."""
+    """Record the prelude output (exit 0) and the state after the last looped block at each exit."""
 
     def __init__(self, model):
+        self.model = model
+        assert model.config.loop_start_layer > 0, "exit 0 needs a prelude"
         self.block = model.blocks[model.config.loop_end_layer - 1]
         self.loops = model.config.loop_iterations
         self.states = []
 
     def __enter__(self):
         self.states = []
-        self.handle = self.block.register_forward_hook(self.keep)
+        self.handles = [
+            self.model.blocks[self.model.config.loop_start_layer - 1].register_forward_hook(self.keep),
+            self.block.register_forward_hook(self.keep),
+        ]
         return self
 
     def keep(self, _module, _args, value):
-        if len(self.states) < self.loops:
+        if len(self.states) < self.loops + 1:
             self.states.append(value.detach())
 
     def __exit__(self, *_):
-        self.handle.remove()
+        for handle in self.handles:
+            handle.remove()
 
 
 class Inject:
@@ -186,7 +192,7 @@ def donor_states(model, rows, device):
     with torch.no_grad(), Exits(model) as ex:
         model(**args)
     mask = args["attention_mask"]
-    return {e: ex.states[e - 1] for e in EXITS}, mask
+    return {e: ex.states[e] for e in EXITS}, mask
 
 
 def recipient(model, inject, code, rows, device):
