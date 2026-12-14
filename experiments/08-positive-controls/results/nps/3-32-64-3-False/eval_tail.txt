@@ -1,0 +1,8 @@
+
+FINAL RESULTS ACROSS VARIOUS SEQUENCE LENGTHS
+	SEQUENCE LENGTH	|	MSE
+	      10        |	0.0012
+	      20        |	0.0024
+	      30        |	0.0047
+	      40        |	0.0135
+	      50        |	0.0092
