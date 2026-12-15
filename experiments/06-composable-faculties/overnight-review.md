@@ -96,6 +96,13 @@ Median rollout error over loops 1–8, normalized per network and loop, and mean
 
 Amortization gives nothing here. A linear map from another network's run beats every learned transition model. Any learned arm in the pilot must be compared with ridge neighbor, not only persistence and scratch.
 
+**Mac replication.** The original-protocol pilot (`results/dynamics-pilot-mac.json`, CPU, about 20.5 h) gives the same picture:
+- shared zero-shot fold means are 2.8–8.6, worse than persistence;
+- adapted models are 0.20–0.48;
+- the unaligned CKA neighbor is 1.3–2.0.
+
+It predates the ridge-neighbor arm, so it cannot test that comparison.
+
 ## Gate 2 conditional arms
 
 Mean rollout error, read-out agreement, and recomputed decisions after a held-out row deletion. Values are given as seed 6101 / 6102. The held-out-seed fold has 12 teachers and the held-out-algorithm fold (BFS, Bellman–Ford, DFS) has 9.
