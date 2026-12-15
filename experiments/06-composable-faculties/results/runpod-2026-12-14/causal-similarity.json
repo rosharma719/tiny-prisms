@@ -1,0 +1,2167 @@
+{
+  "teachers": {
+    "census/bellman_ford/seed0": 1.0,
+    "census/bellman_ford/seed1": 1.0,
+    "census/bellman_ford/seed2": 1.0,
+    "census/bfs/seed0": 1.0,
+    "census/bfs/seed1": 1.0,
+    "census/bfs/seed2": 1.0,
+    "census/dag_shortest_paths/seed0": 1.0,
+    "census/dag_shortest_paths/seed1": 1.0,
+    "census/dag_shortest_paths/seed2": 1.0,
+    "census/dfs/seed0": 1.0,
+    "census/dfs/seed1": 1.0,
+    "census/dfs/seed2": 1.0,
+    "census/dijkstra/seed0": 1.0,
+    "census/dijkstra/seed1": 1.0,
+    "census/dijkstra/seed2": 1.0,
+    "census/mst_prim/seed0": 1.0,
+    "census/mst_prim/seed1": 1.0,
+    "census/mst_prim/seed2": 1.0
+  },
+  "pairs": [
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/bellman_ford/seed1"
+      ],
+      "same_task": true,
+      "weight": 0.025852318853139877,
+      "activation": 0.9761155247688293,
+      "dynamics": 0.9058763384819031,
+      "causal": 0.9256199598312378,
+      "heldout_active": 348,
+      "heldout_causal": 0.8847789168357849,
+      "heldout_endpoint": 1.0
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/bellman_ford/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.014723187312483788,
+      "activation": 0.9636056423187256,
+      "dynamics": 0.9131225943565369,
+      "causal": 0.9143542051315308,
+      "heldout_active": 333,
+      "heldout_causal": 0.9055658578872681,
+      "heldout_endpoint": 0.99609375
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/bfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.339970201253891,
+      "activation": 0.5220529437065125,
+      "dynamics": 0.30713486671447754,
+      "causal": 0.4616359770298004,
+      "heldout_active": 433,
+      "heldout_causal": 0.3859221339225769,
+      "heldout_endpoint": 0.63671875
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/bfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.024317335337400436,
+      "activation": 0.41389012336730957,
+      "dynamics": 0.24500814080238342,
+      "causal": 0.4613346457481384,
+      "heldout_active": 419,
+      "heldout_causal": 0.41016945242881775,
+      "heldout_endpoint": 0.63671875
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/bfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.016355009749531746,
+      "activation": 0.32182055711746216,
+      "dynamics": 0.25650954246520996,
+      "causal": 0.47246161103248596,
+      "heldout_active": 415,
+      "heldout_causal": 0.4140573740005493,
+      "heldout_endpoint": 0.6328125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/dag_shortest_paths/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.34186118841171265,
+      "activation": 0.7480103969573975,
+      "dynamics": 0.44568932056427,
+      "causal": 0.5592256188392639,
+      "heldout_active": 449,
+      "heldout_causal": 0.5682798027992249,
+      "heldout_endpoint": 0.8125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/dag_shortest_paths/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.01914043352007866,
+      "activation": 0.6033397316932678,
+      "dynamics": 0.518775999546051,
+      "causal": 0.4310623109340668,
+      "heldout_active": 464,
+      "heldout_causal": 0.4352944493293762,
+      "heldout_endpoint": 0.7890625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/dag_shortest_paths/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.036295417696237564,
+      "activation": 0.7405063509941101,
+      "dynamics": 0.5584361553192139,
+      "causal": 0.5504184365272522,
+      "heldout_active": 506,
+      "heldout_causal": 0.4504935145378113,
+      "heldout_endpoint": 0.75390625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/dfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.23313942551612854,
+      "activation": 0.30753299593925476,
+      "dynamics": 0.16023945808410645,
+      "causal": 0.11147988587617874,
+      "heldout_active": 767,
+      "heldout_causal": 0.11152288317680359,
+      "heldout_endpoint": 0.26953125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/dfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.022181037813425064,
+      "activation": 0.32020998001098633,
+      "dynamics": 0.17911814153194427,
+      "causal": 0.1228613555431366,
+      "heldout_active": 677,
+      "heldout_causal": 0.09051327407360077,
+      "heldout_endpoint": 0.28125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/dfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.017130380496382713,
+      "activation": 0.34319671988487244,
+      "dynamics": 0.17242839932441711,
+      "causal": 0.12004738301038742,
+      "heldout_active": 686,
+      "heldout_causal": 0.09303378313779831,
+      "heldout_endpoint": 0.25390625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.6176657676696777,
+      "activation": 0.9666885733604431,
+      "dynamics": 0.9043148159980774,
+      "causal": 0.9228864908218384,
+      "heldout_active": 347,
+      "heldout_causal": 0.9053674936294556,
+      "heldout_endpoint": 0.99609375
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.026652362197637558,
+      "activation": 0.9832525849342346,
+      "dynamics": 0.9414075016975403,
+      "causal": 0.9300488829612732,
+      "heldout_active": 346,
+      "heldout_causal": 0.8981621861457825,
+      "heldout_endpoint": 0.99609375
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.022063029929995537,
+      "activation": 0.944901168346405,
+      "dynamics": 0.8867349028587341,
+      "causal": 0.8760332465171814,
+      "heldout_active": 356,
+      "heldout_causal": 0.8446011543273926,
+      "heldout_endpoint": 1.0
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.33004820346832275,
+      "activation": 0.5508507490158081,
+      "dynamics": 0.5081135630607605,
+      "causal": 0.41402027010917664,
+      "heldout_active": 461,
+      "heldout_causal": 0.48240530490875244,
+      "heldout_endpoint": 0.72265625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.02081887796521187,
+      "activation": 0.5269231796264648,
+      "dynamics": 0.5024399161338806,
+      "causal": 0.4008256196975708,
+      "heldout_active": 471,
+      "heldout_causal": 0.4648295044898987,
+      "heldout_endpoint": 0.72265625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed0",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.014994017779827118,
+      "activation": 0.49237796664237976,
+      "dynamics": 0.44647714495658875,
+      "causal": 0.4303266406059265,
+      "heldout_active": 452,
+      "heldout_causal": 0.47749173641204834,
+      "heldout_endpoint": 0.72265625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/bellman_ford/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.03513137251138687,
+      "activation": 0.9581668376922607,
+      "dynamics": 0.89216148853302,
+      "causal": 0.9266000986099243,
+      "heldout_active": 324,
+      "heldout_causal": 0.9130807518959045,
+      "heldout_endpoint": 0.99609375
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/bfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.022620245814323425,
+      "activation": 0.5218270421028137,
+      "dynamics": 0.30396485328674316,
+      "causal": 0.461635947227478,
+      "heldout_active": 423,
+      "heldout_causal": 0.3934164345264435,
+      "heldout_endpoint": 0.63671875
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/bfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.3366263508796692,
+      "activation": 0.4245791733264923,
+      "dynamics": 0.2364843636751175,
+      "causal": 0.4746423363685608,
+      "heldout_active": 408,
+      "heldout_causal": 0.4220424294471741,
+      "heldout_endpoint": 0.63671875
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/bfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.018076971173286438,
+      "activation": 0.3342118263244629,
+      "dynamics": 0.26723217964172363,
+      "causal": 0.47246161103248596,
+      "heldout_active": 407,
+      "heldout_causal": 0.41420844197273254,
+      "heldout_endpoint": 0.6328125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/dag_shortest_paths/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.029039552435278893,
+      "activation": 0.7838998436927795,
+      "dynamics": 0.47589775919914246,
+      "causal": 0.5673895478248596,
+      "heldout_active": 432,
+      "heldout_causal": 0.5954973697662354,
+      "heldout_endpoint": 0.8125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/dag_shortest_paths/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.34081771969795227,
+      "activation": 0.6400570273399353,
+      "dynamics": 0.5579012632369995,
+      "causal": 0.4077616333961487,
+      "heldout_active": 452,
+      "heldout_causal": 0.44374755024909973,
+      "heldout_endpoint": 0.7890625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/dag_shortest_paths/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.027647364884614944,
+      "activation": 0.776344895362854,
+      "dynamics": 0.6112068891525269,
+      "causal": 0.5584536790847778,
+      "heldout_active": 499,
+      "heldout_causal": 0.45622044801712036,
+      "heldout_endpoint": 0.75390625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/dfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.025300025939941406,
+      "activation": 0.3204859793186188,
+      "dynamics": 0.17117631435394287,
+      "causal": 0.11426687985658646,
+      "heldout_active": 767,
+      "heldout_causal": 0.11368857324123383,
+      "heldout_endpoint": 0.26953125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/dfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.21636179089546204,
+      "activation": 0.3388659954071045,
+      "dynamics": 0.19148337841033936,
+      "causal": 0.11671828478574753,
+      "heldout_active": 672,
+      "heldout_causal": 0.10065924376249313,
+      "heldout_endpoint": 0.28125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/dfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.022542061284184456,
+      "activation": 0.37306344509124756,
+      "dynamics": 0.19829997420310974,
+      "causal": 0.12590335309505463,
+      "heldout_active": 678,
+      "heldout_causal": 0.10041928291320801,
+      "heldout_endpoint": 0.25390625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.02605992928147316,
+      "activation": 0.9766319990158081,
+      "dynamics": 0.9076429009437561,
+      "causal": 0.9147552251815796,
+      "heldout_active": 338,
+      "heldout_causal": 0.9133012890815735,
+      "heldout_endpoint": 0.99609375
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.5888798236846924,
+      "activation": 0.981140673160553,
+      "dynamics": 0.9050376415252686,
+      "causal": 0.9465099573135376,
+      "heldout_active": 326,
+      "heldout_causal": 0.9415783286094666,
+      "heldout_endpoint": 0.99609375
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.0337262861430645,
+      "activation": 0.9560810923576355,
+      "dynamics": 0.8859753608703613,
+      "causal": 0.8801655173301697,
+      "heldout_active": 337,
+      "heldout_causal": 0.8841835260391235,
+      "heldout_endpoint": 1.0
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.01488531194627285,
+      "activation": 0.5809493660926819,
+      "dynamics": 0.4893801510334015,
+      "causal": 0.38306549191474915,
+      "heldout_active": 454,
+      "heldout_causal": 0.4752708077430725,
+      "heldout_endpoint": 0.72265625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.2951180338859558,
+      "activation": 0.5623206496238708,
+      "dynamics": 0.4904293715953827,
+      "causal": 0.3785575330257416,
+      "heldout_active": 464,
+      "heldout_causal": 0.4575163424015045,
+      "heldout_endpoint": 0.72265625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed1",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.024917559698224068,
+      "activation": 0.5072118043899536,
+      "dynamics": 0.42984575033187866,
+      "causal": 0.39635348320007324,
+      "heldout_active": 446,
+      "heldout_causal": 0.4664824903011322,
+      "heldout_endpoint": 0.72265625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/bfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.018324388191103935,
+      "activation": 0.5643700957298279,
+      "dynamics": 0.3613315224647522,
+      "causal": 0.4730648398399353,
+      "heldout_active": 406,
+      "heldout_causal": 0.40020009875297546,
+      "heldout_endpoint": 0.6328125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/bfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.0214128065854311,
+      "activation": 0.47231465578079224,
+      "dynamics": 0.2891359329223633,
+      "causal": 0.4732474088668823,
+      "heldout_active": 393,
+      "heldout_causal": 0.4214862883090973,
+      "heldout_endpoint": 0.6328125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/bfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.3282991051673889,
+      "activation": 0.35566645860671997,
+      "dynamics": 0.2894642949104309,
+      "causal": 0.48432308435440063,
+      "heldout_active": 388,
+      "heldout_causal": 0.4295336604118347,
+      "heldout_endpoint": 0.62890625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/dag_shortest_paths/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.03243182599544525,
+      "activation": 0.7528672218322754,
+      "dynamics": 0.4121295213699341,
+      "causal": 0.5524193644523621,
+      "heldout_active": 419,
+      "heldout_causal": 0.6017308831214905,
+      "heldout_endpoint": 0.80859375
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/dag_shortest_paths/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.03824857622385025,
+      "activation": 0.6663554906845093,
+      "dynamics": 0.5454897284507751,
+      "causal": 0.4334881901741028,
+      "heldout_active": 439,
+      "heldout_causal": 0.45922619104385376,
+      "heldout_endpoint": 0.79296875
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/dag_shortest_paths/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.32798850536346436,
+      "activation": 0.7471750974655151,
+      "dynamics": 0.5337501168251038,
+      "causal": 0.5397505164146423,
+      "heldout_active": 483,
+      "heldout_causal": 0.4748440086841583,
+      "heldout_endpoint": 0.75
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/dfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.012440399266779423,
+      "activation": 0.3039973974227905,
+      "dynamics": 0.14303874969482422,
+      "causal": 0.10186383873224258,
+      "heldout_active": 748,
+      "heldout_causal": 0.11418753862380981,
+      "heldout_endpoint": 0.26953125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/dfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.01957155577838421,
+      "activation": 0.3171142041683197,
+      "dynamics": 0.16530443727970123,
+      "causal": 0.11226356029510498,
+      "heldout_active": 656,
+      "heldout_causal": 0.10339877009391785,
+      "heldout_endpoint": 0.28125
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/dfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.22998660802841187,
+      "activation": 0.34470903873443604,
+      "dynamics": 0.1655626893043518,
+      "causal": 0.12726332247257233,
+      "heldout_active": 663,
+      "heldout_causal": 0.10601763427257538,
+      "heldout_endpoint": 0.25390625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.011033697053790092,
+      "activation": 0.9420108199119568,
+      "dynamics": 0.8673728108406067,
+      "causal": 0.907637894153595,
+      "heldout_active": 335,
+      "heldout_causal": 0.8952138423919678,
+      "heldout_endpoint": 1.0
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.03644929826259613,
+      "activation": 0.9592342972755432,
+      "dynamics": 0.8789703845977783,
+      "causal": 0.9309250116348267,
+      "heldout_active": 324,
+      "heldout_causal": 0.9205116629600525,
+      "heldout_endpoint": 1.0
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.6326491832733154,
+      "activation": 0.9559390544891357,
+      "dynamics": 0.847248375415802,
+      "causal": 0.8857808113098145,
+      "heldout_active": 331,
+      "heldout_causal": 0.874230682849884,
+      "heldout_endpoint": 0.99609375
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.005272502079606056,
+      "activation": 0.5716373324394226,
+      "dynamics": 0.5173541307449341,
+      "causal": 0.3784032166004181,
+      "heldout_active": 436,
+      "heldout_causal": 0.5085476040840149,
+      "heldout_endpoint": 0.7265625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.015508446842432022,
+      "activation": 0.5509132146835327,
+      "dynamics": 0.48571276664733887,
+      "causal": 0.37028390169143677,
+      "heldout_active": 443,
+      "heldout_causal": 0.5001802444458008,
+      "heldout_endpoint": 0.7265625
+    },
+    {
+      "teachers": [
+        "census/bellman_ford/seed2",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.3504864573478699,
+      "activation": 0.5270734429359436,
+      "dynamics": 0.4822526276111603,
+      "causal": 0.39152950048446655,
+      "heldout_active": 425,
+      "heldout_causal": 0.5104290246963501,
+      "heldout_endpoint": 0.7265625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/bfs/seed1"
+      ],
+      "same_task": true,
+      "weight": 0.020682860165834427,
+      "activation": 0.8838335871696472,
+      "dynamics": 0.8756133317947388,
+      "causal": 0.8799691200256348,
+      "heldout_active": 250,
+      "heldout_causal": 0.858671247959137,
+      "heldout_endpoint": 1.0
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/bfs/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.0022874027490615845,
+      "activation": 0.6298559904098511,
+      "dynamics": 0.40347084403038025,
+      "causal": 0.8934969305992126,
+      "heldout_active": 237,
+      "heldout_causal": 0.9083068370819092,
+      "heldout_endpoint": 0.99609375
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/dag_shortest_paths/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.3072080910205841,
+      "activation": 0.6604421734809875,
+      "dynamics": 0.35207241773605347,
+      "causal": 0.4474937617778778,
+      "heldout_active": 432,
+      "heldout_causal": 0.34800586104393005,
+      "heldout_endpoint": 0.6015625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/dag_shortest_paths/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.019644873216748238,
+      "activation": 0.7466737031936646,
+      "dynamics": 0.5406051278114319,
+      "causal": 0.381132572889328,
+      "heldout_active": 427,
+      "heldout_causal": 0.32125207781791687,
+      "heldout_endpoint": 0.53515625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/dag_shortest_paths/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.016796499490737915,
+      "activation": 0.638145387172699,
+      "dynamics": 0.3590041399002075,
+      "causal": 0.4614197611808777,
+      "heldout_active": 495,
+      "heldout_causal": 0.27191001176834106,
+      "heldout_endpoint": 0.515625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/dfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.249516099691391,
+      "activation": 0.2757815718650818,
+      "dynamics": 0.06792338937520981,
+      "causal": 0.14549152553081512,
+      "heldout_active": 679,
+      "heldout_causal": 0.1328781247138977,
+      "heldout_endpoint": 0.2734375
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/dfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.014307333156466484,
+      "activation": 0.30113908648490906,
+      "dynamics": 0.09136305749416351,
+      "causal": 0.15072466433048248,
+      "heldout_active": 588,
+      "heldout_causal": 0.14379394054412842,
+      "heldout_endpoint": 0.28515625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/dfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.010624819435179234,
+      "activation": 0.32039129734039307,
+      "dynamics": 0.12090356647968292,
+      "causal": 0.13450942933559418,
+      "heldout_active": 598,
+      "heldout_causal": 0.10432811826467514,
+      "heldout_endpoint": 0.25
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.3382856249809265,
+      "activation": 0.5224061608314514,
+      "dynamics": 0.2914212644100189,
+      "causal": 0.458434522151947,
+      "heldout_active": 436,
+      "heldout_causal": 0.37586548924446106,
+      "heldout_endpoint": 0.6328125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.021114889532327652,
+      "activation": 0.5190497040748596,
+      "dynamics": 0.2851371169090271,
+      "causal": 0.45544344186782837,
+      "heldout_active": 428,
+      "heldout_causal": 0.38707515597343445,
+      "heldout_endpoint": 0.6328125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.02094333991408348,
+      "activation": 0.5898652672767639,
+      "dynamics": 0.3962011933326721,
+      "causal": 0.4573216140270233,
+      "heldout_active": 420,
+      "heldout_causal": 0.37930968403816223,
+      "heldout_endpoint": 0.63671875
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.2731194496154785,
+      "activation": 0.4469562768936157,
+      "dynamics": 0.16741372644901276,
+      "causal": 0.3191508650779724,
+      "heldout_active": 436,
+      "heldout_causal": 0.3008914887905121,
+      "heldout_endpoint": 0.4453125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.015163088217377663,
+      "activation": 0.44821327924728394,
+      "dynamics": 0.15512242913246155,
+      "causal": 0.31386858224868774,
+      "heldout_active": 443,
+      "heldout_causal": 0.29410743713378906,
+      "heldout_endpoint": 0.4453125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed0",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.004028391093015671,
+      "activation": 0.4104924499988556,
+      "dynamics": 0.13278019428253174,
+      "causal": 0.32711660861968994,
+      "heldout_active": 426,
+      "heldout_causal": 0.29236453771591187,
+      "heldout_endpoint": 0.4453125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/bfs/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.014877678826451302,
+      "activation": 0.6073333621025085,
+      "dynamics": 0.3682604730129242,
+      "causal": 0.8612538576126099,
+      "heldout_active": 249,
+      "heldout_causal": 0.8255083560943604,
+      "heldout_endpoint": 0.99609375
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/dag_shortest_paths/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.02245640754699707,
+      "activation": 0.5874528884887695,
+      "dynamics": 0.3287097215652466,
+      "causal": 0.4513378143310547,
+      "heldout_active": 423,
+      "heldout_causal": 0.35217395424842834,
+      "heldout_endpoint": 0.6015625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/dag_shortest_paths/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.28964963555336,
+      "activation": 0.710554301738739,
+      "dynamics": 0.4988333582878113,
+      "causal": 0.39187079668045044,
+      "heldout_active": 412,
+      "heldout_causal": 0.3247123956680298,
+      "heldout_endpoint": 0.53515625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/dag_shortest_paths/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.0191422738134861,
+      "activation": 0.5574660301208496,
+      "dynamics": 0.30290836095809937,
+      "causal": 0.47442004084587097,
+      "heldout_active": 479,
+      "heldout_causal": 0.28541627526283264,
+      "heldout_endpoint": 0.515625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/dfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.020122699439525604,
+      "activation": 0.2223650962114334,
+      "dynamics": 0.044702380895614624,
+      "causal": 0.14959068596363068,
+      "heldout_active": 666,
+      "heldout_causal": 0.13292625546455383,
+      "heldout_endpoint": 0.2734375
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/dfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.24386459589004517,
+      "activation": 0.2520802915096283,
+      "dynamics": 0.05616307631134987,
+      "causal": 0.13518768548965454,
+      "heldout_active": 580,
+      "heldout_causal": 0.14042818546295166,
+      "heldout_endpoint": 0.28515625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/dfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.009621478617191315,
+      "activation": 0.28348585963249207,
+      "dynamics": 0.07507427781820297,
+      "causal": 0.1382991373538971,
+      "heldout_active": 588,
+      "heldout_causal": 0.10673785209655762,
+      "heldout_endpoint": 0.25
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.02374943532049656,
+      "activation": 0.4163096249103546,
+      "dynamics": 0.2279878407716751,
+      "causal": 0.46262192726135254,
+      "heldout_active": 421,
+      "heldout_causal": 0.4037744998931885,
+      "heldout_endpoint": 0.6328125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.32790327072143555,
+      "activation": 0.4212501049041748,
+      "dynamics": 0.22226843237876892,
+      "causal": 0.4594399929046631,
+      "heldout_active": 413,
+      "heldout_causal": 0.4154282808303833,
+      "heldout_endpoint": 0.6328125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.019572094082832336,
+      "activation": 0.50164395570755,
+      "dynamics": 0.30512648820877075,
+      "causal": 0.46577054262161255,
+      "heldout_active": 405,
+      "heldout_causal": 0.40787044167518616,
+      "heldout_endpoint": 0.63671875
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.013559537008404732,
+      "activation": 0.36075642704963684,
+      "dynamics": 0.13987088203430176,
+      "causal": 0.31568169593811035,
+      "heldout_active": 426,
+      "heldout_causal": 0.2999480664730072,
+      "heldout_endpoint": 0.4453125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.2583431005477905,
+      "activation": 0.3645571172237396,
+      "dynamics": 0.12064215540885925,
+      "causal": 0.31075942516326904,
+      "heldout_active": 433,
+      "heldout_causal": 0.2930850088596344,
+      "heldout_endpoint": 0.4453125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed1",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.011860784143209457,
+      "activation": 0.3239750266075134,
+      "dynamics": 0.10509474575519562,
+      "causal": 0.3241763710975647,
+      "heldout_active": 416,
+      "heldout_causal": 0.29103320837020874,
+      "heldout_endpoint": 0.4453125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/dag_shortest_paths/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.0146311204880476,
+      "activation": 0.4702141284942627,
+      "dynamics": 0.24014036357402802,
+      "causal": 0.47111427783966064,
+      "heldout_active": 420,
+      "heldout_causal": 0.35160544514656067,
+      "heldout_endpoint": 0.6015625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/dag_shortest_paths/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.014673542231321335,
+      "activation": 0.49317437410354614,
+      "dynamics": 0.28485363721847534,
+      "causal": 0.3853726089000702,
+      "heldout_active": 416,
+      "heldout_causal": 0.3517749011516571,
+      "heldout_endpoint": 0.53125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/dag_shortest_paths/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.29190200567245483,
+      "activation": 0.4571268856525421,
+      "dynamics": 0.2637802064418793,
+      "causal": 0.4550274908542633,
+      "heldout_active": 481,
+      "heldout_causal": 0.28082746267318726,
+      "heldout_endpoint": 0.51171875
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/dfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.01715058833360672,
+      "activation": 0.17877927422523499,
+      "dynamics": 0.04172057658433914,
+      "causal": 0.15932662785053253,
+      "heldout_active": 661,
+      "heldout_causal": 0.13723595440387726,
+      "heldout_endpoint": 0.27734375
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/dfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.008582067675888538,
+      "activation": 0.2053564190864563,
+      "dynamics": 0.0563184879720211,
+      "causal": 0.15571452677249908,
+      "heldout_active": 573,
+      "heldout_causal": 0.15188495814800262,
+      "heldout_endpoint": 0.28515625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/dfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.23197972774505615,
+      "activation": 0.20228150486946106,
+      "dynamics": 0.05090571939945221,
+      "causal": 0.13580422103405,
+      "heldout_active": 582,
+      "heldout_causal": 0.11448395252227783,
+      "heldout_endpoint": 0.25
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.014573614113032818,
+      "activation": 0.3415375351905823,
+      "dynamics": 0.2291158139705658,
+      "causal": 0.46922603249549866,
+      "heldout_active": 420,
+      "heldout_causal": 0.3959560692310333,
+      "heldout_endpoint": 0.62890625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.015490411780774593,
+      "activation": 0.3208106756210327,
+      "dynamics": 0.25251322984695435,
+      "causal": 0.466082364320755,
+      "heldout_active": 412,
+      "heldout_causal": 0.40760815143585205,
+      "heldout_endpoint": 0.62890625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.3304709792137146,
+      "activation": 0.3685414791107178,
+      "dynamics": 0.23430834710597992,
+      "causal": 0.4635472595691681,
+      "heldout_active": 404,
+      "heldout_causal": 0.3997442424297333,
+      "heldout_endpoint": 0.6328125
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": -0.00010427716188132763,
+      "activation": 0.32877683639526367,
+      "dynamics": 0.18022039532661438,
+      "causal": 0.32971662282943726,
+      "heldout_active": 418,
+      "heldout_causal": 0.31872761249542236,
+      "heldout_endpoint": 0.44140625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.009813329204916954,
+      "activation": 0.3086164891719818,
+      "dynamics": 0.1315576434135437,
+      "causal": 0.324259489774704,
+      "heldout_active": 425,
+      "heldout_causal": 0.31164252758026123,
+      "heldout_endpoint": 0.44140625
+    },
+    {
+      "teachers": [
+        "census/bfs/seed2",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.2727828621864319,
+      "activation": 0.2946642339229584,
+      "dynamics": 0.16195158660411835,
+      "causal": 0.3379461169242859,
+      "heldout_active": 408,
+      "heldout_causal": 0.31011369824409485,
+      "heldout_endpoint": 0.44140625
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed0",
+        "census/dag_shortest_paths/seed1"
+      ],
+      "same_task": true,
+      "weight": 0.015661220997571945,
+      "activation": 0.873679518699646,
+      "dynamics": 0.7326762676239014,
+      "causal": 0.5600820779800415,
+      "heldout_active": 446,
+      "heldout_causal": 0.511610209941864,
+      "heldout_endpoint": 0.765625
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed0",
+        "census/dag_shortest_paths/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.0391879603266716,
+      "activation": 0.9411717057228088,
+      "dynamics": 0.8122301697731018,
+      "causal": 0.6151568293571472,
+      "heldout_active": 498,
+      "heldout_causal": 0.4847258925437927,
+      "heldout_endpoint": 0.7578125
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed0",
+        "census/dfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.23800727725028992,
+      "activation": 0.3793697655200958,
+      "dynamics": 0.1393740326166153,
+      "causal": 0.12388845533132553,
+      "heldout_active": 764,
+      "heldout_causal": 0.11008810251951218,
+      "heldout_endpoint": 0.265625
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed0",
+        "census/dfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.02301078662276268,
+      "activation": 0.42090389132499695,
+      "dynamics": 0.19316060841083527,
+      "causal": 0.14867335557937622,
+      "heldout_active": 675,
+      "heldout_causal": 0.10799390077590942,
+      "heldout_endpoint": 0.26171875
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed0",
+        "census/dfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.023014472797513008,
+      "activation": 0.4672932028770447,
+      "dynamics": 0.20089365541934967,
+      "causal": 0.1561868041753769,
+      "heldout_active": 671,
+      "heldout_causal": 0.12431129068136215,
+      "heldout_endpoint": 0.26953125
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed0",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.3489810526371002,
+      "activation": 0.7842089533805847,
+      "dynamics": 0.4709723889827728,
+      "causal": 0.5461891293525696,
+      "heldout_active": 447,
+      "heldout_causal": 0.5700753331184387,
+      "heldout_endpoint": 0.80859375
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed0",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.026707813143730164,
+      "activation": 0.765714704990387,
+      "dynamics": 0.4686868190765381,
+      "causal": 0.5487985610961914,
+      "heldout_active": 436,
+      "heldout_causal": 0.5916429758071899,
+      "heldout_endpoint": 0.80859375
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed0",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.039841316640377045,
+      "activation": 0.8041478991508484,
+      "dynamics": 0.5238829851150513,
+      "causal": 0.5469797849655151,
+      "heldout_active": 428,
+      "heldout_causal": 0.5837603211402893,
+      "heldout_endpoint": 0.8125
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed0",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.266099750995636,
+      "activation": 0.5701026916503906,
+      "dynamics": 0.26377707719802856,
+      "causal": 0.3592919409275055,
+      "heldout_active": 493,
+      "heldout_causal": 0.36281484365463257,
+      "heldout_endpoint": 0.58984375
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed0",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.008916138671338558,
+      "activation": 0.567794680595398,
+      "dynamics": 0.2378138154745102,
+      "causal": 0.3409544825553894,
+      "heldout_active": 500,
+      "heldout_causal": 0.362476646900177,
+      "heldout_endpoint": 0.58984375
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed0",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.0254911370575428,
+      "activation": 0.4955785870552063,
+      "dynamics": 0.2150719165802002,
+      "causal": 0.3616986572742462,
+      "heldout_active": 481,
+      "heldout_causal": 0.3715888559818268,
+      "heldout_endpoint": 0.58984375
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed1",
+        "census/dag_shortest_paths/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.03574315086007118,
+      "activation": 0.8770363330841064,
+      "dynamics": 0.8446106910705566,
+      "causal": 0.5059522390365601,
+      "heldout_active": 507,
+      "heldout_causal": 0.40107136964797974,
+      "heldout_endpoint": 0.70703125
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed1",
+        "census/dfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.01564091071486473,
+      "activation": 0.3527698516845703,
+      "dynamics": 0.1506957858800888,
+      "causal": 0.1047680526971817,
+      "heldout_active": 752,
+      "heldout_causal": 0.10240399837493896,
+      "heldout_endpoint": 0.26171875
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed1",
+        "census/dfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.22124075889587402,
+      "activation": 0.39070460200309753,
+      "dynamics": 0.1982850283384323,
+      "causal": 0.1125776618719101,
+      "heldout_active": 666,
+      "heldout_causal": 0.09633469581604004,
+      "heldout_endpoint": 0.26953125
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed1",
+        "census/dfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.016894686967134476,
+      "activation": 0.4473056197166443,
+      "dynamics": 0.2186456173658371,
+      "causal": 0.12107482552528381,
+      "heldout_active": 657,
+      "heldout_causal": 0.09893165528774261,
+      "heldout_endpoint": 0.2578125
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed1",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.019691377878189087,
+      "activation": 0.6466201543807983,
+      "dynamics": 0.5744447112083435,
+      "causal": 0.40118440985679626,
+      "heldout_active": 465,
+      "heldout_causal": 0.42689359188079834,
+      "heldout_endpoint": 0.79296875
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed1",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.3377954959869385,
+      "activation": 0.6271763443946838,
+      "dynamics": 0.5464337468147278,
+      "causal": 0.4060869812965393,
+      "heldout_active": 454,
+      "heldout_causal": 0.44745561480522156,
+      "heldout_endpoint": 0.79296875
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed1",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.032491423189640045,
+      "activation": 0.7186639308929443,
+      "dynamics": 0.6382946372032166,
+      "causal": 0.42329540848731995,
+      "heldout_active": 448,
+      "heldout_causal": 0.43624162673950195,
+      "heldout_endpoint": 0.7890625
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed1",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.009882504120469093,
+      "activation": 0.5489832162857056,
+      "dynamics": 0.33762529492378235,
+      "causal": 0.4036390483379364,
+      "heldout_active": 475,
+      "heldout_causal": 0.3913065195083618,
+      "heldout_endpoint": 0.6953125
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed1",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.2603324055671692,
+      "activation": 0.5618771910667419,
+      "dynamics": 0.31192639470100403,
+      "causal": 0.3732053339481354,
+      "heldout_active": 480,
+      "heldout_causal": 0.3907627761363983,
+      "heldout_endpoint": 0.6953125
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed1",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.020702237263321877,
+      "activation": 0.48651576042175293,
+      "dynamics": 0.2651233673095703,
+      "causal": 0.40796560049057007,
+      "heldout_active": 461,
+      "heldout_causal": 0.40076959133148193,
+      "heldout_endpoint": 0.6953125
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed2",
+        "census/dfs/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.028912492096424103,
+      "activation": 0.41605710983276367,
+      "dynamics": 0.1965845227241516,
+      "causal": 0.10296930372714996,
+      "heldout_active": 799,
+      "heldout_causal": 0.09109365195035934,
+      "heldout_endpoint": 0.26953125
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed2",
+        "census/dfs/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.022433053702116013,
+      "activation": 0.4572156071662903,
+      "dynamics": 0.2554854452610016,
+      "causal": 0.13140007853507996,
+      "heldout_active": 719,
+      "heldout_causal": 0.07496669888496399,
+      "heldout_endpoint": 0.265625
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed2",
+        "census/dfs/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.23340247571468353,
+      "activation": 0.504301905632019,
+      "dynamics": 0.26873138546943665,
+      "causal": 0.09963790327310562,
+      "heldout_active": 721,
+      "heldout_causal": 0.09541916102170944,
+      "heldout_endpoint": 0.28125
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed2",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.032886896282434464,
+      "activation": 0.8028967380523682,
+      "dynamics": 0.6433993577957153,
+      "causal": 0.545492947101593,
+      "heldout_active": 505,
+      "heldout_causal": 0.4489437937736511,
+      "heldout_endpoint": 0.75
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed2",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.029733896255493164,
+      "activation": 0.756513237953186,
+      "dynamics": 0.6021698713302612,
+      "causal": 0.5481578707695007,
+      "heldout_active": 499,
+      "heldout_causal": 0.45927107334136963,
+      "heldout_endpoint": 0.75
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed2",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.33315205574035645,
+      "activation": 0.8104788661003113,
+      "dynamics": 0.6751359701156616,
+      "causal": 0.5584536790847778,
+      "heldout_active": 490,
+      "heldout_causal": 0.4592420160770416,
+      "heldout_endpoint": 0.75390625
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed2",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.016577787697315216,
+      "activation": 0.6140769124031067,
+      "dynamics": 0.3442458212375641,
+      "causal": 0.34234732389450073,
+      "heldout_active": 548,
+      "heldout_causal": 0.29293352365493774,
+      "heldout_endpoint": 0.5625
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed2",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.017366232350468636,
+      "activation": 0.6061505675315857,
+      "dynamics": 0.31321659684181213,
+      "causal": 0.32475948333740234,
+      "heldout_active": 558,
+      "heldout_causal": 0.28400474786758423,
+      "heldout_endpoint": 0.5625
+    },
+    {
+      "teachers": [
+        "census/dag_shortest_paths/seed2",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.27570658922195435,
+      "activation": 0.5301122069358826,
+      "dynamics": 0.26290667057037354,
+      "causal": 0.34866201877593994,
+      "heldout_active": 538,
+      "heldout_causal": 0.3000175952911377,
+      "heldout_endpoint": 0.5625
+    },
+    {
+      "teachers": [
+        "census/dfs/seed0",
+        "census/dfs/seed1"
+      ],
+      "same_task": true,
+      "weight": 0.015828676521778107,
+      "activation": 0.774554967880249,
+      "dynamics": 0.6747090220451355,
+      "causal": 0.2858816087245941,
+      "heldout_active": 739,
+      "heldout_causal": 0.3220795691013336,
+      "heldout_endpoint": 0.67578125
+    },
+    {
+      "teachers": [
+        "census/dfs/seed0",
+        "census/dfs/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.018213406205177307,
+      "activation": 0.7367008328437805,
+      "dynamics": 0.6355133056640625,
+      "causal": 0.3179410398006439,
+      "heldout_active": 760,
+      "heldout_causal": 0.30621659755706787,
+      "heldout_endpoint": 0.69140625
+    },
+    {
+      "teachers": [
+        "census/dfs/seed0",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.23851314187049866,
+      "activation": 0.34277790784835815,
+      "dynamics": 0.18907266855239868,
+      "causal": 0.10693967342376709,
+      "heldout_active": 774,
+      "heldout_causal": 0.10938914120197296,
+      "heldout_endpoint": 0.26953125
+    },
+    {
+      "teachers": [
+        "census/dfs/seed0",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.020517677068710327,
+      "activation": 0.31766149401664734,
+      "dynamics": 0.17265206575393677,
+      "causal": 0.1054709404706955,
+      "heldout_active": 769,
+      "heldout_causal": 0.11295271664857864,
+      "heldout_endpoint": 0.26953125
+    },
+    {
+      "teachers": [
+        "census/dfs/seed0",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.018329504877328873,
+      "activation": 0.33235839009284973,
+      "dynamics": 0.1788313388824463,
+      "causal": 0.10869289189577103,
+      "heldout_active": 758,
+      "heldout_causal": 0.10752418637275696,
+      "heldout_endpoint": 0.26953125
+    },
+    {
+      "teachers": [
+        "census/dfs/seed0",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.2084479033946991,
+      "activation": 0.3280964195728302,
+      "dynamics": 0.0944887101650238,
+      "causal": 0.13831380009651184,
+      "heldout_active": 740,
+      "heldout_causal": 0.13778378069400787,
+      "heldout_endpoint": 0.296875
+    },
+    {
+      "teachers": [
+        "census/dfs/seed0",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.011246124282479286,
+      "activation": 0.3327539563179016,
+      "dynamics": 0.10526805371046066,
+      "causal": 0.1301627904176712,
+      "heldout_active": 748,
+      "heldout_causal": 0.12126781046390533,
+      "heldout_endpoint": 0.296875
+    },
+    {
+      "teachers": [
+        "census/dfs/seed0",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.007500983774662018,
+      "activation": 0.30514925718307495,
+      "dynamics": 0.08717048168182373,
+      "causal": 0.14257167279720306,
+      "heldout_active": 725,
+      "heldout_causal": 0.1280495673418045,
+      "heldout_endpoint": 0.296875
+    },
+    {
+      "teachers": [
+        "census/dfs/seed1",
+        "census/dfs/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.026120729744434357,
+      "activation": 0.8485131859779358,
+      "dynamics": 0.7861918807029724,
+      "causal": 0.37869423627853394,
+      "heldout_active": 622,
+      "heldout_causal": 0.4582352042198181,
+      "heldout_endpoint": 0.8359375
+    },
+    {
+      "teachers": [
+        "census/dfs/seed1",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.025470085442066193,
+      "activation": 0.36081311106681824,
+      "dynamics": 0.20715530216693878,
+      "causal": 0.11483560502529144,
+      "heldout_active": 676,
+      "heldout_causal": 0.09905374050140381,
+      "heldout_endpoint": 0.28125
+    },
+    {
+      "teachers": [
+        "census/dfs/seed1",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.2182520031929016,
+      "activation": 0.33562204241752625,
+      "dynamics": 0.19663363695144653,
+      "causal": 0.113180011510849,
+      "heldout_active": 675,
+      "heldout_causal": 0.10278572142124176,
+      "heldout_endpoint": 0.28125
+    },
+    {
+      "teachers": [
+        "census/dfs/seed1",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.0233604796230793,
+      "activation": 0.35286667943000793,
+      "dynamics": 0.21780189871788025,
+      "causal": 0.11671829223632812,
+      "heldout_active": 662,
+      "heldout_causal": 0.09066793322563171,
+      "heldout_endpoint": 0.28125
+    },
+    {
+      "teachers": [
+        "census/dfs/seed1",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.0033488692715764046,
+      "activation": 0.33926165103912354,
+      "dynamics": 0.10163961350917816,
+      "causal": 0.14093033969402313,
+      "heldout_active": 652,
+      "heldout_causal": 0.1524912565946579,
+      "heldout_endpoint": 0.328125
+    },
+    {
+      "teachers": [
+        "census/dfs/seed1",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.20431700348854065,
+      "activation": 0.3434203863143921,
+      "dynamics": 0.10688429325819016,
+      "causal": 0.13793431222438812,
+      "heldout_active": 658,
+      "heldout_causal": 0.14539669454097748,
+      "heldout_endpoint": 0.328125
+    },
+    {
+      "teachers": [
+        "census/dfs/seed1",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.010130101814866066,
+      "activation": 0.30733343958854675,
+      "dynamics": 0.08963405340909958,
+      "causal": 0.14029233157634735,
+      "heldout_active": 640,
+      "heldout_causal": 0.15039458870887756,
+      "heldout_endpoint": 0.328125
+    },
+    {
+      "teachers": [
+        "census/dfs/seed2",
+        "census/dijkstra/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.014224691316485405,
+      "activation": 0.38885700702667236,
+      "dynamics": 0.2025928944349289,
+      "causal": 0.1209917739033699,
+      "heldout_active": 685,
+      "heldout_causal": 0.10156254470348358,
+      "heldout_endpoint": 0.25390625
+    },
+    {
+      "teachers": [
+        "census/dfs/seed2",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.021471930667757988,
+      "activation": 0.36559924483299255,
+      "dynamics": 0.18803726136684418,
+      "causal": 0.12247031182050705,
+      "heldout_active": 682,
+      "heldout_causal": 0.1053120568394661,
+      "heldout_endpoint": 0.25390625
+    },
+    {
+      "teachers": [
+        "census/dfs/seed2",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.2331409454345703,
+      "activation": 0.38509926199913025,
+      "dynamics": 0.22916196286678314,
+      "causal": 0.12004737555980682,
+      "heldout_active": 668,
+      "heldout_causal": 0.09610503911972046,
+      "heldout_endpoint": 0.25390625
+    },
+    {
+      "teachers": [
+        "census/dfs/seed2",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.014680401422083378,
+      "activation": 0.35398373007774353,
+      "dynamics": 0.09216439723968506,
+      "causal": 0.15079420804977417,
+      "heldout_active": 662,
+      "heldout_causal": 0.14649340510368347,
+      "heldout_endpoint": 0.29296875
+    },
+    {
+      "teachers": [
+        "census/dfs/seed2",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.006501925643533468,
+      "activation": 0.364682137966156,
+      "dynamics": 0.09998317062854767,
+      "causal": 0.15252596139907837,
+      "heldout_active": 668,
+      "heldout_causal": 0.13947123289108276,
+      "heldout_endpoint": 0.29296875
+    },
+    {
+      "teachers": [
+        "census/dfs/seed2",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.22342649102210999,
+      "activation": 0.3173624277114868,
+      "dynamics": 0.07848735898733139,
+      "causal": 0.15245874226093292,
+      "heldout_active": 648,
+      "heldout_causal": 0.14426545798778534,
+      "heldout_endpoint": 0.29296875
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed0",
+        "census/dijkstra/seed1"
+      ],
+      "same_task": true,
+      "weight": 0.029238611459732056,
+      "activation": 0.9710238575935364,
+      "dynamics": 0.9292002320289612,
+      "causal": 0.935291588306427,
+      "heldout_active": 337,
+      "heldout_causal": 0.92336505651474,
+      "heldout_endpoint": 1.0
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed0",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.021142983809113503,
+      "activation": 0.94686359167099,
+      "dynamics": 0.8583326935768127,
+      "causal": 0.902558445930481,
+      "heldout_active": 345,
+      "heldout_causal": 0.8765982389450073,
+      "heldout_endpoint": 0.99609375
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed0",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.33280622959136963,
+      "activation": 0.6181840300559998,
+      "dynamics": 0.5156724452972412,
+      "causal": 0.3845004737377167,
+      "heldout_active": 464,
+      "heldout_causal": 0.46769025921821594,
+      "heldout_endpoint": 0.7265625
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed0",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.021400462836027145,
+      "activation": 0.5956966876983643,
+      "dynamics": 0.517399251461029,
+      "causal": 0.3761028051376343,
+      "heldout_active": 474,
+      "heldout_causal": 0.45021894574165344,
+      "heldout_endpoint": 0.7265625
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed0",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.010569957084953785,
+      "activation": 0.5378860831260681,
+      "dynamics": 0.45585721731185913,
+      "causal": 0.4011019468307495,
+      "heldout_active": 457,
+      "heldout_causal": 0.45571577548980713,
+      "heldout_endpoint": 0.7265625
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed1",
+        "census/dijkstra/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.03157004714012146,
+      "activation": 0.9556739330291748,
+      "dynamics": 0.8920628428459167,
+      "causal": 0.868320107460022,
+      "heldout_active": 337,
+      "heldout_causal": 0.8784606456756592,
+      "heldout_endpoint": 0.99609375
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed1",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.018439922481775284,
+      "activation": 0.5649218559265137,
+      "dynamics": 0.4957652688026428,
+      "causal": 0.3737853169441223,
+      "heldout_active": 457,
+      "heldout_causal": 0.482031911611557,
+      "heldout_endpoint": 0.7265625
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed1",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.3098829984664917,
+      "activation": 0.5481242537498474,
+      "dynamics": 0.4969160258769989,
+      "causal": 0.36961057782173157,
+      "heldout_active": 467,
+      "heldout_causal": 0.46429553627967834,
+      "heldout_endpoint": 0.7265625
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed1",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.020835192874073982,
+      "activation": 0.5019795298576355,
+      "dynamics": 0.4340439736843109,
+      "causal": 0.39096638560295105,
+      "heldout_active": 448,
+      "heldout_causal": 0.47689685225486755,
+      "heldout_endpoint": 0.7265625
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed2",
+        "census/mst_prim/seed0"
+      ],
+      "same_task": false,
+      "weight": 0.007954908534884453,
+      "activation": 0.5848955512046814,
+      "dynamics": 0.4374080002307892,
+      "causal": 0.39080414175987244,
+      "heldout_active": 451,
+      "heldout_causal": 0.4581964910030365,
+      "heldout_endpoint": 0.72265625
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed2",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": false,
+      "weight": 0.009444916620850563,
+      "activation": 0.5677028298377991,
+      "dynamics": 0.43440085649490356,
+      "causal": 0.3748461604118347,
+      "heldout_active": 459,
+      "heldout_causal": 0.44705909490585327,
+      "heldout_endpoint": 0.72265625
+    },
+    {
+      "teachers": [
+        "census/dijkstra/seed2",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": false,
+      "weight": 0.35299891233444214,
+      "activation": 0.5101233124732971,
+      "dynamics": 0.35687175393104553,
+      "causal": 0.39635348320007324,
+      "heldout_active": 439,
+      "heldout_causal": 0.46242642402648926,
+      "heldout_endpoint": 0.72265625
+    },
+    {
+      "teachers": [
+        "census/mst_prim/seed0",
+        "census/mst_prim/seed1"
+      ],
+      "same_task": true,
+      "weight": 0.013652458786964417,
+      "activation": 0.9448891282081604,
+      "dynamics": 0.884276270866394,
+      "causal": 0.9000871181488037,
+      "heldout_active": 329,
+      "heldout_causal": 0.9142361879348755,
+      "heldout_endpoint": 1.0
+    },
+    {
+      "teachers": [
+        "census/mst_prim/seed0",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.0036081133875995874,
+      "activation": 0.9207245707511902,
+      "dynamics": 0.887050986289978,
+      "causal": 0.9190091490745544,
+      "heldout_active": 320,
+      "heldout_causal": 0.9081089496612549,
+      "heldout_endpoint": 1.0
+    },
+    {
+      "teachers": [
+        "census/mst_prim/seed1",
+        "census/mst_prim/seed2"
+      ],
+      "same_task": true,
+      "weight": 0.0066287945955991745,
+      "activation": 0.925381064414978,
+      "dynamics": 0.8812512159347534,
+      "causal": 0.9153856635093689,
+      "heldout_active": 315,
+      "heldout_causal": 0.9363452792167664,
+      "heldout_endpoint": 1.0
+    }
+  ],
+  "seconds": 52.61424891510978
+}

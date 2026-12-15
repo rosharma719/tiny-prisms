@@ -17,9 +17,13 @@ All rows use 3,000 updates and learning rate 0.003. Counts are relative to the f
 
 Both Triangle conditions reproduced all 1,024 unedited 16-node test graphs for both seeds. Step reproduced 1,013 and 1,012. At these budgets, the large unedited size advantage of Triangle over Step did not depend on mixed-size training. The intervention gap remained at the training size, so increasing graph size cannot explain it.
 
+At 128 nodes, Step's loop-2 pointer accuracy was 83.2% and 83.5% when given the correct teacher state. Rolling forward from its own state reduced those scores to 54.6% and 69.8%. Triangle trained on 8–16 nodes scored 92.3% and 93.0% teacher-forced at loop 2 and 91.3% and 88.5% in free runs. The frozen teacher matched the gold BFS tree on all 128-node graphs. Step shows both a local approximation deficit and an error accumulation deficit.
+
 ## Initial causal census
 
 Eighteen teachers with a shared pointer-output schema passed native replay parity. Their 153 pairs were compared on 16 support and 16 held-out query graphs, with the same edit types in both splits. Pearson correlations with held-out intervention-response similarity were 0.060 for raw weights, 0.851 for activation CKA, 0.868 for transition CKA and 0.975 for intervention responses. These are descriptive pair scores. Pairs share teachers, and the interventions are familiar. The held-out edit-family and activation substitution experiment is separate.
+
+For held-out row deletion and column sign reversal, natural activation CKA, transition CKA, and familiar intervention similarity correlated with new response similarity at 0.843, 0.852 and 0.835. Familiar intervention similarity correlated with endpoint agreement at 0.933 but with actual substitution success at −0.048. The substitution fit the channel alignment on natural support states and transplanted the aligned change from a source's deleted row into a target's unedited query state. It matched the target's edited continuation on 2,470 of 12,495 changed decisions. The same-task subset reached 292/1,470. This mechanism gives no evidence that response similarity predicts causal transport, even though the familiar responses characterize behavior.
 
 ## Reproducibility
 

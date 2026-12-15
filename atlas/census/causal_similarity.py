@@ -122,8 +122,21 @@ def run(args):
             "endpoint": query[output][0].cpu(), "parity": parity,
             "net": net, "block": block, "query_loop1": trace[1],
         }
-    rows = []
+    rows, controls = [], {}
     names = list(networks)
+    if args.substitution:
+        for name, record in networks.items():
+            if record["parity"] >= 0.99:
+                controls[name] = substitute(record, record, probes["query"]["m"])
+
+    def save():
+        report = {"teachers": {k: v["parity"] for k, v in networks.items()}, "pairs": rows,
+                  "within_teacher_substitution": controls, "seconds": perf_counter() - started}
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        temporary = args.out.with_suffix(".tmp")
+        temporary.write_text(json.dumps(report, indent=2) + "\n")
+        temporary.replace(args.out)
+
     for i, name in enumerate(names):
         for other in names[i + 1:]:
             a, b = networks[name], networks[other]
@@ -146,10 +159,9 @@ def run(args):
                 row["a_to_b"] = substitute(a, b, mask)
                 row["b_to_a"] = substitute(b, a, mask)
             rows.append(row)
-    report = {"teachers": {k: v["parity"] for k, v in networks.items()}, "pairs": rows,
-              "seconds": perf_counter() - started}
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2) + "\n")
+        if args.substitution:
+            save()
+    save()
     print(f"Audited {len(networks)} teachers and {len(rows)} parity-qualified pairs", flush=True)
 
 
