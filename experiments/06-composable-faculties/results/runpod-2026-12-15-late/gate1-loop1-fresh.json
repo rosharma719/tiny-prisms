@@ -1,0 +1,184 @@
+{
+  "triangle-seed0-cuda-loop1-focus": {
+    "graphs": 1024,
+    "rollout": [
+      0.0055,
+      0.0056,
+      0.0049,
+      0.0042,
+      0.0038,
+      0.0037,
+      0.0039,
+      0.0044
+    ],
+    "one_step": [
+      0.0055,
+      0.0046,
+      0.0035,
+      0.0018,
+      0.0009,
+      0.0006,
+      0.0004,
+      0.0004
+    ],
+    "agreement": [
+      0.9493,
+      0.9799,
+      0.9999,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "local_agreement": [
+      0.9493,
+      0.9773,
+      0.9999,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "teacher_gold": [
+      0.7712,
+      0.8342,
+      0.9999,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "graph_exact": 1.0,
+    "gold": 1.0,
+    "rollout_mean": 0.0045000000000000005,
+    "one_step_mean": 0.0022125,
+    "interventions": {
+      "shift@1": {
+        "continuation_error": 0.006011758872773498,
+        "agreement": 0.994384765625,
+        "changed": 359,
+        "changed_right": 0.947075208913649,
+        "recomputed": 151,
+        "recomputed_right": 0.9006622516556292
+      },
+      "swap@1": {
+        "continuation_error": 0.00693115103058517,
+        "agreement": 0.992431640625,
+        "changed": 552,
+        "changed_right": 0.9692028985507246,
+        "recomputed": 208,
+        "recomputed_right": 0.9375
+      },
+      "shift@2": {
+        "continuation_error": 0.005208849790506065,
+        "agreement": 0.997802734375,
+        "changed": 294,
+        "changed_right": 0.9761904761904762,
+        "recomputed": 93,
+        "recomputed_right": 0.9247311827956989
+      },
+      "swap@2": {
+        "continuation_error": 0.005755230435170233,
+        "agreement": 0.995361328125,
+        "changed": 472,
+        "changed_right": 0.972457627118644,
+        "recomputed": 96,
+        "recomputed_right": 0.875
+      }
+    }
+  },
+  "triangle-seed1-cuda-loop1-focus": {
+    "graphs": 1024,
+    "rollout": [
+      0.0053,
+      0.0059,
+      0.0052,
+      0.0044,
+      0.0039,
+      0.0037,
+      0.0038,
+      0.0043
+    ],
+    "one_step": [
+      0.0053,
+      0.0048,
+      0.0035,
+      0.0017,
+      0.0008,
+      0.0005,
+      0.0004,
+      0.0004
+    ],
+    "agreement": [
+      0.9498,
+      0.9767,
+      0.9999,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "local_agreement": [
+      0.9498,
+      0.9767,
+      0.9998,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "teacher_gold": [
+      0.7712,
+      0.8342,
+      0.9999,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "graph_exact": 1.0,
+    "gold": 1.0,
+    "rollout_mean": 0.0045625,
+    "one_step_mean": 0.002175,
+    "interventions": {
+      "shift@1": {
+        "continuation_error": 0.006138609780464321,
+        "agreement": 0.99462890625,
+        "changed": 359,
+        "changed_right": 0.9442896935933147,
+        "recomputed": 151,
+        "recomputed_right": 0.9006622516556292
+      },
+      "swap@1": {
+        "continuation_error": 0.00721157604129985,
+        "agreement": 0.9921875,
+        "changed": 552,
+        "changed_right": 0.9710144927536232,
+        "recomputed": 208,
+        "recomputed_right": 0.9423076923076923
+      },
+      "shift@2": {
+        "continuation_error": 0.005113620252814144,
+        "agreement": 0.99609375,
+        "changed": 294,
+        "changed_right": 0.95578231292517,
+        "recomputed": 93,
+        "recomputed_right": 0.8709677419354839
+      },
+      "swap@2": {
+        "continuation_error": 0.005690278601832688,
+        "agreement": 0.994873046875,
+        "changed": 472,
+        "changed_right": 0.9745762711864406,
+        "recomputed": 96,
+        "recomputed_right": 0.8854166666666666
+      }
+    }
+  }
+}
