@@ -10,6 +10,7 @@ import torch
 from safetensors.numpy import load_file
 from torch.nn import functional as F
 
+from atlas.census.dynamics import flat_states, match
 from atlas.census.simulator import (
     DATA, KEYS, ZOO, Graphs, build, embed, intervention_loss, load_teacher, objective, pointer_logits,
     run, teacher_run, variances,
@@ -27,6 +28,31 @@ class Evidence(Graphs):
         native = {k: torch.from_numpy(np.asarray(v, np.float32)).to(device) for k, v in load_file(path).items()}
         self.head = {k: v for k, v in native.items() if not k.startswith("blk/")}
         self.blk = {k[4:]: v for k, v in native.items() if k.startswith("blk/")}
+
+
+class PermutedRecipient(torch.nn.Module):
+    """Run the warmed dynamics in the source channel order."""
+
+    def __init__(self, model, permutation):
+        super().__init__()
+        self.model = model
+        self.register_buffer("permutation", permutation)
+        self.register_buffer("inverse", torch.argsort(permutation))
+
+    def start(self, state, mask):
+        return self.model.start(state[:, self.permutation], mask)
+
+    def step(self, state, mask, memory):
+        output, memory = self.model.step(state[:, self.permutation], mask, memory)
+        return output[:, self.inverse], memory
+
+
+@torch.no_grad()
+def support_alignment(source, target, count):
+    x = target.batch("support", torch.arange(count))
+    original, _ = teacher_run(source.head, source.blk, x)
+    goal, _ = teacher_run(target.head, target.blk, x)
+    return match(flat_states(original.cpu()), flat_states(goal.cpu())).to(target.device)
 
 
 def pointer_loss(head, state, mask, targets):
@@ -63,11 +89,18 @@ def acquire(args):
               "target": "bellman_ford/seed0", "runs": {}}
     for seed in args.seeds:
         for budget in args.budgets:
-            for arm in ("gold", "endpoint", "trace", "warm-trace", "warm-causal"):
+            alignment_started = perf_counter()
+            alignment_count = min(16, budget)
+            permutation = support_alignment(source, data, alignment_count)
+            alignment_seconds = perf_counter() - alignment_started
+            inverse = torch.argsort(permutation)
+            for arm in ("gold", "endpoint", "trace", "warm-trace", "warm-causal", "warm-aligned"):
                 model = build(args.candidate, seed).to(args.device)
                 if arm.startswith("warm"):
                     model.load_state_dict(torch.load(args.checkpoint, map_location="cpu", weights_only=True))
                     before = evaluate(model, source, "test", limit=32)
+                if arm == "warm-aligned":
+                    model = PermutedRecipient(model, permutation)
                 rng = np.random.default_rng(seed)
                 edit_rng = np.random.default_rng(seed + 701300)
                 opt = torch.optim.AdamW(model.parameters(), lr=0.001)
@@ -99,7 +132,14 @@ def acquire(args):
                            "query": evaluate(model, data, "query"), "size64": evaluate(model, data, "size64")}
                 if arm.startswith("warm"):
                     outcome["source_retention_before"] = before
-                    outcome["source_retention_after"] = evaluate(model, source, "test", limit=32)
+                    # The frozen adapter is in target coordinates. Restore the original source interface.
+                    outcome["source_retention_after"] = evaluate(
+                        model.model if arm == "warm-aligned" else model, source, "test", limit=32
+                    )
+                if arm == "warm-aligned":
+                    outcome["alignment_seconds"] = alignment_seconds
+                    outcome["alignment_source_and_target_graph_calls"] = 2 * alignment_count
+                    outcome["target_to_source_channels"] = inverse.tolist()
                 report["runs"][f"{seed}/{budget}/{arm}"] = outcome
                 args.out.parent.mkdir(parents=True, exist_ok=True)
                 temp = args.out.with_suffix(".tmp")
