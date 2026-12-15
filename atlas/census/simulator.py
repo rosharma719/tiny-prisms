@@ -353,7 +353,7 @@ def intervention_loss(model, data, x, states, at, rng):
     return (deviation / scale).mean() + 0.1 * F.cross_entropy(logits.flatten(0, 1), decisions.flatten())
 
 
-def train(name, data, var, steps, lr, batch, seed, log=None, causal_weight=0.0):
+def train(name, data, var, steps, lr, batch, seed, log=None, causal_weight=0.0, causal_loop1_ratio=1):
     model = build(name, seed).to(data.device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
     warm = max(1, steps // 20)
@@ -370,7 +370,8 @@ def train(name, data, var, steps, lr, batch, seed, log=None, causal_weight=0.0):
         Z, dec = teacher_run(data.head, data.blk, x)
         loss = objective(model, data.head, Z, dec, x["m"], var)
         if causal_weight > 0:
-            loss = loss + causal_weight * intervention_loss(model, data, x, Z, EDIT_AT[s % len(EDIT_AT)], edit_rng)
+            at = EDIT_AT[int(s % (causal_loop1_ratio + 1) == causal_loop1_ratio)]
+            loss = loss + causal_weight * intervention_loss(model, data, x, Z, at, edit_rng)
         opt.zero_grad()
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -513,7 +514,8 @@ def main_run(args):
             if key in sweep:
                 continue
             t0 = perf_counter()
-            model, evidence = train(name, data, var, args.sweep_steps, lr, args.batch, 0, log, args.causal_weight)
+            model, evidence = train(name, data, var, args.sweep_steps, lr, args.batch, 0, log, args.causal_weight,
+                                    args.causal_loop1_ratio)
             r = evaluate(model, data, "val", var, count=args.val_count)
             sweep[key] = {"rollout_mean": r["rollout_mean"], "agreement": r["agreement"][-1],
                           "seconds": perf_counter() - t0, **evidence}
@@ -528,7 +530,8 @@ def main_run(args):
             if key in final:
                 continue
             t0 = perf_counter()
-            model, evidence = train(name, data, var, args.steps, lr, args.batch, seed, log, args.causal_weight)
+            model, evidence = train(name, data, var, args.steps, lr, args.batch, seed, log, args.causal_weight,
+                                    args.causal_loop1_ratio)
             final[key] = {"lr": lr, "parameters": sum(p.numel() for p in model.parameters()),
                           "seconds": perf_counter() - t0,
                           **evidence,
@@ -627,6 +630,8 @@ def main():
     r.add_argument("--steps", type=int, default=4000)
     r.add_argument("--causal-weight", type=float, default=0.0,
                    help="add a continuation loss on shifts of training states, leaving swaps held out")
+    r.add_argument("--causal-loop1-ratio", type=int, choices=range(1, 9), default=1,
+                   help="number of shift-training updates at loop 1 per update at loop 2")
     r.add_argument("--batch", type=int, default=16)
     r.add_argument("--seeds", nargs="+", type=int, default=[0, 1])
     r.add_argument("--val-count", type=int, default=256)

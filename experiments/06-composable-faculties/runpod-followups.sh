@@ -54,6 +54,15 @@ PY
             if [[ -f "$path" ]]; then cp "$path" "$output/"; fi
         done
     fi
+    phase gate1-loop1-focus 1700 python -m atlas.census.simulator run --device cuda \
+        --candidates triangle --pool train_8_16 --steps 3000 --seeds 0 1 --lr 0.003 \
+        --causal-weight 0.5 --causal-loop1-ratio 3 --tag=-cuda-loop1-focus --out "$output/gate1-loop1-focus.json"
+    if [[ -f runs/census/simulator/triangle-seed0-cuda-loop1-focus.pt &&
+          -f runs/census/simulator/triangle-seed1-cuda-loop1-focus.pt ]]; then
+        cp runs/census/simulator/triangle-seed{0,1}-cuda-loop1-focus.pt "$output/"
+        phase gate1-loop1-fresh 360 python -m atlas.census.fresh_causal_panel --out "$output/gate1-loop1-fresh.json" \
+            runs/census/simulator/triangle-seed{0,1}-cuda-loop1-focus.pt
+    fi
 fi
 
 phase gate1-inference 900 python -m atlas.census.simulator bench --device cuda --out "$output/gate1-inference.json"
@@ -65,6 +74,14 @@ import sys
 
 base = Path(sys.argv[1])
 arms = {}
+def passes(test):
+    edits = test["interventions"]
+    return (test["agreement"][-1] >= .99 and test["graph_exact"] >= .95
+            and len(edits) == 4
+            and all(x["recomputed"] > 0 and x["recomputed_right"] >= .90 for x in edits.values()))
+
+fresh_path = base / "gate1-loop1-fresh.json"
+fresh = json.loads(fresh_path.read_text()) if fresh_path.exists() else {}
 for path in sorted(base.glob("*.json")):
     data = json.loads(path.read_text())
     settings = data.get("settings", {})
@@ -76,12 +93,12 @@ for path in sorted(base.glob("*.json")):
             continue
         tag = settings["tag"]
         test = result["test"]
-        edits = test["interventions"]
-        passes = (test["agreement"][-1] >= .99 and test["graph_exact"] >= .95
-                  and len(edits) == 4
-                  and all(x["recomputed"] > 0 and x["recomputed_right"] >= .90 for x in edits.values()))
+        qualified = passes(test)
+        if tag == "-cuda-loop1-focus":
+            on_fresh = fresh.get(f"{candidate}-{seed}{tag}")
+            qualified = qualified and bool(on_fresh) and passes(on_fresh)
         arm = arms.setdefault((candidate, tag), {"settings": settings, "seeds": {}})
-        arm["seeds"][seed] = passes
+        arm["seeds"][seed] = qualified
 
 eligible = [(candidate, tag, arm) for (candidate, tag), arm in arms.items()
             if arm["seeds"] == {"seed0": True, "seed1": True}]
@@ -92,14 +109,15 @@ if not eligible:
     sys.exit(1)
 candidate, tag, arm = eligible[0]
 config = arm["settings"]
-print(candidate, tag, config["pool"], config.get("train_count") or 0, config.get("causal_weight", 0.0))
+print(candidate, tag, config["pool"], config.get("train_count") or 0, config.get("causal_weight", 0.0),
+      config.get("causal_loop1_ratio", 1))
 PY
 ); then
-    read -r candidate tag pool count causal <<< "$qualified"
+    read -r candidate tag pool count causal ratio <<< "$qualified"
     selection=(--pool "$pool")
     if (( count > 0 )); then selection+=(--train-count "$count"); fi
     phase gate1-confirm 1200 python -m atlas.census.simulator run --device cuda \
-        --candidates "$candidate" --seeds 2 --steps 3000 --lr 0.003 --causal-weight "$causal" \
+        --candidates "$candidate" --seeds 2 --steps 3000 --lr 0.003 --causal-weight "$causal" --causal-loop1-ratio "$ratio" \
         "${selection[@]}" --tag="$tag" --out "$output/gate1-confirm.json"
     if [[ -f "runs/census/simulator/$candidate-seed2$tag.pt" ]]; then
         phase gate1-fresh-graphs 300 python -m atlas.census.fresh_causal_panel \

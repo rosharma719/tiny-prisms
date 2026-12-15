@@ -17,11 +17,22 @@ All rows use 3,000 updates and learning rate 0.003. Counts are relative to the f
 | Step, 8–16 | 0 | 0/32 | 0/32 | 64/196 | 149/221 | 57/113 | 85/124 | 115 s |
 | Step, 8–16 | 1 | 1/32 | 0/32 | 71/196 | 160/221 | 60/113 | 93/124 | 116 s |
 
-Both Triangle conditions reproduced all 1,024 unedited 16-node test graphs for both seeds. Step reproduced 1,013 and 1,012. At these budgets, the large unedited size advantage of Triangle over Step did not depend on mixed-size training. The intervention gap remained at the training size, so increasing graph size cannot explain it.
+Both 16,000-graph Triangle conditions reproduced all 1,024 unedited 16-node test graphs for both seeds. Step reproduced 1,013 and 1,012. At these budgets, the large unedited size advantage of Triangle over Step did not depend on mixed-size training. The intervention gap remained at the training size, so increasing graph size cannot explain it.
 
 Triangle trained on 160 available graphs also reproduced 62/64 unedited 128-node cases across both seeds. The lower number of distinct graphs did not remove the architecture's size advantage in this panel. It retained the same loop-1 shift deficit as the larger conditions.
 
 At 128 nodes, Step's loop-2 pointer accuracy was 83.2% and 83.5% when given the correct teacher state. Rolling forward from its own state reduced those scores to 54.6% and 69.8%. Triangle trained on 8–16 nodes scored 92.3% and 93.0% teacher-forced at loop 2 and 91.3% and 88.5% in free runs. The frozen teacher matched the gold BFS tree on all 128-node graphs. Step shows both a local approximation deficit and an error accumulation deficit.
+
+## Training with shifted states
+
+An edited continuation loss used row shifts on training graphs, alternating between loops 1 and 2. It used no row swaps for training. The mixed 8–16-node pool, architecture, learning rate and number of updates were unchanged. Each seed drew 48,000 natural training graphs and generated an additional edited teacher continuation per draw.
+
+| Seed | Shift after loop 1 | Swap after loop 1 | Shift after loop 2 | Swap after loop 2 | Training |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 178/196 | 209/221 | 104/113 | 114/124 | 276 s |
+| 1 | 173/196 | 204/221 | 107/113 | 119/124 | 277 s |
+
+Both seeds improved on all four conditions over the original same-seed mixed-size arm. Seed 1 recovered 88.3% of recomputed loop-1 shift decisions, below the 90% bar, so the intervention-trained candidate has not passed the two-seed gate. The comparison matches steps and differs in evidence and training time. The measured-time natural control tests a competing explanation. A separate follow-up emphasizes loop 1 within the same training budget and checks the candidate on a fresh 1,024-graph panel before considering it eligible.
 
 ## Initial causal census
 
