@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 # Sourced by runpod-overnight.sh to reuse its deadline and phase log.
 
+if [[ ! -s "$output/qwen-oracle.json" ]]; then
+    phase qwen-oracle-retry 3000 env PYTHONPATH="$PWD/.llm:$PYTHONPATH" python -m atlas.glass.mapping_oracle \
+        --offline --out "$output/qwen-oracle.json"
+fi
+if [[ ! -s "$output/qwen-transfer.json" ]]; then
+    phase qwen-transfer-retry 2400 env PYTHONPATH="$PWD/.llm:$PYTHONPATH" python -m atlas.glass.mapping_transfer \
+        --offline --out "$output/qwen-transfer.json"
+fi
 phase qwen-extra-interfaces 2300 env PYTHONPATH="$PWD/.llm:$PYTHONPATH" python -m atlas.glass.mapping_oracle \
     --offline --extra-interfaces --out "$output/qwen-extra-interfaces.json"
 

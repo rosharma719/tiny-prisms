@@ -8,10 +8,15 @@ from random import Random
 from time import perf_counter
 
 import torch
+from huggingface_hub import snapshot_download
 from torch.nn import functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 SYMBOLS = tuple("ABCDEFGH")
+REVISIONS = {
+    "Qwen/Qwen3-0.6B": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "Qwen/Qwen3-1.7B": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+}
 
 
 def items(rng, mapping, count, composition):
@@ -43,11 +48,15 @@ def encode(tokenizer, rows, device, textual=False):
 
 class Recipient:
     def __init__(self, checkpoint, device, offline):
-        self.tokenizer = AutoTokenizer.from_pretrained(checkpoint, local_files_only=offline)
+        source = checkpoint
+        if offline and not Path(checkpoint).is_dir():
+            source = snapshot_download(checkpoint, revision=REVISIONS.get(checkpoint), local_files_only=True)
+        revision = REVISIONS.get(checkpoint) if source == checkpoint else None
+        self.tokenizer = AutoTokenizer.from_pretrained(source, revision=revision, local_files_only=offline)
         self.tokenizer.padding_side = "left"
         dtype = torch.bfloat16 if device == "cuda" else torch.float32
         self.model = AutoModelForCausalLM.from_pretrained(
-            checkpoint, dtype=dtype, local_files_only=offline
+            source, revision=revision, dtype=dtype, local_files_only=offline
         ).eval().requires_grad_(False).to(device)
         self.emb = self.model.get_input_embeddings()
         tokens = [self.tokenizer.encode(" " + symbol, add_special_tokens=False) for symbol in SYMBOLS]
