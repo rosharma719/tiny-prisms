@@ -4,6 +4,50 @@
 phase qwen-extra-interfaces 2300 env PYTHONPATH="$PWD/.llm:$PYTHONPATH" python -m atlas.glass.mapping_oracle \
     --offline --extra-interfaces --out "$output/qwen-extra-interfaces.json"
 
+if [[ -f "$output/exit-status" && "$(cat "$output/exit-status")" == 0 ]]; then
+    for condition in train16 n160; do
+        pool=(--pool train16)
+        if [[ "$condition" == n160 ]]; then pool+=(--train-count 160); fi
+        tag="-cuda-$condition"
+        phase "gate1-step-$condition" 1300 python -m atlas.census.simulator run --device cuda \
+            --candidates step --steps 3000 --seeds 0 1 --lr 0.003 \
+            "${pool[@]}" --tag="$tag" --out "$output/gate1-step-$condition.json"
+        for path in runs/census/simulator/step-seed*"$tag.pt"; do
+            if [[ -f "$path" ]]; then cp "$path" "$output/"; fi
+        done
+    done
+fi
+
+if [[ -f "$output/gate1-shift-training.json" ]]; then
+    matched_steps=$(python - "$output" <<'PY'
+import json, statistics, sys
+from pathlib import Path
+
+base = Path(sys.argv[1])
+edited = json.loads((base / "gate1-shift-training.json").read_text())["final"]
+natural = []
+for seed in (0, 1):
+    path = base / f"triangle-train_8_16-seed{seed}.json"
+    if path.exists():
+        natural.extend(json.loads(path.read_text())["final"].values())
+if len(edited) != 2 or len(natural) != 2:
+    print(0)
+else:
+    edited_time = statistics.mean(row["seconds"] for row in edited.values())
+    natural_time = statistics.mean(row["seconds"] for row in natural)
+    print(min(9000, round(3000 * edited_time / natural_time)))
+PY
+)
+    if (( matched_steps > 3000 )); then
+        phase gate1-matched-natural 2100 python -m atlas.census.simulator run --device cuda \
+            --candidates triangle --pool train_8_16 --steps "$matched_steps" --seeds 0 1 --lr 0.003 \
+            --tag=-cuda-matched-natural --out "$output/gate1-matched-natural.json"
+        for path in runs/census/simulator/triangle-seed*-cuda-matched-natural.pt; do
+            if [[ -f "$path" ]]; then cp "$path" "$output/"; fi
+        done
+    fi
+fi
+
 if qualified=$(python - "$output" <<'PY'
 import json
 from pathlib import Path
