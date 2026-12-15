@@ -1,0 +1,3 @@
+# Alignment gates
+
+Executed NumPy 2.3.5, three seeds, 128 independent systems per condition. Orthogonal alignment MSE at 0,2,4,8,16,32 anchors: 1.95567,1.84134,1.46643,1.49572e-29,5.71128e-30,4.93817e-30. Nonorthogonal alignment at noise .01, 16/32 anchors: .000879352/.000260599; noise .1: .09066191/.02598894. Eight noisy anchors produce catastrophic inverse instability (mean 118129.653 and 159998.508 at .01 and .1). Paired semantic anchors supplied; synthetic linear systems only; no JEPA or trained neural donors. Next compare regularized bidirectional maps and held-out nonlinear donor views. Scripts print raw per-seed results.
