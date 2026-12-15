@@ -49,3 +49,17 @@ GPU rate reported by the Pod was $0.89/hour. CUDA was available under PyTorch 2.
 | 16-node and official test graphs | `0f60c976955693d55c9369d1929b874ca17673b933907d8608a94d025de2a5e8` |
 | Mixed-size and extrapolation graphs | `9506359d383fe7dfd332ac1d531e0d8815cc6db5c228b89f37aee3f9f9b164a4` |
 | Frozen Cold Attention BFS teacher | `d440eb12e71aa1e8636ac441878560760414a0b1b6d7c2f3463b4e2da0a1c5ed` |
+
+## Original Qwen prompt
+
+The three-seed soft-prefix oracle used 32 support examples and evaluated 32 direct mapping queries and 32 new compositions per seed. Each arm receives one independent randomized first map per seed. Direct queries reuse the eight supported keys with new prompt contexts. The composition panel independently randomizes the second map.
+
+| Prefix size | Support exact | Direct query exact | Wrong-code direct exact | New composition exact |
+| --- | ---: | ---: | ---: | ---: |
+| 4 | 59/96 | 16/96 | 2/96 | 12/96 |
+| 16 | 49/96 | 20/96 | 2/96 | 8/96 |
+| 64 | 52/96 | 36/96 | 1/96 | 10/96 |
+
+The no-code direct control scored 17/96. The textual intermediate on the composed test scored 14/96. In the separate donor-state assay, Qwen3-1.7B correctly decoded F on 97/288 held-out examples. The adapter recovered both the original answer and the answer after the paired change to G on 4/288 examples. The same adapter given the wrong donor state scored 6/288, while the answer-distillation and shuffled-donor controls each scored 1/288. The donor states were captured before each test mapping G was revealed.
+
+Poor textual competence limited interpretation of this first assay. A disjoint development and validation panel found that a format with an unrelated worked dictionary lookup raised Qwen3-0.6B from 7/32 and 5/32 to 31/32 and 32/32 with the same single-letter token readout. The scheduled follow-up uses this verified textual format.

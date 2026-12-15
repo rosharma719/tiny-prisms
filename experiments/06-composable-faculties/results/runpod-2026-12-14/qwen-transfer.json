@@ -1,0 +1,326 @@
+{
+  "donor": "Qwen/Qwen3-1.7B",
+  "recipient": "Qwen/Qwen3-0.6B",
+  "donor_layer": 14,
+  "steps": 160,
+  "seeds": {
+    "6101": {
+      "donor_train": [
+        129,
+        384
+      ],
+      "donor_test": [
+        24,
+        96
+      ],
+      "recipient_only": {
+        "original": {
+          "correct": 9,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 10,
+          "items": 96
+        },
+        "both_correct": 0
+      },
+      "text_intermediate": {
+        "original": {
+          "correct": 11,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 10,
+          "items": 96
+        },
+        "both_correct": 0
+      },
+      "oracle_text_intermediate": {
+        "original": {
+          "correct": 13,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 12,
+          "items": 96
+        },
+        "both_correct": 1
+      },
+      "answer": {
+        "original": {
+          "correct": 15,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 4,
+          "items": 96
+        },
+        "both_correct": 1,
+        "seconds": 16.264967610128224,
+        "adapter_parameters": 303152
+      },
+      "shuffled": {
+        "original": {
+          "correct": 14,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 15,
+          "items": 96
+        },
+        "both_correct": 0,
+        "seconds": 13.005764905828983,
+        "adapter_parameters": 303152
+      },
+      "activation_distill": {
+        "original": {
+          "correct": 9,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 18,
+          "items": 96
+        },
+        "both_correct": 1,
+        "seconds": 24.80444803601131,
+        "adapter_parameters": 303152
+      },
+      "donor": {
+        "original": {
+          "correct": 11,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 13,
+          "items": 96
+        },
+        "both_correct": 2,
+        "seconds": 12.206662870943546,
+        "adapter_parameters": 303152
+      },
+      "donor_wrong_state": {
+        "original": {
+          "correct": 11,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 13,
+          "items": 96
+        },
+        "both_correct": 3
+      }
+    },
+    "6102": {
+      "donor_train": [
+        129,
+        384
+      ],
+      "donor_test": [
+        46,
+        96
+      ],
+      "recipient_only": {
+        "original": {
+          "correct": 11,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 8,
+          "items": 96
+        },
+        "both_correct": 0
+      },
+      "text_intermediate": {
+        "original": {
+          "correct": 15,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 9,
+          "items": 96
+        },
+        "both_correct": 1
+      },
+      "oracle_text_intermediate": {
+        "original": {
+          "correct": 17,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 9,
+          "items": 96
+        },
+        "both_correct": 1
+      },
+      "answer": {
+        "original": {
+          "correct": 10,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 9,
+          "items": 96
+        },
+        "both_correct": 0,
+        "seconds": 10.92203888297081,
+        "adapter_parameters": 303152
+      },
+      "shuffled": {
+        "original": {
+          "correct": 10,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 16,
+          "items": 96
+        },
+        "both_correct": 0,
+        "seconds": 10.701033738907427,
+        "adapter_parameters": 303152
+      },
+      "activation_distill": {
+        "original": {
+          "correct": 12,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 16,
+          "items": 96
+        },
+        "both_correct": 0,
+        "seconds": 21.77513235481456,
+        "adapter_parameters": 303152
+      },
+      "donor": {
+        "original": {
+          "correct": 11,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 14,
+          "items": 96
+        },
+        "both_correct": 1,
+        "seconds": 11.965530875138938,
+        "adapter_parameters": 303152
+      },
+      "donor_wrong_state": {
+        "original": {
+          "correct": 11,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 12,
+          "items": 96
+        },
+        "both_correct": 2
+      }
+    },
+    "6103": {
+      "donor_train": [
+        108,
+        384
+      ],
+      "donor_test": [
+        27,
+        96
+      ],
+      "recipient_only": {
+        "original": {
+          "correct": 15,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 10,
+          "items": 96
+        },
+        "both_correct": 0
+      },
+      "text_intermediate": {
+        "original": {
+          "correct": 18,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 9,
+          "items": 96
+        },
+        "both_correct": 1
+      },
+      "oracle_text_intermediate": {
+        "original": {
+          "correct": 19,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 12,
+          "items": 96
+        },
+        "both_correct": 0
+      },
+      "answer": {
+        "original": {
+          "correct": 9,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 13,
+          "items": 96
+        },
+        "both_correct": 0,
+        "seconds": 13.50556400232017,
+        "adapter_parameters": 303152
+      },
+      "shuffled": {
+        "original": {
+          "correct": 12,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 14,
+          "items": 96
+        },
+        "both_correct": 1,
+        "seconds": 13.151421264745295,
+        "adapter_parameters": 303152
+      },
+      "activation_distill": {
+        "original": {
+          "correct": 10,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 11,
+          "items": 96
+        },
+        "both_correct": 2,
+        "seconds": 26.615737547166646,
+        "adapter_parameters": 303152
+      },
+      "donor": {
+        "original": {
+          "correct": 10,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 13,
+          "items": 96
+        },
+        "both_correct": 1,
+        "seconds": 12.22457155585289,
+        "adapter_parameters": 303152
+      },
+      "donor_wrong_state": {
+        "original": {
+          "correct": 8,
+          "items": 96
+        },
+        "counterfactual": {
+          "correct": 13,
+          "items": 96
+        },
+        "both_correct": 1
+      }
+    }
+  }
+}
