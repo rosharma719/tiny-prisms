@@ -29,7 +29,7 @@ def panel(rng, families, counterfactual=False):
             for index, mapping in enumerate(choices):
                 table = ", ".join(f"{SYMBOLS[j]} -> {SYMBOLS[mapping[j]]}" for j in order)
                 item = (f"Apply hidden F to {SYMBOLS[source]}, then G. G: {table}. Result:",
-                        mapping[middle], f"Apply G to {SYMBOLS[middle]}. G: {table}. Result:", None)
+                        mapping[middle], f"Apply G to {{}}. G: {table}. Result:", None)
                 (recipient if index == 0 else alternative).append(item)
     return donor, recipient, alternative, first_targets
 
@@ -53,10 +53,11 @@ def capture(model, batch, layer):
     finally:
         handle.remove()
     logits = torch.cat(scores)
-    return torch.cat(captured), int((logits.argmax(-1) == target).sum())
+    predictions = logits.argmax(-1)
+    return torch.cat(captured), predictions, int((predictions == target).sum())
 
 
-def fit(recipient, latent, batch, arm, args, seed):
+def fit(recipient, latent, batch, arm, args, seed, intermediate):
     torch.manual_seed(seed)
     device = recipient.device
     width = recipient.emb.embedding_dim
@@ -70,8 +71,12 @@ def fit(recipient, latent, batch, arm, args, seed):
         chosen = (ids + 1) % len(latent) if arm == "shuffled" else ids
         features = torch.zeros_like(latent[ids]) if arm == "answer" else latent[chosen]
         mini = tuple(x[ids] for x in batch)
-        logits = recipient.logits(mini, adapter(features).unflatten(1, (4, width)))
+        code = adapter(features).unflatten(1, (4, width))
+        logits = recipient.logits(mini, code)
         loss = F.cross_entropy(logits, mini[2])
+        if arm == "activation_distill":
+            distillation = tuple(x[ids] for x in intermediate)
+            loss += F.cross_entropy(recipient.logits(distillation, code), distillation[2])
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
@@ -108,20 +113,37 @@ def run(args):
         test = panel(Random(seed + 10000), args.test_families, counterfactual=True)
         train_batch = encode(recipient.tokenizer, training[1], args.device)
         first, second = [encode(recipient.tokenizer, test[i], args.device) for i in (1, 2)]
-        training_states, train_right = capture(donor, encode(donor.tokenizer, training[0], args.device), layer)
-        test_states, test_right = capture(donor, encode(donor.tokenizer, test[0], args.device), layer)
-        textual = [encode(recipient.tokenizer, test[i], args.device, textual=True) for i in (1, 2)]
+        training_states, train_guess, train_right = capture(
+            donor, encode(donor.tokenizer, training[0], args.device), layer
+        )
+        test_states, test_guess, test_right = capture(donor, encode(donor.tokenizer, test[0], args.device), layer)
+        intermediate = encode(
+            recipient.tokenizer,
+            [("The transmitted first result is:", answer, None, None) for answer in train_guess.tolist()],
+            args.device,
+        )
+
+        def text_queries(symbols):
+            return [
+                encode(recipient.tokenizer,
+                       [(row[0], row[1], row[2].format(SYMBOLS[symbol]), None)
+                        for row, symbol in zip(test[i], symbols, strict=True)],
+                       args.device, textual=True)
+                for i in (1, 2)
+            ]
+
         result = {
             "donor_train": [train_right, len(training_states)],
             "donor_test": [test_right, len(test_states)],
             "recipient_only": evaluate(recipient, None, test_states, first, second),
-            "text_intermediate": evaluate(recipient, None, test_states, *textual),
+            "text_intermediate": evaluate(recipient, None, test_states, *text_queries(test_guess.tolist())),
+            "oracle_text_intermediate": evaluate(recipient, None, test_states, *text_queries(test[3])),
         }
         report["seeds"][seed] = result
-        for arm in ("answer", "shuffled", "donor"):
-            adapter, seconds = fit(recipient, training_states, train_batch, arm, args, seed)
+        for arm in ("answer", "shuffled", "activation_distill", "donor"):
+            adapter, seconds = fit(recipient, training_states, train_batch, arm, args, seed, intermediate)
             features = {"answer": torch.zeros_like(test_states), "shuffled": test_states.roll(-1, 0),
-                        "donor": test_states}[arm]
+                        "activation_distill": test_states, "donor": test_states}[arm]
             result[arm] = {**evaluate(recipient, adapter, features, first, second),
                            "seconds": seconds, "adapter_parameters": sum(p.numel() for p in adapter.parameters())}
             if arm == "donor":
