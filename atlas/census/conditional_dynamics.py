@@ -94,6 +94,7 @@ def teacher_continuation(block, initial, loops):
 def train(model, group, steps, args, paired, latent, endpoint, causal, blocks):
     device = next(model.parameters()).device
     rng = np.random.default_rng(args.seed)
+    intervention_rng = np.random.default_rng(args.seed + 701300)
     generator = torch.Generator(device=device).manual_seed(args.seed + 503)
     # Fixed, independently seeded target projection keeps the auxiliary loss from collapsing.
     projection = torch.randn(128, 32, generator=generator, device=device) / 128**0.5
@@ -106,7 +107,7 @@ def train(model, group, steps, args, paired, latent, endpoint, causal, blocks):
         truth = query[selected].to(device)
         context = describe(support, endpoint).to(device)
         if causal:
-            changed = edit(truth[:, 1], rng, "shift")
+            changed = edit(truth[:, 1], intervention_rng, "shift")
             edited_truth = teacher_continuation(blocks[teacher.name], changed, 7)
             edited_prediction = rollout(model, changed, context, 7)
             edited_variance = edited_truth.var((0, 3, 4), unbiased=False).mean(1).clamp_min(1e-6)

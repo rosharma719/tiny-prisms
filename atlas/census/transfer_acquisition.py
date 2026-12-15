@@ -69,6 +69,7 @@ def acquire(args):
                     model.load_state_dict(torch.load(args.checkpoint, map_location="cpu", weights_only=True))
                     before = evaluate(model, source, "test", limit=32)
                 rng = np.random.default_rng(seed)
+                edit_rng = np.random.default_rng(seed + 701300)
                 opt = torch.optim.AdamW(model.parameters(), lr=0.001)
                 used = batches = 0
                 started = perf_counter()
@@ -86,7 +87,7 @@ def acquire(args):
                         else:
                             loss = objective(model, data.head, states, decisions, x["m"], variances(states))
                     if arm == "warm-causal":
-                        loss += 0.5 * intervention_loss(model, data, x, states, 1 + step % 2, rng)
+                        loss += 0.5 * intervention_loss(model, data, x, states, 1 + step % 2, edit_rng)
                         used += len(idx)
                     opt.zero_grad(set_to_none=True)
                     loss.backward()
