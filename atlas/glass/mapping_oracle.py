@@ -13,13 +13,19 @@ from torch.nn import functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 SYMBOLS = tuple("ABCDEFGH")
+LOOKUP_EXAMPLE = '{"Q": "X", "R": "S"}\nKey: R\nValue: S\n\n'
 REVISIONS = {
     "Qwen/Qwen3-0.6B": "c1899de289a04d12100db370d81485cdf75e47ca",
     "Qwen/Qwen3-1.7B": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
 }
 
 
-def items(rng, mapping, count, composition):
+def lookup(mapping, ordered, source):
+    table = json.dumps({SYMBOLS[j]: SYMBOLS[mapping[j]] for j in ordered})
+    return f"{LOOKUP_EXAMPLE}{table}\nKey: {source}\nValue:"
+
+
+def items(rng, mapping, count, composition, prompt_format):
     rows = []
     for index in range(count):
         source = index % len(SYMBOLS)
@@ -30,10 +36,15 @@ def items(rng, mapping, count, composition):
             table = ", ".join(f"{SYMBOLS[j]} -> {SYMBOLS[second[j]]}" for j in ordered)
             prompt = f"Apply hidden map F to {SYMBOLS[source]}, then apply G. G: {table}. Result:"
             text_intermediate = f"Apply G to {SYMBOLS[target]}. G: {table}. Result:"
+            if prompt_format == "calibrated":
+                prompt = lookup(second, ordered, f"F({SYMBOLS[source]}) from the hidden dictionary")
+                text_intermediate = lookup(second, ordered, SYMBOLS[target])
             rows.append((prompt, second[target], text_intermediate, second))
         else:
             context = ", ".join(SYMBOLS[j] for j in ordered)
             prompt = f"Symbols: {context}. Apply hidden map F to {SYMBOLS[source]}. Result:"
+            if prompt_format == "calibrated":
+                prompt = f"{LOOKUP_EXAMPLE}Hidden dictionary F over {context}.\nKey: {SYMBOLS[source]}\nValue:"
             rows.append((prompt, target, None, None))
     return rows
 
@@ -140,15 +151,16 @@ class Recipient:
 
 def run(args):
     recipient = Recipient(args.model, args.device, args.offline)
-    report = {"model": args.model, "settings": {"steps": args.steps, "device": args.device}, "seeds": {}}
+    report = {"model": args.model, "settings": {"steps": args.steps, "device": args.device,
+                                                "prompt_format": args.prompt_format}, "seeds": {}}
     for seed in args.seeds:
         rng = Random(seed)
         mapping = rng.sample(range(len(SYMBOLS)), len(SYMBOLS))
         wrong = mapping[1:] + mapping[:1]
-        support = encode(recipient.tokenizer, items(Random(seed + 10), mapping, 32, False), args.device)
-        wrong_support = encode(recipient.tokenizer, items(Random(seed + 10), wrong, 32, False), args.device)
-        query_rows = items(Random(seed + 20), mapping, 32, False)
-        composition_rows = items(Random(seed + 30), mapping, 32, True)
+        support = encode(recipient.tokenizer, items(Random(seed + 10), mapping, 32, False, args.prompt_format), args.device)
+        wrong_support = encode(recipient.tokenizer, items(Random(seed + 10), wrong, 32, False, args.prompt_format), args.device)
+        query_rows = items(Random(seed + 20), mapping, 32, False, args.prompt_format)
+        composition_rows = items(Random(seed + 30), mapping, 32, True, args.prompt_format)
         query = encode(recipient.tokenizer, query_rows, args.device)
         composed = encode(recipient.tokenizer, composition_rows, args.device)
         textual = encode(recipient.tokenizer, composition_rows, args.device, textual=True)
@@ -183,7 +195,7 @@ def run(args):
             temporary = args.out.with_suffix(".tmp")
             temporary.write_text(json.dumps(report, indent=2) + "\n")
             temporary.replace(args.out)
-            torch.save(code.cpu(), args.out.with_name(f"mapping-code-seed{seed}-{label}.pt"))
+            torch.save(code.cpu(), args.out.with_name(f"{args.out.stem}-code-seed{seed}-{label}.pt"))
             print(seed, label, result["prefixes"][label]["query"]["correct"],
                   result["prefixes"][label]["composition"]["correct"], flush=True)
 
@@ -196,6 +208,7 @@ def main():
     parser.add_argument("--seeds", nargs="+", type=int, default=[6101, 6102, 6103])
     parser.add_argument("--prefixes", nargs="+", type=int, default=[4, 16, 64])
     parser.add_argument("--steps", type=int, default=120)
+    parser.add_argument("--prompt-format", choices=("original", "calibrated"), default="original")
     parser.add_argument("--extra-interfaces", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
     run(parser.parse_args())

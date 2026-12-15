@@ -10,10 +10,10 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from atlas.glass.mapping_oracle import Recipient, SYMBOLS, encode
+from atlas.glass.mapping_oracle import Recipient, SYMBOLS, encode, lookup
 
 
-def panel(rng, families, counterfactual=False):
+def panel(rng, families, counterfactual=False, prompt_format="original"):
     donor, recipient, alternative = [], [], []
     first_targets = []
     for _ in range(families):
@@ -22,7 +22,10 @@ def panel(rng, families, counterfactual=False):
             order = rng.sample(range(len(SYMBOLS)), len(SYMBOLS))
             listing = ", ".join(f"{SYMBOLS[j]} -> {SYMBOLS[first[j]]}" for j in order)
             middle = first[source]
-            donor.append((f"F: {listing}. Apply F to {SYMBOLS[source]}. Result:", middle, None, None))
+            prompt = f"F: {listing}. Apply F to {SYMBOLS[source]}. Result:"
+            if prompt_format == "calibrated":
+                prompt = lookup(first, order, SYMBOLS[source])
+            donor.append((prompt, middle, None, None))
             first_targets.append(middle)
             second = rng.sample(range(len(SYMBOLS)), len(SYMBOLS))
             choices = [second, second[1:] + second[:1]] if counterfactual else [second]
@@ -30,6 +33,9 @@ def panel(rng, families, counterfactual=False):
                 table = ", ".join(f"{SYMBOLS[j]} -> {SYMBOLS[mapping[j]]}" for j in order)
                 item = (f"Apply hidden F to {SYMBOLS[source]}, then G. G: {table}. Result:",
                         mapping[middle], f"Apply G to {{}}. G: {table}. Result:", None)
+                if prompt_format == "calibrated":
+                    item = (lookup(mapping, order, f"F({SYMBOLS[source]}) from the hidden dictionary"),
+                            mapping[middle], lookup(mapping, order, "{}"), None)
                 (recipient if index == 0 else alternative).append(item)
     return donor, recipient, alternative, first_targets
 
@@ -107,10 +113,10 @@ def run(args):
     recipient = Recipient(args.recipient, args.device, args.offline)
     layer = args.layer if args.layer >= 0 else len(donor.model.model.layers) // 2
     report = {"donor": args.donor, "recipient": args.recipient, "donor_layer": layer,
-              "steps": args.steps, "seeds": {}}
+              "steps": args.steps, "prompt_format": args.prompt_format, "seeds": {}}
     for seed in args.seeds:
-        training = panel(Random(seed), args.train_families)
-        test = panel(Random(seed + 10000), args.test_families, counterfactual=True)
+        training = panel(Random(seed), args.train_families, prompt_format=args.prompt_format)
+        test = panel(Random(seed + 10000), args.test_families, counterfactual=True, prompt_format=args.prompt_format)
         train_batch = encode(recipient.tokenizer, training[1], args.device)
         first, second = [encode(recipient.tokenizer, test[i], args.device) for i in (1, 2)]
         training_states, train_guess, train_right = capture(
@@ -126,7 +132,7 @@ def run(args):
         def text_queries(symbols):
             return [
                 encode(recipient.tokenizer,
-                       [(row[0], row[1], row[2].format(SYMBOLS[symbol]), None)
+                       [(row[0], row[1], row[2].replace("{}", SYMBOLS[symbol]), None)
                         for row, symbol in zip(test[i], symbols, strict=True)],
                        args.device, textual=True)
                 for i in (1, 2)
@@ -168,6 +174,7 @@ def main():
     parser.add_argument("--test-families", type=int, default=12)
     parser.add_argument("--seeds", type=int, nargs="+", default=[6101, 6102, 6103])
     parser.add_argument("--steps", type=int, default=160)
+    parser.add_argument("--prompt-format", choices=("original", "calibrated"), default="original")
     parser.add_argument("--out", type=Path, required=True)
     run(parser.parse_args())
 

@@ -7,7 +7,7 @@ from random import Random
 
 import torch
 
-from atlas.glass.mapping_oracle import Recipient, SYMBOLS, encode
+from atlas.glass.mapping_oracle import Recipient, SYMBOLS, encode, lookup
 
 
 def forms(recipient, source, mapping, order):
@@ -23,10 +23,7 @@ def forms(recipient, source, mapping, order):
         "original": f"Apply G to {symbol}. G: {arrows}. Result:",
         "table": f"Read the value that follows the requested key.\n{lines}\nKey: {symbol}\nValue:",
         "dictionary": f"{dictionary}\nThe value of key {symbol} is",
-        "continued-example": (
-            '{"Q": "X", "R": "S"}\nKey: R\nValue: S\n\n'
-            f"{dictionary}\nKey: {symbol}\nValue:"
-        ),
+        "continued-example": lookup(mapping, order, symbol),
         "chat": chat,
         "chat-answer-prefix": chat + "Answer:",
     }

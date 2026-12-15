@@ -10,7 +10,11 @@ if [[ ! -s "$output/qwen-transfer.json" ]]; then
         --offline --out "$output/qwen-transfer.json"
 fi
 phase qwen-extra-interfaces 2300 env PYTHONPATH="$PYTHONPATH:$PWD/.llm" python -m atlas.glass.mapping_oracle \
-    --offline --extra-interfaces --out "$output/qwen-extra-interfaces.json"
+    --offline --prompt-format calibrated --extra-interfaces --out "$output/qwen-extra-interfaces.json"
+phase qwen-oracle-calibrated 1800 env PYTHONPATH="$PYTHONPATH:$PWD/.llm" python -m atlas.glass.mapping_oracle \
+    --offline --prompt-format calibrated --out "$output/qwen-oracle-calibrated.json"
+phase qwen-transfer-calibrated 2100 env PYTHONPATH="$PYTHONPATH:$PWD/.llm" python -m atlas.glass.mapping_transfer \
+    --offline --prompt-format calibrated --out "$output/qwen-transfer-calibrated.json"
 
 if [[ -f "$output/exit-status" && "$(cat "$output/exit-status")" == 0 ]]; then
     for condition in train16 n160; do
@@ -152,7 +156,7 @@ import sys
 
 root = Path(sys.argv[1])
 passed = []
-for name in ("qwen-oracle.json", "qwen-extra-interfaces.json"):
+for name in ("qwen-oracle-calibrated.json", "qwen-extra-interfaces.json"):
     path = root / name
     if not path.exists():
         continue
