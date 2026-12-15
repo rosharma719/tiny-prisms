@@ -21,6 +21,9 @@ def main():
     path = Path("runs/census/simulator/bellman-ford-transfer.npz")
     path.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, **arrays)
+    fresh = generate.pack(generate.sample("bfs", 1024, 16, 718325), 16)
+    fresh_inputs = data.graph_inputs(fresh, np.arange(len(fresh["n"])))
+    np.savez_compressed(path.with_name("bfs-causal-confirmation.npz"), **fresh_inputs, gold=fresh["pi"])
 
 
 if __name__ == "__main__":

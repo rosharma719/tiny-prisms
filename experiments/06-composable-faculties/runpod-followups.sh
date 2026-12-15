@@ -101,6 +101,10 @@ PY
     phase gate1-confirm 1200 python -m atlas.census.simulator run --device cuda \
         --candidates "$candidate" --seeds 2 --steps 3000 --lr 0.003 --causal-weight "$causal" \
         "${selection[@]}" --tag="$tag" --out "$output/gate1-confirm.json"
+    if [[ -f "runs/census/simulator/$candidate-seed2$tag.pt" ]]; then
+        phase gate1-fresh-graphs 300 python -m atlas.census.fresh_causal_panel \
+            runs/census/simulator/"$candidate"-seed{0,1,2}"$tag.pt" --out "$output/gate1-fresh-graphs.json"
+    fi
     if python - "$output/gate1-confirm.json" <<'PY'
 import json, sys
 from pathlib import Path
