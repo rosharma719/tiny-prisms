@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# Sourced by runpod-overnight.sh to reuse its deadline and phase log.
+
+phase qwen-extra-interfaces 2300 env PYTHONPATH="$PWD/.llm:$PYTHONPATH" python -m atlas.glass.mapping_oracle \
+    --offline --extra-interfaces --out "$output/qwen-extra-interfaces.json"
+
+if qualified=$(python - "$output" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+base = Path(sys.argv[1])
+arms = {}
+for path in sorted(base.glob("*.json")):
+    data = json.loads(path.read_text())
+    settings = data.get("settings", {})
+    if settings.get("steps") != 3000 or settings.get("test_count") != 1024:
+        continue
+    for key, result in data.get("final", {}).items():
+        candidate, seed = key.split("/")
+        if seed not in ("seed0", "seed1"):
+            continue
+        tag = settings["tag"]
+        test = result["test"]
+        edits = test["interventions"]
+        passes = (test["agreement"][-1] >= .99 and test["graph_exact"] >= .95
+                  and len(edits) == 4
+                  and all(x["recomputed"] > 0 and x["recomputed_right"] >= .90 for x in edits.values()))
+        arm = arms.setdefault((candidate, tag), {"settings": settings, "seeds": {}})
+        arm["seeds"][seed] = passes
+
+eligible = [(candidate, tag, arm) for (candidate, tag), arm in arms.items()
+            if arm["seeds"] == {"seed0": True, "seed1": True}]
+report = {"arms": {f"{k[0]}{k[1]}": v["seeds"] for k, v in arms.items()},
+          "qualified_two_seed": [f"{candidate}{tag}" for candidate, tag, _ in eligible]}
+(base / "qualification.json").write_text(json.dumps(report, indent=2) + "\n")
+if not eligible:
+    sys.exit(1)
+candidate, tag, arm = eligible[0]
+config = arm["settings"]
+print(candidate, tag, config["pool"], config.get("train_count") or 0, config.get("causal_weight", 0.0))
+PY
+); then
+    read -r candidate tag pool count causal <<< "$qualified"
+    selection=(--pool "$pool")
+    if (( count > 0 )); then selection+=(--train-count "$count"); fi
+    phase gate1-confirm 1200 python -m atlas.census.simulator run --device cuda \
+        --candidates "$candidate" --seeds 2 --steps 3000 --lr 0.003 --causal-weight "$causal" \
+        "${selection[@]}" --tag="$tag" --out "$output/gate1-confirm.json"
+    if python - "$output/gate1-confirm.json" <<'PY'
+import json, sys
+from pathlib import Path
+p = Path(sys.argv[1])
+if not p.exists():
+    sys.exit(1)
+results = json.loads(p.read_text())["final"]
+if not results:
+    sys.exit(1)
+test = next(iter(results.values()))["test"]
+edits = test["interventions"]
+sys.exit(not (test["agreement"][-1] >= .99 and test["graph_exact"] >= .95 and len(edits) == 4
+              and all(x["recomputed"] > 0 and x["recomputed_right"] >= .90 for x in edits.values())))
+PY
+    then
+        cp "runs/census/simulator/$candidate-seed2$tag.pt" "$output/"
+        phase bellman-ford-acquisition 3000 python -m atlas.census.transfer_acquisition \
+            --candidate "$candidate" --checkpoint "runs/census/simulator/$candidate-seed0$tag.pt" \
+            --out "$output/bellman-ford-acquisition.json"
+    fi
+fi
+
+if python - "$output" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+passed = []
+for name in ("qwen-oracle.json", "qwen-extra-interfaces.json"):
+    path = root / name
+    if not path.exists():
+        continue
+    results = json.loads(path.read_text())["seeds"]
+    if len(results) < 3:
+        continue
+    labels = set.intersection(*(set(seed["prefixes"]) for seed in results.values()))
+    for label in sorted(labels):
+        cells = [seed["prefixes"][label] for seed in results.values()]
+        if all(x["query"]["correct"] / x["query"]["items"] >= .80
+               and x["composition"]["correct"] / x["composition"]["items"] >= .70
+               and x["composition_wrong_code"]["correct"] / x["composition_wrong_code"]["items"] <= .40
+               for x in cells):
+            passed.append(label)
+(root / "qwen-oracle-gate.json").write_text(json.dumps({"qualified": passed}, indent=2) + "\n")
+sys.exit(not passed)
+PY
+then
+    phase rearc-code-oracle 2400 python -m atlas.glass.rearc_code_oracle --out "$output/rearc-code-oracle.json"
+fi

@@ -1,6 +1,7 @@
 """Measure a frozen Qwen recipient's soft-prefix ceiling on randomized mappings."""
 
 import argparse
+from contextlib import ExitStack
 import json
 from pathlib import Path
 from random import Random
@@ -55,23 +56,49 @@ class Recipient:
         self.choices = torch.tensor([x[0] for x in tokens], device=device)
         self.device = device
 
-    def logits(self, batch, code=None):
+    def logits(self, batch, code=None, interface="prefix"):
         ids, mask, _ = batch
         x = self.emb(ids)
         if code is not None:
             code = code.to(x.dtype)
             if code.ndim == 2:
                 code = code.unsqueeze(0).expand(len(ids), -1, -1)
-            x = torch.cat((code, x), dim=1)
-            mask = torch.cat((mask.new_ones((len(ids), code.shape[1])), mask), dim=1)
+            if interface == "prefix":
+                x = torch.cat((code, x), dim=1)
+                mask = torch.cat((mask.new_ones((len(ids), code.shape[1])), mask), dim=1)
         positions = (mask.cumsum(1) - 1).clamp_min(0)
-        output = self.model(inputs_embeds=x, attention_mask=mask, position_ids=positions,
-                            use_cache=False, logits_to_keep=1)
+        with ExitStack() as stack:
+            if code is not None and interface != "prefix":
+                layers = self.model.model.layers
+                midpoint = len(layers) // 2
+                if interface == "residual":
+                    def inject(_module, _args, value):
+                        return torch.cat((value[:, :-1], value[:, -1:] + code), dim=1)
+                    stack.enter_context(layers[midpoint].register_forward_hook(inject))
+                elif interface == "memory":
+                    def read_memory(_module, _args, value):
+                        query = F.normalize(value.float(), dim=-1).to(value.dtype)
+                        key = F.normalize(code.float(), dim=-1).to(value.dtype)
+                        attention = F.scaled_dot_product_attention(query, key, code, scale=8.0)
+                        return value + attention
+                    for index in range(midpoint, len(layers), 4):
+                        stack.enter_context(layers[index].register_forward_hook(read_memory))
+                elif interface == "rank":
+                    projection = layers[midpoint].self_attn.o_proj
+                    def update(_module, args, value):
+                        down, up = code.split((projection.in_features, projection.out_features), dim=2)
+                        delta = (args[0] @ down.transpose(1, 2)) @ up
+                        return value + delta / down.shape[1] ** 0.5
+                    stack.enter_context(projection.register_forward_hook(update))
+                else:
+                    raise ValueError(f"unknown interface {interface}")
+            output = self.model(inputs_embeds=x, attention_mask=mask, position_ids=positions,
+                                use_cache=False, logits_to_keep=1)
         return output.logits[:, -1, self.choices].float()
 
     @torch.no_grad()
-    def evaluate(self, batch, code=None):
-        logits = self.logits(batch, code)
+    def evaluate(self, batch, code=None, interface="prefix"):
+        logits = self.logits(batch, code, interface)
         prediction = logits.argmax(1)
         return {
             "correct": int((prediction == batch[2]).sum()),
@@ -80,17 +107,22 @@ class Recipient:
             "predictions": prediction.tolist(),
         }
 
-    def fit(self, batch, size, steps, seed):
+    def fit(self, batch, size, steps, seed, interface="prefix"):
         generator = torch.Generator(device=self.device).manual_seed(seed)
         scale = float(self.emb.weight[:4096].float().std())
-        shape = (size, self.emb.embedding_dim)
+        width = self.emb.embedding_dim
+        if interface == "rank":
+            layers = self.model.model.layers
+            projection = layers[len(layers) // 2].self_attn.o_proj
+            width = projection.in_features + projection.out_features
+        shape = (size, width)
         code = torch.nn.Parameter(torch.randn(shape, generator=generator, device=self.device) * scale)
         optimizer = torch.optim.AdamW([code], lr=scale * 0.5, weight_decay=0.0)
         initial = code.detach().clone()
         for _ in range(steps):
             picks = torch.randperm(len(batch[0]), generator=generator, device=self.device)[:8]
             mini = tuple(x[picks] for x in batch)
-            loss = F.cross_entropy(self.logits(mini, code), mini[2])
+            loss = F.cross_entropy(self.logits(mini, code, interface), mini[2])
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             optimizer.step()
@@ -119,18 +151,22 @@ def run(args):
             "prefixes": {},
         }
         report["seeds"][seed] = result
-        for size in args.prefixes:
+        configs = [("prefix", size) for size in args.prefixes]
+        if args.extra_interfaces:
+            configs = [("residual", 1), ("memory", 16), ("memory", 64), ("rank", 4), ("rank", 16)]
+        for interface, size in configs:
             start = perf_counter()
-            code, random = recipient.fit(support, size, args.steps, seed)
-            wrong_code, _ = recipient.fit(wrong_support, size, args.steps, seed)
-            result["prefixes"][size] = {
-                "support": recipient.evaluate(support, code),
-                "query": recipient.evaluate(query, code),
-                "wrong_code": recipient.evaluate(query, wrong_code),
-                "random_code": recipient.evaluate(query, random),
-                "composition": recipient.evaluate(composed, code),
-                "composition_wrong_code": recipient.evaluate(composed, wrong_code),
-                "composition_random_code": recipient.evaluate(composed, random),
+            code, random = recipient.fit(support, size, args.steps, seed, interface)
+            wrong_code, _ = recipient.fit(wrong_support, size, args.steps, seed, interface)
+            label = str(size) if interface == "prefix" else f"{interface}-{size}"
+            result["prefixes"][label] = {
+                "support": recipient.evaluate(support, code, interface),
+                "query": recipient.evaluate(query, code, interface),
+                "wrong_code": recipient.evaluate(query, wrong_code, interface),
+                "random_code": recipient.evaluate(query, random, interface),
+                "composition": recipient.evaluate(composed, code, interface),
+                "composition_wrong_code": recipient.evaluate(composed, wrong_code, interface),
+                "composition_random_code": recipient.evaluate(composed, random, interface),
                 "seconds": perf_counter() - start,
                 "trainable_parameters_per_code": code.numel(),
             }
@@ -138,9 +174,9 @@ def run(args):
             temporary = args.out.with_suffix(".tmp")
             temporary.write_text(json.dumps(report, indent=2) + "\n")
             temporary.replace(args.out)
-            torch.save(code.cpu(), args.out.with_name(f"mapping-code-seed{seed}-{size}.pt"))
-            print(seed, size, result["prefixes"][size]["query"]["correct"],
-                  result["prefixes"][size]["composition"]["correct"], flush=True)
+            torch.save(code.cpu(), args.out.with_name(f"mapping-code-seed{seed}-{label}.pt"))
+            print(seed, label, result["prefixes"][label]["query"]["correct"],
+                  result["prefixes"][label]["composition"]["correct"], flush=True)
 
 
 def main():
@@ -151,6 +187,7 @@ def main():
     parser.add_argument("--seeds", nargs="+", type=int, default=[6101, 6102, 6103])
     parser.add_argument("--prefixes", nargs="+", type=int, default=[4, 16, 64])
     parser.add_argument("--steps", type=int, default=120)
+    parser.add_argument("--extra-interfaces", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
     run(parser.parse_args())
 

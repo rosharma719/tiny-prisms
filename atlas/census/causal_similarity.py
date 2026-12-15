@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from safetensors.numpy import load_file
 
-from atlas.census.dynamics import DATA, ZOO, Net, cka, decide, flat_states, readout
+from atlas.census.dynamics import DATA, ZOO, Net, cka, decide, flat_states, match, readout
 from atlas.census.simulator import census_loop, edit, embed
 
 
@@ -17,7 +17,23 @@ def decisions(net, state, name, kind):
     return decide(readout(net, state, kind, name), kind)
 
 
-def panels(net, block, probes):
+def perturb(state, at, method):
+    rng = np.random.default_rng(6100 + at)
+    if method in ("shift", "swap"):
+        return edit(state, rng, method)
+    selected = torch.as_tensor(rng.integers(state.shape[-1], size=len(state)), device=state.device)
+    batches = torch.arange(len(state), device=state.device)
+    edited = state.clone()
+    if method == "zero-row":
+        edited[batches, :, selected, :] = 0
+    elif method == "negate-column":
+        edited[batches, :, :, selected] *= -1
+    else:
+        raise ValueError(f"unknown perturbation {method}")
+    return edited
+
+
+def panels(net, block, probes, methods):
     """Intervene on float32 native executions after loops 1 and 2."""
     initial = embed(net.head, probes)
     baseline = [initial]
@@ -29,8 +45,8 @@ def panels(net, block, probes):
         clean = decisions(net, baseline[-1], name, kind)
         changes = []
         for at in (1, 2):
-            for method in ("shift", "swap"):
-                edited = edit(baseline[at], np.random.default_rng(6100 + at), method)
+            for method in methods:
+                edited = perturb(baseline[at], at, method)
                 for _ in range(8 - at):
                     edited = census_loop(block, edited, probes["m"])
                 want = decisions(net, edited, name, kind)
@@ -42,11 +58,28 @@ def panels(net, block, probes):
                 changes.append(signed.flatten())
         records[(name, kind)] = (clean, torch.cat(changes))
     flat = flat_states(torch.stack(baseline, 1))
-    return records, flat, deltas
+    return records, flat, deltas, baseline
 
 
 def cosine(a, b):
     return float(torch.nn.functional.cosine_similarity(a.flatten(), b.flatten(), dim=0))
+
+
+def substitute(source, target, mask):
+    """Align on natural support traces, then transplant a previously unseen query edit."""
+    order = match(target["activations"], source["activations"]).to(mask.device)
+    source_state, target_state = source["query_loop1"], target["query_loop1"]
+    changed = perturb(source_state, 1, "zero-row") - source_state
+    mapped = target_state + changed[:, order]
+    desired = perturb(target_state, 1, "zero-row")
+    for _ in range(7):
+        mapped = census_loop(target["block"], mapped, mask)
+        desired = census_loop(target["block"], desired, mask)
+    want = decisions(target["net"], desired, "pi", "node").cpu()
+    got = decisions(target["net"], mapped, "pi", "node").cpu()
+    active = want != target["endpoint"]
+    return {"decisions": want.numel(), "correct": int((want == got).sum()),
+            "changed": int(active.sum()), "changed_correct": int(((want == got) & active).sum())}
 
 
 @torch.no_grad()
@@ -78,8 +111,8 @@ def run(args):
         net.head = {k: v.to(args.device) for k, v in net.head.items()}
         weight = torch.cat([torch.from_numpy(flat[k].copy()).float().flatten()
                             for k in sorted(flat) if k.startswith("blk/")])
-        support, states, delta = panels(net, block, probes["support"])
-        query, _, _ = panels(net, block, probes["query"])
+        support, states, delta, _ = panels(net, block, probes["support"], ("shift", "swap"))
+        query, _, _, trace = panels(net, block, probes["query"], ("zero-row", "negate-column"))
         output = ("pi", "node")
         parity = float((query[output][0].cpu() == net.decisions["pi"]).float().mean())
         networks[net.name] = {
@@ -87,6 +120,7 @@ def run(args):
             "dynamics": delta.movedim(1, -1).flatten(0, 2).cpu(),
             "support": support[output][1].cpu(), "query": query[output][1].cpu(),
             "endpoint": query[output][0].cpu(), "parity": parity,
+            "net": net, "block": block, "query_loop1": trace[1],
         }
     rows = []
     names = list(networks)
@@ -96,7 +130,7 @@ def run(args):
             if min(a["parity"], b["parity"]) < 0.99:
                 continue
             active = (a["query"] != 0) | (b["query"] != 0)
-            rows.append({
+            row = {
                 "teachers": [name, other],
                 "same_task": a["task"] == b["task"],
                 "weight": cosine(a["weight"], b["weight"]),
@@ -106,7 +140,12 @@ def run(args):
                 "heldout_active": int(active.sum()),
                 "heldout_causal": cosine(a["query"][active], b["query"][active]) if active.any() else None,
                 "heldout_endpoint": float((a["endpoint"] == b["endpoint"]).float().mean()),
-            })
+            }
+            if args.substitution:
+                mask = probes["query"]["m"]
+                row["a_to_b"] = substitute(a, b, mask)
+                row["b_to_a"] = substitute(b, a, mask)
+            rows.append(row)
     report = {"teachers": {k: v["parity"] for k, v in networks.items()}, "pairs": rows,
               "seconds": perf_counter() - started}
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -118,6 +157,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--substitution", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
     run(parser.parse_args())
 

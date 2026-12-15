@@ -83,9 +83,9 @@ def scores(model, writer, code, shape, pairs, device):
 
 
 @torch.no_grad()
-def greedy(model, writer, code, shape, pair, device, cap):
+def greedy(model, writer, code, shape, pair, device, cap, demos=None):
     """Free generation of the query's output; exact if it reproduces the gold grid and stops."""
-    args, seps, lengths = batch([([stub(shape)], pair)], device)
+    args, seps, lengths = batch([([stub(shape)] if demos is None else demos, pair)], device)
     sep, n = seps[0], int(lengths[0])
     gold = args["input_ids"][0, sep + 1 : n].tolist()
     from common import compute_positions_3d

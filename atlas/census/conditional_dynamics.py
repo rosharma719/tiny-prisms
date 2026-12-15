@@ -7,10 +7,13 @@ from time import perf_counter
 
 import numpy as np
 import torch
+from safetensors.numpy import load_file
 from torch import nn
 from torch.nn import functional as F
 
-from atlas.census.dynamics import DATA, Net, norm, score
+from atlas.census.causal_similarity import perturb
+from atlas.census.dynamics import DATA, ZOO, Net, decide, norm, readout, score
+from atlas.census.simulator import census_loop, edit
 
 
 def describe(trajectory, endpoint_only=False):
@@ -62,7 +65,26 @@ def rollout(model, start, context, loops, suppress=None):
     return torch.stack(states, dim=1)
 
 
-def train(model, group, steps, args, paired, latent, endpoint):
+def native_blocks(nets, device):
+    blocks = {}
+    for net in nets:
+        path = ZOO / "census" / net.task / f"seed{net.seed}" / "model.safetensors"
+        blocks[net.name] = {k[4:]: torch.from_numpy(np.asarray(v, np.float32)).to(device)
+                            for k, v in load_file(path).items() if k.startswith("blk/")}
+    return blocks
+
+
+@torch.no_grad()
+def teacher_continuation(block, initial, loops):
+    mask = initial.new_ones((len(initial), initial.shape[-1]))
+    states = []
+    for _ in range(loops):
+        initial = census_loop(block, initial, mask)
+        states.append(initial)
+    return torch.stack(states, 1)
+
+
+def train(model, group, steps, args, paired, latent, endpoint, causal, blocks):
     device = next(model.parameters()).device
     rng = np.random.default_rng(args.seed)
     generator = torch.Generator(device=device).manual_seed(args.seed + 503)
@@ -76,6 +98,12 @@ def train(model, group, steps, args, paired, latent, endpoint):
         selected = rng.choice(len(query), 4, replace=False)
         truth = query[selected].to(device)
         context = describe(support, endpoint).to(device)
+        if causal:
+            changed = edit(truth[:, 1], rng, "shift")
+            edited_truth = teacher_continuation(blocks[teacher.name], changed, 7)
+            edited_prediction = rollout(model, changed, context, 7)
+            edited_variance = edited_truth.var((0, 3, 4), unbiased=False).mean(1).clamp_min(1e-6)
+            edited_loss = ((edited_prediction - edited_truth).square().mean((0, 2, 3, 4)) / edited_variance).mean()
         if paired:
             perm = torch.randperm(128, generator=generator, device=device)
             truth = truth[:, :, perm]
@@ -93,6 +121,8 @@ def train(model, group, steps, args, paired, latent, endpoint):
                 residual = free - future
             projected = residual.movedim(2, -1) @ projection
             loss += 0.5 * (projected.square().mean((0, 2, 3, 4)) / variance).mean()
+        if causal:
+            loss += 0.5 * edited_loss
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -100,21 +130,37 @@ def train(model, group, steps, args, paired, latent, endpoint):
 
 
 @torch.no_grad()
-def evaluate(model, teacher, endpoint, seed):
+def evaluate(model, teacher, endpoint, seed, block):
     device = next(model.parameters()).device
     context = describe(teacher.z["support"], endpoint).to(device)
     query = teacher.z["query"].to(device)
     generator = torch.Generator(device=device).manual_seed(seed + 748)
     perm = torch.randperm(128, generator=generator, device=device)
-    ordinary, reordered = [], []
+    ordinary, reordered, edit_error = [], [], []
     native = None
-    for batch in query.split(4):
+    recomputed = recomputed_right = 0
+    for begin, batch in enumerate(query.split(4)):
         native = rollout(model, batch[:, 0], context, 8)
         changed = rollout(model, batch[:, 0, perm], context.view(2, 128)[:, perm].flatten(), 8)
         ordinary.append(native.cpu())
         reordered.append(changed[:, :, torch.argsort(perm)].cpu())
+        edited = perturb(batch[:, 1], 1, "zero-row")
+        truth = teacher_continuation(block, edited, 7)
+        prediction = rollout(model, edited, context, 7)
+        variance = truth.var((0, 3, 4), unbiased=False).mean(1).clamp_min(1e-6)
+        edit_error.append(float(((prediction - truth).square().mean((0, 2, 3, 4)) / variance).mean()))
+        for name, kind in teacher.outputs:
+            want = decide(readout(teacher, truth[:, -1].cpu(), kind, name), kind)
+            got = decide(readout(teacher, prediction[:, -1].cpu(), kind, name), kind)
+            copied = decide(readout(teacher, edited.cpu(), kind, name), kind)
+            clean = teacher.decisions[name][begin * 4:begin * 4 + len(batch)]
+            active = (want != clean) & (want != copied)
+            recomputed += int(active.sum())
+            recomputed_right += int((active & (want == got)).sum())
     result = {"native": score(teacher, torch.cat(ordinary), False),
-              "reordered": score(teacher, torch.cat(reordered), False)}
+              "reordered": score(teacher, torch.cat(reordered), False),
+              "heldout_zero_row_rollout_error": float(np.mean(edit_error)),
+              "heldout_zero_row_recomputed": recomputed, "heldout_zero_row_correct": recomputed_right}
     if model.modules_count > 1:
         baseline = native[:, -1]
         effects = []
@@ -130,11 +176,13 @@ def evaluate(model, teacher, endpoint, seed):
 def run(args):
     torch.set_num_threads(args.threads)
     nets = [Net(entry) for entry in json.loads((DATA / "index.json").read_text())]
+    blocks = native_blocks(nets, args.device)
     holdouts = {"seed2": [n for n in nets if n.seed == 2],
                 "algorithm": [n for n in nets if n.task in ("bfs", "bellman_ford", "dfs")]}
     arms = {
         "endpoint": (1, False, False, False, True),
         "trace": (1, False, False, False, False),
+        "interventional": (1, False, False, False, False),
         "trace-latent": (1, False, False, True, False),
         "view": (1, False, True, False, False),
         "view-latent": (1, False, True, True, False),
@@ -151,10 +199,12 @@ def run(args):
             torch.manual_seed(args.seed)
             model = Conditional(slots, routed).to(args.device)
             start = perf_counter()
-            train(model, group, args.steps, args, paired, latent, endpoint)
+            causal = name == "interventional"
+            train(model, group, args.steps, args, paired, latent, endpoint, causal, blocks)
             results[name] = {"parameters": sum(p.numel() for p in model.parameters()),
                              "training_seconds": perf_counter() - start,
-                             "teachers": {n.name: evaluate(model, n, endpoint, args.seed) for n in held}}
+                             "teacher_continuation_calls": args.steps * 4 if causal else 0,
+                             "teachers": {n.name: evaluate(model, n, endpoint, args.seed, blocks[n.name]) for n in held}}
             args.out.parent.mkdir(parents=True, exist_ok=True)
             temp = args.out.with_suffix(".tmp")
             temp.write_text(json.dumps(report, indent=2) + "\n")
@@ -170,7 +220,7 @@ def main():
     parser.add_argument("--seed", type=int, default=6101)
     parser.add_argument("--holdouts", choices=("seed2", "algorithm"), nargs="+", default=["seed2", "algorithm"])
     parser.add_argument("--arms", nargs="+", default=[
-        "trace", "view", "trace-latent", "view-latent", "endpoint", "slots", "gated",
+        "trace", "view", "trace-latent", "view-latent", "endpoint", "slots", "gated", "interventional",
     ])
     parser.add_argument("--out", type=Path, required=True)
     run(parser.parse_args())
