@@ -1,0 +1,26 @@
+[
+  {
+    "seed": 0,
+    "learned": 0.18799391388893127,
+    "least_squares": 1.1734511542256694e-14,
+    "cross_view_unaligned": 0.4273145794868469,
+    "cross_view_oracle": 2.4865268806635588e-14,
+    "zero": 0.21949490904808044
+  },
+  {
+    "seed": 1,
+    "learned": 0.14918334782123566,
+    "least_squares": 1.2219509902360298e-14,
+    "cross_view_unaligned": 0.43211930990219116,
+    "cross_view_oracle": 1.8742047302143516e-14,
+    "zero": 0.20245715975761414
+  },
+  {
+    "seed": 2,
+    "learned": 0.19602826237678528,
+    "least_squares": 1.2264816000643036e-14,
+    "cross_view_unaligned": 0.44735923409461975,
+    "cross_view_oracle": 2.407956951509197e-14,
+    "zero": 0.24622705578804016
+  }
+]
