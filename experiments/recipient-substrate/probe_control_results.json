@@ -1,0 +1,17 @@
+[
+  {
+    "output": 15,
+    "trace": 9,
+    "behavioral_probe": 20
+  },
+  {
+    "output": 11,
+    "trace": 11,
+    "behavioral_probe": 20
+  },
+  {
+    "output": 14,
+    "trace": 13,
+    "behavioral_probe": 20
+  }
+]
