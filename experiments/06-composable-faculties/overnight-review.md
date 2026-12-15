@@ -49,6 +49,15 @@ Recomputed-decision accuracy after each early edit, and exact whole-graph agreem
 | Memory, 16k @16 | 0 / 1 | 99.9% / 99.7% | 0 / 0 | 0 / 0 | 13.3 / 23.0 | 26.7 / 38.0 | 20.4 / 42.5 | 58.9 / 54.8 |
 | Memory, 16k @8–32 | 0 / 1 | 99.6% / 99.5% | 8 / 4 | 0 / 0 | 26.0 / 25.0 | 30.8 / 40.3 | 30.1 / 36.3 | 67.7 / 57.3 |
 
+**Mac replications** (`results/mac-gate1/`; CPU for 16,000 graphs at 16 nodes, MPS for the size conditions, both seeds, learning rate 0.003 from the sweep). These agree with CUDA within seed noise.
+- Replica and triangle reproduce all 32 unedited 64-node graphs in every condition.
+- Loop-1 shift recomputation:
+  - replica 60–69% across all conditions;
+  - triangle 53–61%;
+  - step 29–45%;
+  - memory 13–24%.
+- No Mac run reaches 90% on loop-1 shift.
+
 **Shift training against the matched natural control** (percentage points; seed 0 / seed 1):
 
 | | Shift@1 | Shift@2 | Swap@1 (held-out family) | Swap@2 (held-out family) |

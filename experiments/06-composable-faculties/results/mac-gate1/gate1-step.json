@@ -1,0 +1,576 @@
+{
+ "settings": {
+  "candidates": [
+   "step"
+  ],
+  "lrs": [
+   0.0003,
+   0.001,
+   0.003
+  ],
+  "sweep_steps": 400,
+  "steps": 3000,
+  "batch": 16,
+  "seeds": [
+   0,
+   1
+  ],
+  "val_count": 256,
+  "test_count": 1024,
+  "interventions": 256,
+  "threads": 1,
+  "controls": true,
+  "out": "runs/census/simulator/gate1-step.json"
+ },
+ "variance": [
+  4.9052,
+  15.1267,
+  30.2267,
+  50.7052,
+  75.1974,
+  104.7482,
+  139.1432,
+  178.1572
+ ],
+ "controls": {
+  "teacher": {
+   "test": {
+    "graphs": 1024,
+    "rollout": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "one_step": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "agreement": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "graph_exact": 1.0,
+    "gold": 1.0,
+    "rollout_mean": 0.0,
+    "one_step_mean": 0.0,
+    "interventions": {
+     "shift@1": {
+      "continuation_error": 0.0,
+      "agreement": 1.0,
+      "changed": 396,
+      "changed_right": 1.0,
+      "recomputed": 196,
+      "recomputed_right": 1.0
+     },
+     "swap@1": {
+      "continuation_error": 0.0,
+      "agreement": 1.0,
+      "changed": 574,
+      "changed_right": 1.0,
+      "recomputed": 221,
+      "recomputed_right": 1.0
+     },
+     "shift@2": {
+      "continuation_error": 0.0,
+      "agreement": 1.0,
+      "changed": 304,
+      "changed_right": 1.0,
+      "recomputed": 113,
+      "recomputed_right": 1.0
+     },
+     "swap@2": {
+      "continuation_error": 0.0,
+      "agreement": 1.0,
+      "changed": 511,
+      "changed_right": 1.0,
+      "recomputed": 124,
+      "recomputed_right": 1.0
+     }
+    }
+   },
+   "size": {
+    "graphs": 32,
+    "rollout": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "one_step": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "agreement": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "graph_exact": 1.0,
+    "gold": 1.0,
+    "rollout_mean": 0.0,
+    "one_step_mean": 0.0
+   }
+  },
+  "persistence": {
+   "test": {
+    "graphs": 1024,
+    "rollout": [
+     1.7809,
+     1.824,
+     2.0445,
+     2.3739,
+     2.658,
+     2.8405,
+     2.9405,
+     3.0005
+    ],
+    "one_step": [
+     1.7809,
+     1.824,
+     2.0445,
+     2.3739,
+     2.658,
+     2.8405,
+     2.9405,
+     3.0005
+    ],
+    "agreement": [
+     0.2802,
+     0.1409,
+     0.2802,
+     0.2802,
+     0.2802,
+     0.2802,
+     0.2802,
+     0.2802
+    ],
+    "graph_exact": 0.0,
+    "gold": 0.28021240234375,
+    "rollout_mean": 2.43285,
+    "one_step_mean": 2.43285,
+    "interventions": {
+     "shift@1": {
+      "continuation_error": 1.8118776828050613,
+      "agreement": 0.750732421875,
+      "changed": 396,
+      "changed_right": 0.5050505050505051,
+      "recomputed": 196,
+      "recomputed_right": 0.0
+     },
+     "swap@1": {
+      "continuation_error": 1.8218619376420975,
+      "agreement": 0.759765625,
+      "changed": 574,
+      "changed_right": 0.6149825783972126,
+      "recomputed": 221,
+      "recomputed_right": 0.0
+     },
+     "shift@2": {
+      "continuation_error": 1.3417361378669739,
+      "agreement": 0.826416015625,
+      "changed": 304,
+      "changed_right": 0.6282894736842105,
+      "recomputed": 113,
+      "recomputed_right": 0.0
+     },
+     "swap@2": {
+      "continuation_error": 1.3555407971143723,
+      "agreement": 0.8271484375,
+      "changed": 511,
+      "changed_right": 0.7573385518590998,
+      "recomputed": 124,
+      "recomputed_right": 0.0
+     }
+    }
+   },
+   "size": {
+    "graphs": 32,
+    "rollout": [
+     1.476,
+     1.4378,
+     1.7515,
+     2.1703,
+     2.5166,
+     2.7287,
+     2.8378,
+     2.8768
+    ],
+    "one_step": [
+     1.476,
+     1.4378,
+     1.7515,
+     2.1703,
+     2.5166,
+     2.7287,
+     2.8378,
+     2.8768
+    ],
+    "agreement": [
+     0.2681,
+     0.1113,
+     0.2681,
+     0.2681,
+     0.2681,
+     0.2681,
+     0.2681,
+     0.2681
+    ],
+    "graph_exact": 0.0,
+    "gold": 0.26806640625,
+    "rollout_mean": 2.2244375,
+    "one_step_mean": 2.2244375
+   }
+  }
+ },
+ "sweep": {
+  "step@0.0003": {
+   "rollout_mean": 0.6282625,
+   "agreement": 0.7258,
+   "seconds": 1756.9715402920265
+  },
+  "step@0.001": {
+   "rollout_mean": 0.400625,
+   "agreement": 0.9033,
+   "seconds": 1406.7225249580224
+  },
+  "step@0.003": {
+   "rollout_mean": 0.242525,
+   "agreement": 0.9265,
+   "seconds": 1615.569961583009
+  }
+ },
+ "final": {
+  "step/seed0": {
+   "lr": 0.003,
+   "parameters": 148096,
+   "seconds": 16567.334191125003,
+   "val": {
+    "graphs": 256,
+    "rollout": [
+     0.0268,
+     0.0283,
+     0.0219,
+     0.0167,
+     0.014,
+     0.0132,
+     0.0133,
+     0.0142
+    ],
+    "one_step": [
+     0.0268,
+     0.0294,
+     0.0151,
+     0.0051,
+     0.0023,
+     0.0014,
+     0.0011,
+     0.001
+    ],
+    "agreement": [
+     0.9377,
+     0.9617,
+     0.999,
+     0.9998,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "graph_exact": 1.0,
+    "gold": 1.0,
+    "rollout_mean": 0.018549999999999997,
+    "one_step_mean": 0.010275
+   },
+   "test": {
+    "graphs": 1024,
+    "rollout": [
+     0.0268,
+     0.0285,
+     0.022,
+     0.0167,
+     0.0141,
+     0.0134,
+     0.0135,
+     0.0144
+    ],
+    "one_step": [
+     0.0268,
+     0.0295,
+     0.0147,
+     0.0051,
+     0.0024,
+     0.0014,
+     0.0011,
+     0.0011
+    ],
+    "agreement": [
+     0.9407,
+     0.9655,
+     0.9985,
+     0.9994,
+     0.9996,
+     0.9996,
+     0.9997,
+     0.9997
+    ],
+    "graph_exact": 0.99609375,
+    "gold": 0.99969482421875,
+    "rollout_mean": 0.018675,
+    "one_step_mean": 0.0102625,
+    "interventions": {
+     "shift@1": {
+      "continuation_error": 0.039671996142715216,
+      "agreement": 0.955810546875,
+      "changed": 396,
+      "changed_right": 0.6085858585858586,
+      "recomputed": 196,
+      "recomputed_right": 0.29081632653061223
+     },
+     "swap@1": {
+      "continuation_error": 0.034438405418768525,
+      "agreement": 0.97412109375,
+      "changed": 574,
+      "changed_right": 0.8414634146341463,
+      "recomputed": 221,
+      "recomputed_right": 0.6380090497737556
+     },
+     "shift@2": {
+      "continuation_error": 0.027998053235933185,
+      "agreement": 0.98486328125,
+      "changed": 304,
+      "changed_right": 0.8157894736842105,
+      "recomputed": 113,
+      "recomputed_right": 0.5486725663716814
+     },
+     "swap@2": {
+      "continuation_error": 0.02334770350717008,
+      "agreement": 0.986328125,
+      "changed": 511,
+      "changed_right": 0.9060665362035225,
+      "recomputed": 124,
+      "recomputed_right": 0.6290322580645161
+     }
+    }
+   },
+   "size": {
+    "graphs": 32,
+    "rollout": [
+     0.2171,
+     0.2231,
+     0.373,
+     0.4351,
+     0.4293,
+     0.4124,
+     0.3929,
+     0.3699
+    ],
+    "one_step": [
+     0.2171,
+     0.0733,
+     0.033,
+     0.0323,
+     0.0237,
+     0.015,
+     0.0089,
+     0.005
+    ],
+    "agreement": [
+     0.8955,
+     0.896,
+     0.9854,
+     0.9863,
+     0.9897,
+     0.9927,
+     0.9937,
+     0.9941
+    ],
+    "graph_exact": 0.71875,
+    "gold": 0.994140625,
+    "rollout_mean": 0.35660000000000003,
+    "one_step_mean": 0.0510375
+   }
+  },
+  "step/seed1": {
+   "lr": 0.003,
+   "parameters": 148096,
+   "seconds": 18286.781841459044,
+   "val": {
+    "graphs": 256,
+    "rollout": [
+     0.0251,
+     0.0286,
+     0.0219,
+     0.0163,
+     0.0137,
+     0.013,
+     0.0132,
+     0.0141
+    ],
+    "one_step": [
+     0.0251,
+     0.0309,
+     0.0144,
+     0.0049,
+     0.0023,
+     0.0014,
+     0.0011,
+     0.001
+    ],
+    "agreement": [
+     0.9329,
+     0.9617,
+     0.9993,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "graph_exact": 1.0,
+    "gold": 1.0,
+    "rollout_mean": 0.0182375,
+    "one_step_mean": 0.0101375
+   },
+   "test": {
+    "graphs": 1024,
+    "rollout": [
+     0.0251,
+     0.0287,
+     0.022,
+     0.0165,
+     0.0139,
+     0.0132,
+     0.0134,
+     0.0144
+    ],
+    "one_step": [
+     0.0251,
+     0.0311,
+     0.014,
+     0.005,
+     0.0024,
+     0.0014,
+     0.0011,
+     0.001
+    ],
+    "agreement": [
+     0.9358,
+     0.9635,
+     0.9986,
+     0.9994,
+     0.9996,
+     0.9996,
+     0.9995,
+     0.9995
+    ],
+    "graph_exact": 0.9931640625,
+    "gold": 0.99951171875,
+    "rollout_mean": 0.0184,
+    "one_step_mean": 0.0101375,
+    "interventions": {
+     "shift@1": {
+      "continuation_error": 0.04010138660669327,
+      "agreement": 0.95947265625,
+      "changed": 396,
+      "changed_right": 0.6338383838383839,
+      "recomputed": 196,
+      "recomputed_right": 0.34183673469387754
+     },
+     "swap@1": {
+      "continuation_error": 0.03480914770625532,
+      "agreement": 0.978271484375,
+      "changed": 574,
+      "changed_right": 0.8693379790940766,
+      "recomputed": 221,
+      "recomputed_right": 0.6923076923076923
+     },
+     "shift@2": {
+      "continuation_error": 0.027081223903223872,
+      "agreement": 0.986572265625,
+      "changed": 304,
+      "changed_right": 0.8289473684210527,
+      "recomputed": 113,
+      "recomputed_right": 0.5575221238938053
+     },
+     "swap@2": {
+      "continuation_error": 0.02358228643424809,
+      "agreement": 0.98681640625,
+      "changed": 511,
+      "changed_right": 0.898238747553816,
+      "recomputed": 124,
+      "recomputed_right": 0.5887096774193549
+     }
+    }
+   },
+   "size": {
+    "graphs": 32,
+    "rollout": [
+     0.2093,
+     0.2291,
+     0.3473,
+     0.4013,
+     0.4186,
+     0.439,
+     0.4512,
+     0.4497
+    ],
+    "one_step": [
+     0.2093,
+     0.0762,
+     0.0512,
+     0.0475,
+     0.034,
+     0.0221,
+     0.0138,
+     0.0083
+    ],
+    "agreement": [
+     0.8481,
+     0.8794,
+     0.9639,
+     0.9575,
+     0.959,
+     0.9639,
+     0.9644,
+     0.9648
+    ],
+    "graph_exact": 0.1875,
+    "gold": 0.96484375,
+    "rollout_mean": 0.3681875,
+    "one_step_mean": 0.057800000000000004
+   }
+  }
+ }
+}
