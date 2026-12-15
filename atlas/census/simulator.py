@@ -362,8 +362,11 @@ def train(name, data, var, steps, lr, batch, seed, log=None, causal_weight=0.0):
     rng = np.random.default_rng(seed)
     edit_rng = np.random.default_rng(seed + 710300)
     started = perf_counter()
+    sampled = {}
     for s in range(steps):
         x = data.sample(rng, batch)
+        size = x["m"].shape[1]
+        sampled[size] = sampled.get(size, 0) + len(x["m"])
         Z, dec = teacher_run(data.head, data.blk, x)
         loss = objective(model, data.head, Z, dec, x["m"], var)
         if causal_weight > 0:
@@ -376,7 +379,11 @@ def train(name, data, var, steps, lr, batch, seed, log=None, causal_weight=0.0):
         if log and (s + 1) % max(1, steps // 10) == 0:
             print(f"  {name} lr={lr:g} step {s + 1} loss {loss.item():.4f} {perf_counter() - started:.0f}s", file=log,
                   flush=True)
-    return model
+    return model, {
+        "training_graph_draws_by_size": sampled,
+        "natural_teacher_graph_calls": sum(sampled.values()),
+        "edited_teacher_graph_calls": sum(sampled.values()) if causal_weight > 0 else 0,
+    }
 
 
 # ------------------------------------------------------------------------------------------- scoring
@@ -506,10 +513,10 @@ def main_run(args):
             if key in sweep:
                 continue
             t0 = perf_counter()
-            model = train(name, data, var, args.sweep_steps, lr, args.batch, 0, log, args.causal_weight)
+            model, evidence = train(name, data, var, args.sweep_steps, lr, args.batch, 0, log, args.causal_weight)
             r = evaluate(model, data, "val", var, count=args.val_count)
             sweep[key] = {"rollout_mean": r["rollout_mean"], "agreement": r["agreement"][-1],
-                          "seconds": perf_counter() - t0}
+                          "seconds": perf_counter() - t0, **evidence}
             save()
             print("sweep", key, json.dumps(sweep[key]), file=log, flush=True)
 
@@ -521,9 +528,10 @@ def main_run(args):
             if key in final:
                 continue
             t0 = perf_counter()
-            model = train(name, data, var, args.steps, lr, args.batch, seed, log, args.causal_weight)
+            model, evidence = train(name, data, var, args.steps, lr, args.batch, seed, log, args.causal_weight)
             final[key] = {"lr": lr, "parameters": sum(p.numel() for p in model.parameters()),
                           "seconds": perf_counter() - t0,
+                          **evidence,
                           "val": evaluate(model, data, "val", var, count=args.val_count),
                           "test": evaluate(model, data, "test", var, count=args.test_count,
                                            interventions=args.interventions),
@@ -565,6 +573,48 @@ def main_sizes(args):
         print(key, json.dumps({s: (r["agreement"][-1], r["graph_exact"]) for s, r in report[key].items()}), flush=True)
 
 
+@torch.no_grad()
+def main_bench(args):
+    """Benchmark the teacher's and recipients' warmed forward paths on resident inputs."""
+    torch.set_num_threads(args.threads)
+    head, blk = load_teacher()
+    data = Graphs(head, blk, args.device)
+    models = {"teacher": Replica(weights=blk)}
+    for path in sorted(DATA.glob("*-seed*.pt")):
+        name = path.stem.split("-seed")[0]
+        if name in CANDIDATES and "smoke" not in path.stem:
+            model = build(name)
+            model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
+            models[path.stem] = model
+    report = {}
+
+    def sync():
+        if data.device.type == "cuda":
+            torch.cuda.synchronize(data.device)
+        elif data.device.type == "mps":
+            torch.mps.synchronize()
+
+    for name, model in models.items():
+        model = model.to(data.device).eval()
+        result = {}
+        for split, batch in (("test", 8), ("size", 2)):
+            x = data.batch(split, torch.arange(batch))
+            timings = []
+            for step in range(args.repeats + 2):
+                sync()
+                started = perf_counter()
+                states, _ = run(model, embed(data.head, x), x["m"])
+                pointer_logits(data.head, states[:, -1], x["m"]).argmax(-1)
+                sync()
+                if step >= 2:
+                    timings.append(perf_counter() - started)
+            result[split] = {"nodes": int(x["m"].shape[1]), "batch": batch,
+                             "median_batch_seconds": float(np.median(timings)),
+                             "batch_seconds": timings}
+        report[name] = result
+        args.out.write_text(json.dumps(report, indent=1) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(required=True)
@@ -597,6 +647,12 @@ def main():
     z.add_argument("--device", default="cpu")
     z.add_argument("--out", type=Path, default=DATA / "gate1-sizes.json")
     z.set_defaults(func=main_sizes)
+    b = sub.add_parser("bench")
+    b.add_argument("--device", default="cpu")
+    b.add_argument("--threads", type=int, default=2)
+    b.add_argument("--repeats", type=int, default=8)
+    b.add_argument("--out", type=Path, default=DATA / "gate1-inference.json")
+    b.set_defaults(func=main_bench)
     args = parser.parse_args()
     args.func(args)
 

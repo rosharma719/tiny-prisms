@@ -213,6 +213,8 @@ def run(args):
             temp = args.out.with_suffix(".tmp")
             temp.write_text(json.dumps(report, indent=2) + "\n")
             temp.replace(args.out)
+            snapshot = args.out.with_name(f"{args.out.stem}-{split}-{name}.pt")
+            torch.save({key: value.cpu() for key, value in model.state_dict().items()}, snapshot)
             print(split, name, round(results[name]["training_seconds"], 2), flush=True)
 
 

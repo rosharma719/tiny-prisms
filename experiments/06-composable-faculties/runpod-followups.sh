@@ -48,6 +48,8 @@ PY
     fi
 fi
 
+phase gate1-inference 900 python -m atlas.census.simulator bench --device cuda --out "$output/gate1-inference.json"
+
 if qualified=$(python - "$output" <<'PY'
 import json
 from pathlib import Path

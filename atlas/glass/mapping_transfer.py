@@ -152,6 +152,8 @@ def run(args):
             temp = args.out.with_suffix(".tmp")
             temp.write_text(json.dumps(report, indent=2) + "\n")
             temp.replace(args.out)
+            snapshot = args.out.with_name(f"{args.out.stem}-{seed}-{arm}.pt")
+            torch.save({key: value.cpu() for key, value in adapter.state_dict().items()}, snapshot)
             print(seed, arm, result[arm]["both_correct"], flush=True)
 
 
