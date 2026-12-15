@@ -70,14 +70,42 @@ def hard(bit, smooth):
     return bit.to(smooth.dtype) + (smooth - smooth.detach())
 
 
+def graph_weight_features(weights, live):
+    """Port the zoo's graph-relative weight features for weighted teachers."""
+    def median(values, valid):
+        count = valid.sum(1)
+        ordered = values.masked_fill(~valid, math.inf).sort(1).values
+        lo = ((count - 1).clamp_min(0) // 2)[:, None]
+        hi = (count // 2)[:, None]
+        return (ordered.gather(1, lo) + ordered.gather(1, hi)).flatten() / 2, count > 0
+
+    active = live > 0
+    real = active[:, :, None] & active[:, None, :]
+    diag = torch.eye(weights.shape[-1], dtype=torch.bool, device=weights.device)
+    positive = weights > 0
+    masked = weights.masked_fill(~positive, math.inf)
+    lightest = torch.minimum(masked, masked.transpose(1, 2)).masked_fill(~real | diag, math.inf).amin(-1)
+    edge, has_edge = median(lightest, lightest.isfinite())
+    self_weights = weights.diagonal(dim1=1, dim2=2)
+    loop, has_loop = median(self_weights, (self_weights > 0) & active)
+    scale = torch.where(has_edge, edge, torch.where(has_loop, loop, torch.ones_like(edge)))
+    units = torch.where(positive, weights / scale[:, None, None], 1.0)
+    features = (units / (1 + units / 16), units.log().clamp(-4, 4), (-units).exp())
+    return tuple(value.masked_fill(~positive, 0) for value in features)
+
+
 def embed(h, x):
-    """Upstream embed_graph for 7 pair features: x A, adj [B, N, N]; pos, s1, m [B, N] -> z [B, D, N, N]."""
+    """Upstream graph embedding, including graph-relative features for weighted teachers."""
     A, adj, m = x["A"], x["adj"], x["m"]
     n = A.shape[-1]
     has = (A != 0).to(A.dtype)
     eye = torch.eye(n, dtype=A.dtype, device=A.device).expand_as(A)
     T = lambda t: t.transpose(1, 2)
-    e = torch.stack([A, T(A), has, T(has), adj, T(adj), eye], -1)
+    weight, extra = A, ()
+    if h["e1"].shape[0] == 11:
+        weight, *unit_features = graph_weight_features(A, m)
+        extra = tuple(value for feature in unit_features for value in (feature, T(feature)))
+    e = torch.stack((weight, T(weight), has, T(has), adj, T(adj), eye, *extra), -1)
     z = gelu(e @ h["e1"] + h["eb1"]) @ h["e2"] + e @ h["E"] + h["eb"]
     f = torch.stack([x["pos"], x["s1"]], -1)
     z = z + (f @ h["R"])[:, :, None] + (f @ h["C"])[:, None]
@@ -312,18 +340,34 @@ def objective(model, head, Z, dec, m, var):
     return err(roll) + err(one) + 0.1 * ce
 
 
-def train(name, data, var, steps, lr, batch, seed, log=None):
+def intervention_loss(model, data, x, states, at, rng):
+    """Recover the teacher's continuation from an edited training trajectory."""
+    initial = edit(states[:, at], rng, "shift")
+    truth, decisions = teacher_run(data.head, data.blk, x, loops=LOOPS - at, start=initial)
+    _, memory = run(model, states[:, 0], x["m"], loops=at, forced=states[:, 1:])
+    predicted, _ = run(model, initial, x["m"], loops=LOOPS - at, mem=memory)
+    deviation = (predicted - truth[:, 1:]).square().mean(dim=(0, 2, 3, 4))
+    scale = truth[:, 1:].var(dim=(0, 3, 4), unbiased=False).mean(-1).clamp_min(1e-6)
+    mask = x["m"].repeat_interleave(LOOPS - at, 0)
+    logits = pointer_logits(data.head, predicted.flatten(0, 1), mask)
+    return (deviation / scale).mean() + 0.1 * F.cross_entropy(logits.flatten(0, 1), decisions.flatten())
+
+
+def train(name, data, var, steps, lr, batch, seed, log=None, causal_weight=0.0):
     model = build(name, seed).to(data.device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
     warm = max(1, steps // 20)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1, (s + 1) / warm) * (0.01 + 0.99 * 0.5 * (1 + math.cos(math.pi * min(1, s / steps)))))
     rng = np.random.default_rng(seed)
+    edit_rng = np.random.default_rng(seed + 710300)
     started = perf_counter()
     for s in range(steps):
         x = data.sample(rng, batch)
         Z, dec = teacher_run(data.head, data.blk, x)
         loss = objective(model, data.head, Z, dec, x["m"], var)
+        if causal_weight > 0:
+            loss = loss + causal_weight * intervention_loss(model, data, x, Z, EDIT_AT[s % len(EDIT_AT)], edit_rng)
         opt.zero_grad()
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -462,7 +506,7 @@ def main_run(args):
             if key in sweep:
                 continue
             t0 = perf_counter()
-            model = train(name, data, var, args.sweep_steps, lr, args.batch, 0, log)
+            model = train(name, data, var, args.sweep_steps, lr, args.batch, 0, log, args.causal_weight)
             r = evaluate(model, data, "val", var, count=args.val_count)
             sweep[key] = {"rollout_mean": r["rollout_mean"], "agreement": r["agreement"][-1],
                           "seconds": perf_counter() - t0}
@@ -477,7 +521,7 @@ def main_run(args):
             if key in final:
                 continue
             t0 = perf_counter()
-            model = train(name, data, var, args.steps, lr, args.batch, seed, log)
+            model = train(name, data, var, args.steps, lr, args.batch, seed, log, args.causal_weight)
             final[key] = {"lr": lr, "parameters": sum(p.numel() for p in model.parameters()),
                           "seconds": perf_counter() - t0,
                           "val": evaluate(model, data, "val", var, count=args.val_count),
@@ -531,6 +575,8 @@ def main():
     r.add_argument("--lrs", nargs="+", type=float, default=[3e-4, 1e-3, 3e-3])
     r.add_argument("--sweep-steps", type=int, default=600)
     r.add_argument("--steps", type=int, default=4000)
+    r.add_argument("--causal-weight", type=float, default=0.0,
+                   help="add a continuation loss on shifts of training states, leaving swaps held out")
     r.add_argument("--batch", type=int, default=16)
     r.add_argument("--seeds", nargs="+", type=int, default=[0, 1])
     r.add_argument("--val-count", type=int, default=256)

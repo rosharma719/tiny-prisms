@@ -153,10 +153,11 @@ def loss_on(model, z, var):
 
 def train(model, batches, steps, lr, rng):
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+    device = next(model.parameters()).device
     for _ in range(steps):
         z, var = batches[int(rng.integers(len(batches)))]
         pick = torch.from_numpy(rng.choice(z.shape[0], min(4, z.shape[0]), replace=False))
-        loss = loss_on(model, z[pick], var)
+        loss = loss_on(model, z[pick].to(device), var.to(device))
         opt.zero_grad()
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -179,7 +180,7 @@ def score(net, predicted, aligned):
 
 @torch.no_grad()
 def one_step(model, net, aligned):
-    z = net.view("query", aligned)
+    z = net.view("query", aligned).to(next(model.parameters()).device)
     pred = model(z[:, :-1].flatten(0, 1)).unflatten(0, (z.shape[0], LOOPS))
     err = ((pred - z[:, 1:]) ** 2).mean(dim=(0, 2, 3, 4)) / scale(z)
     return float(err.mean())
@@ -201,6 +202,19 @@ def neighbor(test, train_nets):
     return pred, best.name
 
 
+def ridge_neighbor(test, source, penalty=0.01):
+    """Map the selected neighbor's trajectories with a support-only linear fit."""
+    x = flat_states(source.z["support"][:, 1:])
+    y = flat_states(test.z["support"][:, 1:])
+    xm, ym = x.mean(0), y.mean(0)
+    xs = x.std(0).clamp_min(1e-5)
+    x = (x - xm) / xs
+    covariance = x.T @ x / len(x)
+    weights = torch.linalg.solve(covariance + penalty * torch.eye(x.shape[1]), x.T @ (y - ym) / len(x))
+    query = source.z["query"][:, 1:].movedim(2, -1)
+    return (((query - xm) / xs) @ weights + ym).movedim(-1, 2)
+
+
 def folds(nets, kind):
     if kind == "seeds":
         return [[n for n in nets if n.seed == s] for s in (0, 1, 2)]
@@ -214,15 +228,14 @@ def main():
     parser.add_argument("--adapt-steps", type=int, default=300)
     parser.add_argument("--hidden", type=int, default=64)
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--device", choices=("cpu", "cuda", "mps"), default="cpu")
+    parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--holdouts", nargs="+", default=["seeds", "algorithms"])
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
     out = args.out
     torch.set_num_threads(args.threads)
     nets = [Net(e) for e in json.loads((DATA / "index.json").read_text())]
-    ref = next(n for n in nets if n.name == REFERENCE)
-    for n in nets:
-        n.perm = match(flat_states(ref.z["support"]), flat_states(n.z["support"]))
     report = json.loads(out.read_text()) if out.exists() else {}
     report["settings"] = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
     started = perf_counter()
@@ -235,18 +248,25 @@ def main():
                 out.append((z, scale(z)))
         return out
 
+    def build():
+        return Step(hidden=args.hidden).to(args.device)
+
+    @torch.no_grad()
+    def predict(model, z):
+        return torch.cat([rollout(model, batch.to(args.device)).cpu() for batch in z[:, 0].split(4)])
+
     # Scratch and persistence do not depend on the fold: once per network.
     per_net = report.setdefault("per_network", {})
     for n in nets:
         if n.name in per_net:
             continue
-        rng = np.random.default_rng(1)
-        torch.manual_seed(1)
-        model = train(Step(hidden=args.hidden), batches([n], False, ("support",)), args.adapt_steps, 1e-3, rng)
+        rng = np.random.default_rng(1 + args.seed)
+        torch.manual_seed(1 + args.seed)
+        model = train(build(), batches([n], False, ("support",)), args.adapt_steps, 1e-3, rng)
         z = n.z["query"]
         per_net[n.name] = {
             "persistence": score(n, z[:, :1].expand(-1, LOOPS, -1, -1, -1).clone(), False),
-            "scratch": {**score(n, rollout(model, z[:, 0]).detach(), False), "one_step": one_step(model, n, False)},
+            "scratch": {**score(n, predict(model, z), False), "one_step": one_step(model, n, False)},
         }
         out.write_text(json.dumps(report, indent=1))
         print("scratch", n.name, json.dumps({k: round(v["rollout"], 3) for k, v in per_net[n.name].items()}),
@@ -256,28 +276,34 @@ def main():
         section = report.setdefault(kind, {})
         for f, held in enumerate(folds(nets, kind)):
             train_nets = [n for n in nets if n not in held]
+            ref = next((n for n in train_nets if n.name == REFERENCE), train_nets[0])
+            reference_states = flat_states(ref.z["support"])
+            for n in nets:
+                n.perm = match(reference_states, flat_states(n.z["support"]))
             for aligned in (False, True):
                 key = f"fold{f}-{'aligned' if aligned else 'native'}"
                 if key in section:
                     continue
-                rng = np.random.default_rng(2)
-                torch.manual_seed(2)
-                shared = train(Step(hidden=args.hidden), batches(train_nets, aligned), args.pretrain_steps, 1e-3, rng)
+                rng = np.random.default_rng(2 + args.seed)
+                torch.manual_seed(2 + args.seed)
+                shared = train(build(), batches(train_nets, aligned), args.pretrain_steps, 1e-3, rng)
                 state = {k: v.clone() for k, v in shared.state_dict().items()}
                 results = {}
                 for n in held:
                     z = n.view("query", aligned)
-                    entry = {"shared": {**score(n, rollout(shared, z[:, 0]).detach(), aligned),
+                    entry = {"shared": {**score(n, predict(shared, z), aligned),
                                         "one_step": one_step(shared, n, aligned)}}
-                    adapted = Step(hidden=args.hidden)
+                    adapted = build()
                     adapted.load_state_dict(state)
                     adapted = train(adapted, batches([n], aligned, ("support",)), args.adapt_steps, 3e-4,
-                                    np.random.default_rng(3))
-                    entry["adapted"] = {**score(n, rollout(adapted, z[:, 0]).detach(), aligned),
+                                    np.random.default_rng(3 + args.seed))
+                    entry["adapted"] = {**score(n, predict(adapted, z), aligned),
                                         "one_step": one_step(adapted, n, aligned)}
                     if not aligned:
                         pred, source = neighbor(n, train_nets)
                         entry["neighbor"] = {**score(n, pred, False), "source": source}
+                        src = next(candidate for candidate in train_nets if candidate.name == source)
+                        entry["ridge_neighbor"] = {**score(n, ridge_neighbor(n, src), False), "source": source}
                     results[n.name] = entry
                 section[key] = results
                 out.write_text(json.dumps(report, indent=1))
