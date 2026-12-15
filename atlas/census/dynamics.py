@@ -165,6 +165,17 @@ def train(model, batches, steps, lr, rng):
     return model
 
 
+def fit_timed(model, batches, steps, lr, rng):
+    device = next(model.parameters()).device
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+    started = perf_counter()
+    model = train(model, batches, steps, lr, rng)
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+    return model, perf_counter() - started
+
+
 @torch.no_grad()
 def score(net, predicted, aligned):
     """1 - R^2 per loop (rollout), averaged, and decision agreement, in the network's native coordinates."""
@@ -262,11 +273,12 @@ def main():
             continue
         rng = np.random.default_rng(1 + args.seed)
         torch.manual_seed(1 + args.seed)
-        model = train(build(), batches([n], False, ("support",)), args.adapt_steps, 1e-3, rng)
+        model, elapsed = fit_timed(build(), batches([n], False, ("support",)), args.adapt_steps, 1e-3, rng)
         z = n.z["query"]
         per_net[n.name] = {
             "persistence": score(n, z[:, :1].expand(-1, LOOPS, -1, -1, -1).clone(), False),
-            "scratch": {**score(n, predict(model, z), False), "one_step": one_step(model, n, False)},
+            "scratch": {**score(n, predict(model, z), False), "one_step": one_step(model, n, False),
+                        "adaptation_seconds": elapsed},
         }
         out.write_text(json.dumps(report, indent=1))
         print("scratch", n.name, json.dumps({k: round(v["rollout"], 3) for k, v in per_net[n.name].items()}),
@@ -286,19 +298,20 @@ def main():
                     continue
                 rng = np.random.default_rng(2 + args.seed)
                 torch.manual_seed(2 + args.seed)
-                shared = train(build(), batches(train_nets, aligned), args.pretrain_steps, 1e-3, rng)
+                shared, pretraining = fit_timed(build(), batches(train_nets, aligned), args.pretrain_steps, 1e-3, rng)
                 state = {k: v.clone() for k, v in shared.state_dict().items()}
                 results = {}
                 for n in held:
                     z = n.view("query", aligned)
                     entry = {"shared": {**score(n, predict(shared, z), aligned),
-                                        "one_step": one_step(shared, n, aligned)}}
+                                        "one_step": one_step(shared, n, aligned),
+                                        "shared_pretraining_seconds": pretraining}}
                     adapted = build()
                     adapted.load_state_dict(state)
-                    adapted = train(adapted, batches([n], aligned, ("support",)), args.adapt_steps, 3e-4,
-                                    np.random.default_rng(3 + args.seed))
+                    adapted, elapsed = fit_timed(adapted, batches([n], aligned, ("support",)), args.adapt_steps, 3e-4,
+                                                np.random.default_rng(3 + args.seed))
                     entry["adapted"] = {**score(n, predict(adapted, z), aligned),
-                                        "one_step": one_step(adapted, n, aligned)}
+                                        "one_step": one_step(adapted, n, aligned), "adaptation_seconds": elapsed}
                     if not aligned:
                         pred, source = neighbor(n, train_nets)
                         entry["neighbor"] = {**score(n, pred, False), "source": source}

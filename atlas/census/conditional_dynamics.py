@@ -198,9 +198,13 @@ def run(args):
             slots, routed, paired, latent, endpoint = arms[name]
             torch.manual_seed(args.seed)
             model = Conditional(slots, routed).to(args.device)
+            if args.device == "cuda":
+                torch.cuda.synchronize()
             start = perf_counter()
             causal = name == "interventional"
             train(model, group, args.steps, args, paired, latent, endpoint, causal, blocks)
+            if args.device == "cuda":
+                torch.cuda.synchronize()
             results[name] = {"parameters": sum(p.numel() for p in model.parameters()),
                              "training_seconds": perf_counter() - start,
                              "teacher_continuation_calls": args.steps * 4 if causal else 0,
