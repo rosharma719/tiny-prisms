@@ -241,6 +241,15 @@ def main():
         sources[name] = load(IB / folder, weights or None)
     X = all_inputs()
     Xn = X.numpy()
+    # Guard: a source trained on the target's own task must actually implement it. Upstream training saves only
+    # the final epoch, so a run that diverged after its best epoch would otherwise be used silently.
+    reference = outputs(target, X)
+    for name, model in sources.items():
+        if name.startswith("case7"):
+            agree = float((outputs(model, X) == reference).all(1).mean())
+            print(f"{name}: agrees with released case 7 on {agree:.4f} of all inputs", flush=True)
+            if agree < 0.99:
+                raise SystemExit(f"{name} is not a qualified case-7 model ({agree:.4f} < 0.99); not running the comparison")
     rng = np.random.default_rng(0)
     order = rng.permutation(len(X))
     obs_pool, source_pool, query_pool = order[:4096], order[4096:14096], order[14096:]
