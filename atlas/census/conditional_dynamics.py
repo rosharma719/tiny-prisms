@@ -38,7 +38,14 @@ class Conditional(nn.Module):
         self.hidden = nn.Linear(channels + 3 * witness + 48, modules * self.width)
         self.readouts = nn.Parameter(torch.empty(modules, self.width, channels))
         nn.init.xavier_uniform_(self.readouts.view(256, channels))
-        self.route = nn.Linear(48, modules)
+        self.route = nn.Linear(channels + 48, modules)
+
+    def weights(self, normalized_state, context):
+        if not self.routed:
+            return context.new_ones((len(normalized_state), self.modules_count)) / self.modules_count
+        pooled = normalized_state.mean((1, 2))
+        c = context.expand(len(normalized_state), -1)
+        return self.route(torch.cat((pooled, c), dim=-1)).softmax(-1)
 
     def forward(self, state, context, suppress=None):
         t = norm(state).movedim(1, -1)
@@ -50,10 +57,10 @@ class Conditional(nn.Module):
         condition = c.view(1, 1, 1, -1).expand(len(t), n, n, -1)
         h = F.gelu(self.hidden(torch.cat((t, count, rows, cols, condition), -1)))
         h = h.unflatten(-1, (self.modules_count, self.width))
-        gate = self.route(c).softmax(-1) if self.routed else c.new_ones(self.modules_count) / self.modules_count
+        gate = self.weights(t, c)
         if suppress is not None:
             gate = gate * (torch.arange(self.modules_count, device=c.device) != suppress)
-        delta = torch.einsum("buvmh,mhc,m->bcuv", h, self.readouts, gate * self.modules_count)
+        delta = torch.einsum("buvmh,mhc,bm->bcuv", h, self.readouts, gate * self.modules_count)
         return state + delta
 
 
@@ -170,6 +177,9 @@ def evaluate(model, teacher, endpoint, seed, block):
             effects.append({"mean_squared_change": float(energy.mean()),
                             "largest_pair_energy_share": float(energy.max() / energy.sum().clamp_min(1e-12))})
         result["module_removal"] = effects
+        states = torch.cat((query[-4:, :1].cpu(), native.cpu()), dim=1)[:, :-1].to(device)
+        gates = model.weights(norm(states.flatten(0, 1)).movedim(1, -1), model.context(context))
+        result["mean_module_weight_by_loop"] = gates.unflatten(0, states.shape[:2]).mean(0).tolist()
     return result
 
 

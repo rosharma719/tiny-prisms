@@ -11,7 +11,7 @@ from safetensors.numpy import load_file
 from torch.nn import functional as F
 
 from atlas.census.simulator import (
-    DATA, KEYS, ZOO, Graphs, build, embed, intervention_loss, objective, pointer_logits,
+    DATA, KEYS, ZOO, Graphs, build, embed, intervention_loss, load_teacher, objective, pointer_logits,
     run, teacher_run, variances,
 )
 
@@ -35,11 +35,12 @@ def pointer_loss(head, state, mask, targets):
 
 
 @torch.no_grad()
-def evaluate(model, data, split):
+def evaluate(model, data, split, limit=None):
     node_right = teacher_right = exact = nodes = 0
     batch = 4 if split == "query" else 1
-    for start in range(0, len(data.gold[split]), batch):
-        true = data.gold[split][start:start + batch].to(data.device)
+    count = min(limit, len(data.gold[split])) if limit else len(data.gold[split])
+    for start in range(0, count, batch):
+        true = data.gold[split][start:min(start + batch, count)].to(data.device)
         idx = torch.arange(start, start + len(true))
         x = data.batch(split, idx)
         live = x["m"] > 0
@@ -51,12 +52,13 @@ def evaluate(model, data, split):
         exact += int(((answer == true) | ~live).all(1).sum())
         nodes += int(live.sum())
     return {"gold_nodes": node_right, "teacher_nodes": teacher_right, "nodes": nodes,
-            "exact_graphs": exact, "graphs": len(data.gold[split])}
+            "exact_graphs": exact, "graphs": count}
 
 
 def acquire(args):
     torch.set_num_threads(args.threads)
     data = Evidence(args.data, args.device)
+    source = Graphs(*load_teacher(), args.device)
     report = {"candidate": args.candidate, "checkpoint": str(args.checkpoint), "steps": args.steps,
               "target": "bellman_ford/seed0", "runs": {}}
     for seed in args.seeds:
@@ -65,6 +67,7 @@ def acquire(args):
                 model = build(args.candidate, seed).to(args.device)
                 if arm.startswith("warm"):
                     model.load_state_dict(torch.load(args.checkpoint, map_location="cpu", weights_only=True))
+                    before = evaluate(model, source, "test", limit=32)
                 rng = np.random.default_rng(seed)
                 opt = torch.optim.AdamW(model.parameters(), lr=0.001)
                 used = batches = 0
@@ -93,6 +96,9 @@ def acquire(args):
                 outcome = {"training_seconds": perf_counter() - started, "example_draws": batches,
                            "natural_teacher_calls": 0 if arm == "gold" else batches, "edited_teacher_calls": used,
                            "query": evaluate(model, data, "query"), "size64": evaluate(model, data, "size64")}
+                if arm.startswith("warm"):
+                    outcome["source_retention_before"] = before
+                    outcome["source_retention_after"] = evaluate(model, source, "test", limit=32)
                 report["runs"][f"{seed}/{budget}/{arm}"] = outcome
                 args.out.parent.mkdir(parents=True, exist_ok=True)
                 temp = args.out.with_suffix(".tmp")
