@@ -322,6 +322,10 @@ Reading:
 - **Pretraining helps as conventional transfer.** Fine-tuning the pretrained executor beats scratch: AUC exact 0.37 vs 0.30, and exact ≥0.5 reached by 0.70 vs 0.36 of networks at 128 graphs. That is a pretraining benefit through ordinary fine-tuning, not through compact codes.
 - **Interpretation, conditional on the failed Reconstruction gate:** this is evidence against this combination of FiLM codes, census executor and code-only acquisition. It does not show that computational population learning fails. The positive exact-AUC trend is worth repeating with a qualified reconstruction target.
 
+## F0. Interim multi-seed factorial and adaptive-context research record (reported; superseded by F's raw artifacts)
+
+See [reported multi-seed factorial](factorial-reported-2026-12-16.md) for the researcher-supplied interim table, missing cells, and matched-compute caveats. See [reported adaptive-context research record](../08-observability-reproduction/reported-adaptive-context-2026-12-16.md) for the synthetic experiments and proposed next benchmark. These notes are not independently reproduced raw artifacts.
+
 ## F. Causal factorial, recipient acquisition and the census close-out (2026-12-16 night, RTX 4090)
 
 Raw curves: `results/factorial/` (per run JSON; `.pt` checkpoints kept off-repo in `runs/codec-pod/`), `results/acquire/`
