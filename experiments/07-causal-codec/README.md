@@ -154,7 +154,7 @@ Pretraining cost is reported separately.
 
 **Runs.**
 - Main: film, K=128, btc, with all four baselines on all 20 held-out networks.
-- Accumulation: film K=128 trained on 1, 2, 4 and 8 families. Same steps (3,000 × 2 networks × 16 graphs), batch and capacity. Scored on all 12 held-out-algorithm networks.
+- Accumulation (headline): film K=128 trained on 1, 2, 4 and 8 families. Subsets are nested within each of two family orderings (shuffle seeds 1 and 2), with evaluation networks, evidence and initialization fixed. Same steps (3,000 × 2 networks × 16 graphs), batch and capacity. Scored on all 12 held-out-algorithm networks.
 - Objective ablation: b vs bt vs btc.
 - Conditioning: film vs inject vs additive.
 - Latent sweep: K = 8, 32, 128, 512 and 2048, with continuous codes quantized to 2, 4, 8 and 16 bits for scoring.
@@ -169,6 +169,11 @@ Pretraining cost is reported separately.
 | Compression | Some K × bits with code ≤ 1 KiB per network keeps the Sharing level. |
 | Acquisition | On held-out networks, pretrained reaches a fidelity that scratch and untrained reach only with more evidence or more steps, at matched graph-loops. |
 | Abstraction | The Acquisition advantage holds on the held-out algorithms. It also grows with the number of training families, at matched pretraining compute. |
+
+Notes:
+- Post-training quantization measures how robust the code is to quantization, not the minimum information needed. If continuous codes work and quantized ones fail, quantization-aware fitting is the follow-up.
+- Code rates include the per-code range (32 bits).
+- The frozen random executor isolates the value of pretraining. A small independently trained executor, the control for a genuine compression advantage, is deferred.
 
 Only Acquisition and Abstraction are evidence for the foundation-model hypothesis. The others establish feasibility.
 

@@ -37,9 +37,11 @@ OUT = Path("runs/codec")
 TAUS = (0.0, 0.001, 0.01, 0.1, 1.0, math.inf)
 
 
-def loop(b, z, m, bt=None, tau=0.0, flip=None, xor=None):
+def loop(b, z, m, bt=None, tau=0.0, flip=None, xor=None, oracle=()):
     """census_loop (forward only). bt, tau: replace bits with |pre-activation| < tau by the teacher's.
     flip: (rows, which, c, i, j) single bits to invert; xor: bool mask [B, 2, h, N, N] of bits to invert.
+    oracle: components the teacher (bt) computes on this same state instead of b: "minplus" (min-plus
+    path incl. thresholds), "gate", "out" (projection o), "mlp".
     Returns the state, corrections per row and (with bt) bits differing from the teacher's per row."""
     t = norm(z)
     xa, xc = lin(t, b["a"], b["ba"]), lin(t, b["b"], b["bb"])
@@ -66,7 +68,10 @@ def loop(b, z, m, bt=None, tau=0.0, flip=None, xor=None):
     count = torch.matmul(A * m[:, None, None, :], C * m[:, None, :, None])
     d = count[:, 0::2] - count[:, 1::2]
     counts = torch.stack([(d > 0).float(), (d == 0).float()], 2).reshape(count.shape)
-    th = b["th_t"].clamp(0, 1)
+    mp = bt if "minplus" in oracle else b
+    if mp is not b:
+        xa, xc = lin(t, bt["a"], bt["ba"]), lin(t, bt["b"], bt["bb"])
+    th = mp["th_t"].clamp(0, 1)
     ca, cc = torch.nn.functional.softplus(-xa[:, h:]), torch.nn.functional.softplus(-xc[:, h:])
     n, best = z.shape[-1], []
     chunk = max(1, min(h, 2 ** 23 // (z.shape[0] * n ** 3)))
@@ -75,8 +80,11 @@ def loop(b, z, m, bt=None, tau=0.0, flip=None, xor=None):
         v = torch.maximum(P, Q) + th[k:k + chunk, None, None, None] * torch.minimum(P, Q)
         best.append(v.masked_fill(m[:, None, None, :, None] == 0, math.inf).amin(3))
     y = torch.cat([counts, torch.exp(-torch.cat(best, 1))], 1)
-    z = z + torch.sigmoid(lin(t, b["g"], b["bg"])) * lin(y, b["o"], b["bo"])
-    return z + lin(gelu(lin(norm(z), b["f1"], b["bf1"])), b["f2"], b["bf2"]), fixed, differ
+    G = bt if "gate" in oracle else b
+    O = bt if "out" in oracle else b
+    M = bt if "mlp" in oracle else b
+    z = z + torch.sigmoid(lin(t, G["g"], G["bg"])) * lin(y, O["o"], O["bo"])
+    return z + lin(gelu(lin(norm(z), M["f1"], M["bf1"])), M["f2"], M["bf2"]), fixed, differ
 
 
 def decisions(head, outputs, z):
@@ -86,14 +94,14 @@ def decisions(head, outputs, z):
 
 
 def rollout(b, head, outputs, x, z=None, loops=Fr.LOOPS, bt=None, tau=0.0, flip_at=None, flip=None, xors=None,
-            differ=None):
+            differ=None, oracle=()):
     """xors: {loop: bool mask}; differ: a list collecting, per loop, the bits differing from bt's."""
     from atlas.census.simulator import embed
     z = embed(head, x) if z is None else z
     dec = {n: [] for n, _ in outputs}
     fixed = torch.zeros(len(z), device=z.device)
     for l in range(loops):
-        z, f, d = loop(b, z, x["m"], bt, tau, flip if l == flip_at else None, (xors or {}).get(l))
+        z, f, d = loop(b, z, x["m"], bt, tau, flip if l == flip_at else None, (xors or {}).get(l), oracle)
         fixed += f
         if differ is not None:
             differ.append(d)
@@ -191,6 +199,19 @@ def diagnose(sb, ctx):
 
     out["importance"] = importance(sb, ctx, states)
 
+    # component oracles: the teacher computes one component (on the reconstruction's own state)
+    out["components"] = {}
+    for label, comps, tau in COMPONENTS:
+        d, _ = rollout(sb, head, outputs, x, bt=tb, tau=tau, oracle=comps)
+        _, w, _ = compare(d, ref, outputs)
+        fam = {}
+        for f, (start, at, want, rec) in ctx["edits"].items():
+            got, _ = rollout(sb, head, outputs, ctx["xe"], z=start, loops=Fr.LOOPS - at, bt=tb, tau=tau, oracle=comps)
+            fam[f] = (sum(int(((got[n][:, -1] == want[n]) & rec[n]).sum()) for n, _ in outputs),
+                      sum(int(rec[n].sum()) for n, _ in outputs))
+        out["components"][label] = {"exact": (w == 0).float().mean().item(), "final_agree": 1 - w.float().mean().item() / n_dec,
+                                    "intervention": sum(v[0] for v in fam.values()) / max(1, sum(v[1] for v in fam.values()))}
+
     from atlas.codec.codec import HELDOUT_FAMILIES, TRAIN_FAMILIES
     out["causal"] = {}
     for label, tau in (("plain", 0.0), ("oracle_bits", math.inf)):
@@ -205,6 +226,9 @@ def diagnose(sb, ctx):
 
 
 GROUPS_K = (1, 2, 4, 8, 16, 32)
+COMPONENTS = (("none", (), 0.0), ("bits", (), math.inf), ("minplus", ("minplus",), 0.0), ("gate", ("gate",), 0.0),
+              ("out", ("out",), 0.0), ("mlp", ("mlp",), 0.0), ("continuous", ("minplus", "gate", "out", "mlp"), 0.0),
+              ("bits+continuous", ("minplus", "gate", "out", "mlp"), math.inf))
 
 
 def masks(B, h, N, k, mode, gen, dev, loop_of=None, counts=None):
@@ -391,6 +415,10 @@ def report(rows):
     for kind in ("random", "nearest"):
         print(f"teacher, one {kind:7s} bit flipped at loop 1..8: changed " + " ".join(
             f"{mean([r['propagation'][kind][l]['changed'] for r in R]):.2f}" for l in range(Fr.LOOPS)))
+    print("component oracle (teacher computes it on the reconstruction's state): exact / intervention")
+    for label, _, _ in COMPONENTS:
+        print(f"  {label:16s} exact {mean([r['components'][label]['exact'] for r in R]):.3f}  "
+              f"intervention {mean([r['components'][label]['intervention'] for r in R]):.3f}")
     imp = [r["importance"] for r in R]
     for mode in ("dispersed", "clustered"):
         print(f"teacher exact after k {mode:9s} flips " + " ".join(f"k{k}:{mean([i[mode][k] for i in imp]):.2f}" for k in GROUPS_K))

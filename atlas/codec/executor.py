@@ -214,7 +214,7 @@ def load():
 def select(a, train, held_net, held_algo):
     if a.families:  # accumulation: the first N training algorithms in a fixed shuffled order
         order = sorted({e["task"] for e in train})
-        random.Random(1).shuffle(order)
+        random.Random(a.order).shuffle(order)  # nested within an ordering; --order gives another ordering
         train = [e for e in train if e["task"] in set(order[:a.families])]
     held_net = held_net[:a.held_nets] if a.held_nets is not None else held_net
     if a.held_seeds is not None:
@@ -224,7 +224,7 @@ def select(a, train, held_net, held_algo):
 
 def tag_of(a):
     return (f"{a.conditioning}-K{a.K}-{a.objective}" + (f"-qat{a.qat}" if a.qat else "")
-            + (f"-fam{a.families}" if a.families else "") + f"-s{a.seed}")
+            + (f"-fam{a.families}" + (f"o{a.order}" if a.order != 1 else "") if a.families else "") + f"-s{a.seed}")
 
 
 def fit_networks(a, ex, untrained, codes, entries, teachers, flats, evals, out, res):
@@ -247,6 +247,7 @@ def fit_networks(a, ex, untrained, codes, entries, teachers, flats, evals, out, 
                     res["rows"].append({"set": group, "net": e["name"], "fit": kind, "evidence": evidence, "bits": bits,
                                         "rate_bits": rate, "align_bits": ALIGN_BITS, "fit_steps": a.fit_steps,
                                         "fit_graph_loops": a.fit_steps * min(16, evidence) * 22, "curve": curve, **r})
+                torch.save(fitted, out.with_suffix(".codes.pt"))  # incremental: an interrupted run keeps its codes
                 print(f"{group:9s} {e['name']:36s} ev {evidence:4d} {kind:10s} exact {r['exact']:.3f} exact32 {r['exact32']:.3f} "
                       f"agree {r['agree']:.4f} traj {r['trajectory']:.3f} heldout-fam {r['heldout_families']:.3f}", flush=True)
                 out.write_text(json.dumps(res, indent=1))
@@ -293,6 +294,10 @@ def main_shared(a):
         if step % 250 == 0 or step == a.steps - 1:
             res["log"].append({"step": step, "loss": loss, "seconds": perf_counter() - t0})
             print(json.dumps(res["log"][-1]), flush=True)
+            out.write_text(json.dumps(res, indent=1))
+        if step % 500 == 499:  # interrupted pretraining keeps a checkpoint (the final one gates the fits)
+            torch.save({"args": vars(a), "step": step, "executor": ex.state_dict(),
+                        "codes": {n: c.detach().cpu() for n, c in codes.items()}}, out.with_suffix(".partial.pt"))
     res["pretrain_seconds"] = perf_counter() - t0
     res["pretrain_graph_loops"] = a.steps * a.nets * a.batch * 22
     ex.requires_grad_(False)
@@ -318,7 +323,7 @@ def main_shared(a):
 def main_fit(a):
     """Acquisition for a shard of held-out networks with a saved pretrained executor."""
     saved = torch.load(a.pt, map_location=a.device)
-    for k in ("K", "conditioning", "objective", "seed", "families", "qat", "init"):
+    for k in ("K", "conditioning", "objective", "seed", "families", "qat", "init", "order"):
         setattr(a, k, saved["args"].get(k, getattr(a, k, None)))
     graphs, evals, flats, _, entries = common(a)
     teachers = {e["name"]: Teacher(e, flats[e["name"]], graphs, a.device) for _, e in entries}
@@ -363,6 +368,7 @@ if __name__ == "__main__":
     s.add_argument("--init", type=float, default=0.1, help="conditioning-map scale (near identity)")
     s.add_argument("--qat", type=int, default=None, help="quantize codes to this many bits during training")
     s.add_argument("--families", type=int, default=None, help="train on only this many training algorithms")
+    s.add_argument("--order", type=int, default=1, help="seed of the family ordering (subsets nested within it)")
     s.add_argument("--steps", type=int, default=3000)
     s.add_argument("--nets", type=int, default=2)
     s.add_argument("--batch", type=int, default=16)
@@ -395,4 +401,5 @@ if __name__ == "__main__":
     a = p.parse_args()
     if a.step == "fit":
         a.families = a.qat = None
+        a.order = 1
     {"shared": main_shared, "fit": main_fit, "indep": main_indep}[a.step](a)
