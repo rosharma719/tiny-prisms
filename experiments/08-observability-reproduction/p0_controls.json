@@ -1,0 +1,8270 @@
+{
+  "protocol": {
+    "seeds": 5,
+    "synthetic": true
+  },
+  "context": [
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.7488504524588276,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.51621993215765,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.7488504524588276,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.8367436185543907,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.993815343256357,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.1482496117252459,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.0948182122732386,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.5864953065559295,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.0370701671536038,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.46657763822013826,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.857843306134719,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.10207804906003883,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.6951813741803679,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.5112989239607655,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.04110774845153817,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.782938180916944,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 2.0038402354319134,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.16723765712477257,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 4.199910858472281,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.33382257509779417,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.5525604509135508,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.3761558741490054,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.44998087636359113,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 2.76261302956739,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.09298668996071448,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.8165027335159012,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.45964757404272244,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03714685361174397,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.6828234881294095,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.7964692087541216,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.11573955531082739,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.3491487388236028,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.5783132930667862,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.031330916902872305,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.5287594345732987,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.5268967634464238,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.1942599302543155,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.44328688833099106,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.985464130496963,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.44447981654408486,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03878645097874027,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.7163708578879578,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.579971968425891,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.1449547220113439,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.150371945977495,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.3805562504522614,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.029376854648774868,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.4092579639058583,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.3253424992095435,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.09105776932531193,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.0450689896518415,
+      "execution_exact": 0
+    },
+    {
+      "s": 0,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.31845310779178165,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03625418352911964,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.7093308561052294,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.9415729476069707,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.13700339083767865,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.34570341424742,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.5886620900905277,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03417337708813463,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.6742206784381645,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.1937846847813631,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.0927069328215931,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.963999888496569,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.41697215780147334,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03210165905740684,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.7713391900068528,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.9412193492139431,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.13327962907214302,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.1836818656335577,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.3872057267151293,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03593107072503742,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.5498005400430598,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 2.6907825720608045,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.09630994539308167,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.005245939094702,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.4317432361512369,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03460104225175338,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.6173681793979889,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.9284362222368179,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.14876894920040828,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.579308075589488,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.621272250442032,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03438018263189763,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.47050374723496696,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 2.045388694082939,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.10034122058924475,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.045388694082939,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.6648900670324105,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.49865182285046644,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.46713594886083515,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.6648900670324105,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.8098731227297504,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.12264963512135729,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.6357754453769524,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.36072451040344716,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03159243144350356,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.3787159905601595,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.48668289918938484,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.053078201999932,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.48405667189124485,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.6623249216841465,
+      "execution_exact": 0
+    },
+    {
+      "s": 1,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.4444226757881514,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.035602747961248904,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.592509431398473,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.42692516995476193,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.8973858131792776,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.5029976222848873,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.6529450405383734,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 1.5605843448032601,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.557958425297091,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 1.5605843448032601,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.5254300556607623,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.4437311706900593,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.9749244353012037,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.37767313734663566,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.15335007464552,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.8053456422272409,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.4571394295735278,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.5194024655459316,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.8053456422272409,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.9522187655225227,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.12059220846921578,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.9271776190446284,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.35906567694977154,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.3586095025195952,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.47392863246289546,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.47392863246289546,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.47625405736932275,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.763517269998682,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.4116722706025473,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.763517269998682,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.45587268200778747,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.04095544572086408,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.798666570840319,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 2.02997709903243,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.13147740847401643,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.087676759272405,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.38434762875591016,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.517246074141126,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.4873749505402214,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.4873749505402214,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.9807571557999638,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.08945449156712879,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.661131984755214,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.4321421706542941,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.037325229230392984,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.8598140573841575,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.6870158654870269,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.1340962545247218,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.574168571066387,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.3491845175682393,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.02937559229623568,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.49092373104576187,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.5009050670359775,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.2252413118912893,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.4853017069256006,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.9101402934291836,
+      "execution_exact": 0
+    },
+    {
+      "s": 2,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.8599236233458212,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.46344082647496315,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.8599236233458212,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.8349559434486272,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.0950570652727155,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 3.5205335613373685,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.0950570652727155,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.6263083921088435,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.655452172608624,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03705869276200377,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.6119221453425201,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.27213703421442426,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 2.679847470963124,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.27213703421442426,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.932356847213531,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.29449420877294197,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03948029960238282,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.7063864877482975,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.732733307710482,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.1537353585750832,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.484844324197921,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.3397683039007365,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.5543275284183715,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.4167001708183709,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.4673878322699768,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.100746479812572,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.08795774200282064,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.4507201881764222,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.4906469591953131,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.043276386466022526,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.6102221148388106,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 2.065326689686598,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.1703986531245787,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.3930178386547687,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.35480664686480373,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03420054095260569,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.5464782520358163,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.0305836838037536,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.09861357625930185,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.6332115354215795,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.532013745426226,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03969995429935003,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.7331255693325297,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.7305425218250536,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.13364739921024882,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.977620485433091,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.3850283325683331,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.4856456958383973,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.5796141221378438,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.5796141221378438,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.5374195548928428,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.233757563325456,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.5717197783245923,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.8463919898887013,
+      "execution_exact": 0
+    },
+    {
+      "s": 3,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.4513272956988149,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.4574619793112619,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.3888654825630797,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.6234714779875122,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 3.8637480085180678,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.11712245318927958,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.6417770361476154,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.5307989188287352,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03826717383364707,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.6181596867008461,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 3.2493411103512178,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.08201766759949754,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.002691287523796,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 1,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.48527849662925865,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03927864884146276,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.744855799038659,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.9183749383820967,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.12805939901489058,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.1273039136147807,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.5819255850021179,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.029935171083438832,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.39964769227051455,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.0000201288069765,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.09752598015703963,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.5160891381600634,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 4,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.4943149382737041,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.042988835359558095,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.6877811474605922,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 2.122686955927924,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.12372823632977448,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.7562988936326156,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.3870305955721235,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03771267761763581,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.5406154171951304,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.4712052613344004,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.0672408733288907,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.42106741220994925,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 1.8669252540041381,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 16,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.44299103210845286,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.037201775980800864,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.6815128047531283,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        0,
+        2
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 2.0183503736087776,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.14990817019921962,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 3.1368067139858007,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        1,
+        3
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "hidden_context",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 0.3655188312275084,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.03183351327013935,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 0.4162525749762677,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        2,
+        0
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "hidden_context",
+      "program_exact": 0,
+      "execution_nmse": 0.5048454877339957,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "wrong_teacher",
+      "program_exact": 0,
+      "execution_nmse": 1.1363148076279204,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "reversed_segments",
+      "program_exact": 0,
+      "execution_nmse": 0.47630513309029726,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "endpoint_enumeration",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "no_teacher_fixed",
+      "program_exact": 0,
+      "execution_nmse": 2.1122639259537284,
+      "execution_exact": 0
+    },
+    {
+      "s": 4,
+      "N": 32,
+      "task": [
+        3,
+        1
+      ],
+      "method": "oracle",
+      "program_exact": 1,
+      "execution_nmse": 0,
+      "execution_exact": 1
+    }
+  ],
+  "transport": [
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 8,
+      "method": "transport",
+      "single": 0.4427083333333333,
+      "both": 0.18229166666666666,
+      "nmse1": 0.329718372698063,
+      "nmse2": 0.4075370863799093
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 8,
+      "method": "source_pretrained_mlp",
+      "single": 0.5625,
+      "both": 0.40625,
+      "nmse1": 0.18618965852281638,
+      "nmse2": 0.1949866225896012
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 8,
+      "method": "source_output_alignment",
+      "single": 0.4947916666666667,
+      "both": 0.34375,
+      "nmse1": 0.2214236905350221,
+      "nmse2": 0.23447241963628343
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 8,
+      "method": "random_features",
+      "single": 0.6614583333333334,
+      "both": 0.5104166666666666,
+      "nmse1": 0.09414975796222362,
+      "nmse2": 0.10001468451545058
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 8,
+      "method": "target_linear",
+      "single": 0.4947916666666667,
+      "both": 0.34375,
+      "nmse1": 0.3123954560035586,
+      "nmse2": 0.3576986799086317
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 16,
+      "method": "transport",
+      "single": 0.4479166666666667,
+      "both": 0.18229166666666666,
+      "nmse1": 0.32997703651954596,
+      "nmse2": 0.40803975484051425
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 16,
+      "method": "source_pretrained_mlp",
+      "single": 0.6614583333333334,
+      "both": 0.4635416666666667,
+      "nmse1": 0.11350600952072006,
+      "nmse2": 0.1236872408999173
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 16,
+      "method": "source_output_alignment",
+      "single": 0.3802083333333333,
+      "both": 0.234375,
+      "nmse1": 0.22261621189612835,
+      "nmse2": 0.24114399328311775
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 16,
+      "method": "random_features",
+      "single": 0.7708333333333334,
+      "both": 0.6822916666666666,
+      "nmse1": 0.04675173525365352,
+      "nmse2": 0.06065212497812318
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 16,
+      "method": "target_linear",
+      "single": 0.375,
+      "both": 0.25,
+      "nmse1": 0.2898681365956536,
+      "nmse2": 0.3312595689072959
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 32,
+      "method": "transport",
+      "single": 0.4479166666666667,
+      "both": 0.18229166666666666,
+      "nmse1": 0.33000103728762586,
+      "nmse2": 0.40811617915786297
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 32,
+      "method": "source_pretrained_mlp",
+      "single": 0.6614583333333334,
+      "both": 0.4895833333333333,
+      "nmse1": 0.08158545384036964,
+      "nmse2": 0.08558075085329683
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 32,
+      "method": "source_output_alignment",
+      "single": 0.5364583333333334,
+      "both": 0.3125,
+      "nmse1": 0.1408090524950077,
+      "nmse2": 0.154312437325371
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 32,
+      "method": "random_features",
+      "single": 0.8177083333333334,
+      "both": 0.7447916666666666,
+      "nmse1": 0.018812576170540548,
+      "nmse2": 0.022844338516741388
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 32,
+      "method": "target_linear",
+      "single": 0.4739583333333333,
+      "both": 0.2864583333333333,
+      "nmse1": 0.22255163283230225,
+      "nmse2": 0.2524128144110993
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 64,
+      "method": "transport",
+      "single": 0.4479166666666667,
+      "both": 0.18229166666666666,
+      "nmse1": 0.33001292872703913,
+      "nmse2": 0.4081394411229684
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 64,
+      "method": "source_pretrained_mlp",
+      "single": 0.703125,
+      "both": 0.5208333333333334,
+      "nmse1": 0.04677394497810452,
+      "nmse2": 0.0467549719211277
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 64,
+      "method": "source_output_alignment",
+      "single": 0.5729166666666666,
+      "both": 0.3854166666666667,
+      "nmse1": 0.1333193124129572,
+      "nmse2": 0.14528397824570854
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 64,
+      "method": "random_features",
+      "single": 0.8854166666666666,
+      "both": 0.8541666666666666,
+      "nmse1": 0.005891832970556648,
+      "nmse2": 0.008034531804645846
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 64,
+      "method": "target_linear",
+      "single": 0.578125,
+      "both": 0.359375,
+      "nmse1": 0.2116572686599273,
+      "nmse2": 0.23405634483509857
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 128,
+      "method": "transport",
+      "single": 0.4479166666666667,
+      "both": 0.18229166666666666,
+      "nmse1": 0.33001932629238084,
+      "nmse2": 0.40815121322894904
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 128,
+      "method": "source_pretrained_mlp",
+      "single": 0.7916666666666666,
+      "both": 0.6354166666666666,
+      "nmse1": 0.03230392501954778,
+      "nmse2": 0.03102593785750218
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 128,
+      "method": "source_output_alignment",
+      "single": 0.6510416666666666,
+      "both": 0.4322916666666667,
+      "nmse1": 0.11664076389908154,
+      "nmse2": 0.12831750439655273
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 128,
+      "method": "random_features",
+      "single": 0.9114583333333334,
+      "both": 0.8802083333333334,
+      "nmse1": 0.0035870888899631487,
+      "nmse2": 0.004497775505180092
+    },
+    {
+      "s": 0,
+      "regime": "same_function",
+      "N": 128,
+      "method": "target_linear",
+      "single": 0.5729166666666666,
+      "both": 0.375,
+      "nmse1": 0.19873260033522486,
+      "nmse2": 0.21877068807833894
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "transport",
+      "single": 0.3854166666666667,
+      "both": 0.15104166666666666,
+      "nmse1": 0.33343678139165944,
+      "nmse2": 0.4257150192239484
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "source_pretrained_mlp",
+      "single": 0.453125,
+      "both": 0.2708333333333333,
+      "nmse1": 0.23242749673927543,
+      "nmse2": 0.23480279011431746
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "source_output_alignment",
+      "single": 0.4270833333333333,
+      "both": 0.2552083333333333,
+      "nmse1": 0.22930535341016167,
+      "nmse2": 0.23381608065225473
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "random_features",
+      "single": 0.640625,
+      "both": 0.4947916666666667,
+      "nmse1": 0.08709213585106644,
+      "nmse2": 0.07799615631354928
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "target_linear",
+      "single": 0.4322916666666667,
+      "both": 0.23958333333333334,
+      "nmse1": 0.3018176163491913,
+      "nmse2": 0.33556539225289544
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "transport",
+      "single": 0.3229166666666667,
+      "both": 0.11979166666666667,
+      "nmse1": 0.34950730946491126,
+      "nmse2": 0.4474032019243336
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "source_pretrained_mlp",
+      "single": 0.4635416666666667,
+      "both": 0.3489583333333333,
+      "nmse1": 0.1780240183616552,
+      "nmse2": 0.17712459421855903
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "source_output_alignment",
+      "single": 0.4270833333333333,
+      "both": 0.3229166666666667,
+      "nmse1": 0.25464154409452255,
+      "nmse2": 0.241504326861661
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "random_features",
+      "single": 0.6614583333333334,
+      "both": 0.484375,
+      "nmse1": 0.07180038803276674,
+      "nmse2": 0.07713714056999854
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "target_linear",
+      "single": 0.4114583333333333,
+      "both": 0.3020833333333333,
+      "nmse1": 0.3389645804299141,
+      "nmse2": 0.35418954137581155
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "transport",
+      "single": 0.3333333333333333,
+      "both": 0.11458333333333333,
+      "nmse1": 0.34341764692396815,
+      "nmse2": 0.43718815509206893
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "source_pretrained_mlp",
+      "single": 0.5677083333333334,
+      "both": 0.453125,
+      "nmse1": 0.08450606981633203,
+      "nmse2": 0.07793224057505825
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "source_output_alignment",
+      "single": 0.4583333333333333,
+      "both": 0.3333333333333333,
+      "nmse1": 0.1559222719607598,
+      "nmse2": 0.14972799776940154
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "random_features",
+      "single": 0.890625,
+      "both": 0.8177083333333334,
+      "nmse1": 0.021035892133129737,
+      "nmse2": 0.020775079883426563
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "target_linear",
+      "single": 0.40625,
+      "both": 0.2916666666666667,
+      "nmse1": 0.2645868111195538,
+      "nmse2": 0.2673944081477369
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "transport",
+      "single": 0.375,
+      "both": 0.13541666666666666,
+      "nmse1": 0.33881135787167205,
+      "nmse2": 0.43042326701029154
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "source_pretrained_mlp",
+      "single": 0.703125,
+      "both": 0.59375,
+      "nmse1": 0.05223613044860084,
+      "nmse2": 0.04540901335894476
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "source_output_alignment",
+      "single": 0.5729166666666666,
+      "both": 0.4375,
+      "nmse1": 0.12827498431548112,
+      "nmse2": 0.12226126361411552
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "random_features",
+      "single": 0.9427083333333334,
+      "both": 0.859375,
+      "nmse1": 0.006741683387737588,
+      "nmse2": 0.007366086733168266
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "target_linear",
+      "single": 0.4739583333333333,
+      "both": 0.3489583333333333,
+      "nmse1": 0.23086980554054665,
+      "nmse2": 0.22163250623829728
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "transport",
+      "single": 0.4114583333333333,
+      "both": 0.171875,
+      "nmse1": 0.3332986820422501,
+      "nmse2": 0.42517782217235295
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "source_pretrained_mlp",
+      "single": 0.75,
+      "both": 0.6770833333333334,
+      "nmse1": 0.03559811579763179,
+      "nmse2": 0.02637440642404928
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "source_output_alignment",
+      "single": 0.5989583333333334,
+      "both": 0.46875,
+      "nmse1": 0.10724909037178573,
+      "nmse2": 0.09762230598231819
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "random_features",
+      "single": 0.9635416666666666,
+      "both": 0.8958333333333334,
+      "nmse1": 0.004704656948390433,
+      "nmse2": 0.004905387017545549
+    },
+    {
+      "s": 0,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "target_linear",
+      "single": 0.484375,
+      "both": 0.3385416666666667,
+      "nmse1": 0.2099966415114673,
+      "nmse2": 0.20014043363072107
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 8,
+      "method": "transport",
+      "single": 0.4791666666666667,
+      "both": 0.20833333333333334,
+      "nmse1": 0.28457193384472584,
+      "nmse2": 0.4100772505186376
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 8,
+      "method": "source_pretrained_mlp",
+      "single": 0.4270833333333333,
+      "both": 0.2916666666666667,
+      "nmse1": 0.2971484586490536,
+      "nmse2": 0.26181793467958364
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 8,
+      "method": "source_output_alignment",
+      "single": 0.3958333333333333,
+      "both": 0.2708333333333333,
+      "nmse1": 0.28099708407695634,
+      "nmse2": 0.25562730470839695
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 8,
+      "method": "random_features",
+      "single": 0.5052083333333334,
+      "both": 0.34375,
+      "nmse1": 0.22525043118980104,
+      "nmse2": 0.18006434902926832
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 8,
+      "method": "target_linear",
+      "single": 0.328125,
+      "both": 0.22916666666666666,
+      "nmse1": 0.37965311969880344,
+      "nmse2": 0.3609865184048392
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 16,
+      "method": "transport",
+      "single": 0.46875,
+      "both": 0.19791666666666666,
+      "nmse1": 0.2845926295238228,
+      "nmse2": 0.4107049827486226
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 16,
+      "method": "source_pretrained_mlp",
+      "single": 0.7291666666666666,
+      "both": 0.578125,
+      "nmse1": 0.0723845694526419,
+      "nmse2": 0.07505818635393448
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 16,
+      "method": "source_output_alignment",
+      "single": 0.609375,
+      "both": 0.40625,
+      "nmse1": 0.1405267046441191,
+      "nmse2": 0.1441116795027533
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 16,
+      "method": "random_features",
+      "single": 0.75,
+      "both": 0.6197916666666666,
+      "nmse1": 0.04863142502644417,
+      "nmse2": 0.057534614736591355
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 16,
+      "method": "target_linear",
+      "single": 0.4791666666666667,
+      "both": 0.2760416666666667,
+      "nmse1": 0.202333082090665,
+      "nmse2": 0.20742217075716718
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 32,
+      "method": "transport",
+      "single": 0.46875,
+      "both": 0.19791666666666666,
+      "nmse1": 0.2846094048196565,
+      "nmse2": 0.41073892039148135
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 32,
+      "method": "source_pretrained_mlp",
+      "single": 0.7291666666666666,
+      "both": 0.5833333333333334,
+      "nmse1": 0.06172025164822323,
+      "nmse2": 0.05962115910958959
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 32,
+      "method": "source_output_alignment",
+      "single": 0.609375,
+      "both": 0.3958333333333333,
+      "nmse1": 0.13415615334134404,
+      "nmse2": 0.13314226520336434
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 32,
+      "method": "random_features",
+      "single": 0.8958333333333334,
+      "both": 0.7916666666666666,
+      "nmse1": 0.015471996810913647,
+      "nmse2": 0.02094105541438418
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 32,
+      "method": "target_linear",
+      "single": 0.5052083333333334,
+      "both": 0.3125,
+      "nmse1": 0.20292479882966102,
+      "nmse2": 0.1998897983639682
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 64,
+      "method": "transport",
+      "single": 0.46875,
+      "both": 0.19791666666666666,
+      "nmse1": 0.2846620787859378,
+      "nmse2": 0.410785904789799
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 64,
+      "method": "source_pretrained_mlp",
+      "single": 0.78125,
+      "both": 0.6510416666666666,
+      "nmse1": 0.047700568592098806,
+      "nmse2": 0.044416045527301246
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 64,
+      "method": "source_output_alignment",
+      "single": 0.6510416666666666,
+      "both": 0.4479166666666667,
+      "nmse1": 0.13140609641409737,
+      "nmse2": 0.12711818633839644
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 64,
+      "method": "random_features",
+      "single": 0.9322916666666666,
+      "both": 0.8697916666666666,
+      "nmse1": 0.01195508244242771,
+      "nmse2": 0.017093455571020197
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 64,
+      "method": "target_linear",
+      "single": 0.515625,
+      "both": 0.3125,
+      "nmse1": 0.209131051081248,
+      "nmse2": 0.2046455558330572
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 128,
+      "method": "transport",
+      "single": 0.46875,
+      "both": 0.19791666666666666,
+      "nmse1": 0.284685479452123,
+      "nmse2": 0.4108121115077637
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 128,
+      "method": "source_pretrained_mlp",
+      "single": 0.828125,
+      "both": 0.71875,
+      "nmse1": 0.0342367048893493,
+      "nmse2": 0.031288528399723646
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 128,
+      "method": "source_output_alignment",
+      "single": 0.671875,
+      "both": 0.4791666666666667,
+      "nmse1": 0.1147517436337117,
+      "nmse2": 0.10534240009197438
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 128,
+      "method": "random_features",
+      "single": 0.9322916666666666,
+      "both": 0.875,
+      "nmse1": 0.006391958275599451,
+      "nmse2": 0.0077701380713576795
+    },
+    {
+      "s": 1,
+      "regime": "same_function",
+      "N": 128,
+      "method": "target_linear",
+      "single": 0.5520833333333334,
+      "both": 0.3125,
+      "nmse1": 0.18610587269059636,
+      "nmse2": 0.1820016033201824
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "transport",
+      "single": 0.4010416666666667,
+      "both": 0.14583333333333334,
+      "nmse1": 0.29874875839988907,
+      "nmse2": 0.4242486940493562
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "source_pretrained_mlp",
+      "single": 0.5625,
+      "both": 0.390625,
+      "nmse1": 0.2698310009333262,
+      "nmse2": 0.2307983944507573
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "source_output_alignment",
+      "single": 0.4270833333333333,
+      "both": 0.234375,
+      "nmse1": 0.2838691200273275,
+      "nmse2": 0.2502641450397832
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "random_features",
+      "single": 0.5833333333333334,
+      "both": 0.40625,
+      "nmse1": 0.12484427087256751,
+      "nmse2": 0.11906765022364646
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "target_linear",
+      "single": 0.390625,
+      "both": 0.203125,
+      "nmse1": 0.2611296293856881,
+      "nmse2": 0.2442828658117769
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "transport",
+      "single": 0.4322916666666667,
+      "both": 0.16666666666666666,
+      "nmse1": 0.2862715361745441,
+      "nmse2": 0.41018789544479534
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "source_pretrained_mlp",
+      "single": 0.6354166666666666,
+      "both": 0.4895833333333333,
+      "nmse1": 0.09584585378025577,
+      "nmse2": 0.10121814349557139
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "source_output_alignment",
+      "single": 0.484375,
+      "both": 0.2760416666666667,
+      "nmse1": 0.17021914746130343,
+      "nmse2": 0.18539421070522982
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "random_features",
+      "single": 0.8072916666666666,
+      "both": 0.7239583333333334,
+      "nmse1": 0.05676751759520097,
+      "nmse2": 0.07083904186560719
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "target_linear",
+      "single": 0.4895833333333333,
+      "both": 0.2760416666666667,
+      "nmse1": 0.18075703929236586,
+      "nmse2": 0.2024162315129361
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "transport",
+      "single": 0.4375,
+      "both": 0.18229166666666666,
+      "nmse1": 0.28870394040941466,
+      "nmse2": 0.4157386361421226
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "source_pretrained_mlp",
+      "single": 0.6770833333333334,
+      "both": 0.5104166666666666,
+      "nmse1": 0.08066757477849766,
+      "nmse2": 0.07604747810178254
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "source_output_alignment",
+      "single": 0.4739583333333333,
+      "both": 0.25,
+      "nmse1": 0.16921768779229157,
+      "nmse2": 0.17961951367566822
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "random_features",
+      "single": 0.8333333333333334,
+      "both": 0.7239583333333334,
+      "nmse1": 0.024361309767069402,
+      "nmse2": 0.03349220772551073
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "target_linear",
+      "single": 0.4739583333333333,
+      "both": 0.2604166666666667,
+      "nmse1": 0.18555306254724682,
+      "nmse2": 0.20562415371790718
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "transport",
+      "single": 0.4375,
+      "both": 0.17708333333333334,
+      "nmse1": 0.2860453321151411,
+      "nmse2": 0.41202950660548543
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "source_pretrained_mlp",
+      "single": 0.71875,
+      "both": 0.5729166666666666,
+      "nmse1": 0.06521629732987273,
+      "nmse2": 0.05649320857909571
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "source_output_alignment",
+      "single": 0.46875,
+      "both": 0.2760416666666667,
+      "nmse1": 0.17247706121382467,
+      "nmse2": 0.1793255429310269
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "random_features",
+      "single": 0.8541666666666666,
+      "both": 0.7708333333333334,
+      "nmse1": 0.021996119615415966,
+      "nmse2": 0.03331698440162761
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "target_linear",
+      "single": 0.4739583333333333,
+      "both": 0.28125,
+      "nmse1": 0.19646653651984564,
+      "nmse2": 0.2136836960352199
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "transport",
+      "single": 0.4479166666666667,
+      "both": 0.17708333333333334,
+      "nmse1": 0.28590150620476995,
+      "nmse2": 0.40849225610436013
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "source_pretrained_mlp",
+      "single": 0.7916666666666666,
+      "both": 0.6770833333333334,
+      "nmse1": 0.0499955832573947,
+      "nmse2": 0.04072264224552645
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "source_output_alignment",
+      "single": 0.5729166666666666,
+      "both": 0.3854166666666667,
+      "nmse1": 0.1477654998429465,
+      "nmse2": 0.14008491042340845
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "random_features",
+      "single": 0.875,
+      "both": 0.8177083333333334,
+      "nmse1": 0.010005803992223226,
+      "nmse2": 0.013293589111365831
+    },
+    {
+      "s": 1,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "target_linear",
+      "single": 0.4427083333333333,
+      "both": 0.2604166666666667,
+      "nmse1": 0.17925433371026048,
+      "nmse2": 0.18858441125666284
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 8,
+      "method": "transport",
+      "single": 0.3697916666666667,
+      "both": 0.16666666666666666,
+      "nmse1": 0.31684640138860104,
+      "nmse2": 0.39164837856602386
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 8,
+      "method": "source_pretrained_mlp",
+      "single": 0.5052083333333334,
+      "both": 0.3072916666666667,
+      "nmse1": 0.15804586223487188,
+      "nmse2": 0.16326648923479614
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 8,
+      "method": "source_output_alignment",
+      "single": 0.4947916666666667,
+      "both": 0.3125,
+      "nmse1": 0.18249479579241906,
+      "nmse2": 0.18528952673816262
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 8,
+      "method": "random_features",
+      "single": 0.5416666666666666,
+      "both": 0.3541666666666667,
+      "nmse1": 0.18545919916441447,
+      "nmse2": 0.18859992754813065
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 8,
+      "method": "target_linear",
+      "single": 0.3697916666666667,
+      "both": 0.203125,
+      "nmse1": 0.33611186883390115,
+      "nmse2": 0.3289662138492782
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 16,
+      "method": "transport",
+      "single": 0.3854166666666667,
+      "both": 0.18229166666666666,
+      "nmse1": 0.3140271701267694,
+      "nmse2": 0.3925619230792663
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 16,
+      "method": "source_pretrained_mlp",
+      "single": 0.6927083333333334,
+      "both": 0.5208333333333334,
+      "nmse1": 0.10030837346293271,
+      "nmse2": 0.10936579729839574
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 16,
+      "method": "source_output_alignment",
+      "single": 0.6354166666666666,
+      "both": 0.3958333333333333,
+      "nmse1": 0.14942525631064058,
+      "nmse2": 0.1608663395649763
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 16,
+      "method": "random_features",
+      "single": 0.6875,
+      "both": 0.5520833333333334,
+      "nmse1": 0.1271182380821776,
+      "nmse2": 0.11157844557768426
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 16,
+      "method": "target_linear",
+      "single": 0.359375,
+      "both": 0.20833333333333334,
+      "nmse1": 0.3227030503574638,
+      "nmse2": 0.3248164142266647
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 32,
+      "method": "transport",
+      "single": 0.3854166666666667,
+      "both": 0.18229166666666666,
+      "nmse1": 0.31409769560920925,
+      "nmse2": 0.3926511764103128
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 32,
+      "method": "source_pretrained_mlp",
+      "single": 0.7395833333333334,
+      "both": 0.5625,
+      "nmse1": 0.05223723568388669,
+      "nmse2": 0.06298974587488815
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 32,
+      "method": "source_output_alignment",
+      "single": 0.6927083333333334,
+      "both": 0.484375,
+      "nmse1": 0.10354629226051998,
+      "nmse2": 0.12098262679908944
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 32,
+      "method": "random_features",
+      "single": 0.8697916666666666,
+      "both": 0.7552083333333334,
+      "nmse1": 0.027530590102677912,
+      "nmse2": 0.026766813743307586
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 32,
+      "method": "target_linear",
+      "single": 0.46875,
+      "both": 0.2708333333333333,
+      "nmse1": 0.25238181808560306,
+      "nmse2": 0.25882198220556885
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 64,
+      "method": "transport",
+      "single": 0.3854166666666667,
+      "both": 0.18229166666666666,
+      "nmse1": 0.31409162896305154,
+      "nmse2": 0.39265845228469964
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 64,
+      "method": "source_pretrained_mlp",
+      "single": 0.8020833333333334,
+      "both": 0.6875,
+      "nmse1": 0.024376061844184733,
+      "nmse2": 0.030810786440185877
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 64,
+      "method": "source_output_alignment",
+      "single": 0.6927083333333334,
+      "both": 0.5052083333333334,
+      "nmse1": 0.09462803971188127,
+      "nmse2": 0.1124422350608048
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 64,
+      "method": "random_features",
+      "single": 0.9375,
+      "both": 0.8645833333333334,
+      "nmse1": 0.010018288443072872,
+      "nmse2": 0.01102501083791328
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 64,
+      "method": "target_linear",
+      "single": 0.4635416666666667,
+      "both": 0.265625,
+      "nmse1": 0.24079505140663263,
+      "nmse2": 0.2483718436950103
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 128,
+      "method": "transport",
+      "single": 0.3854166666666667,
+      "both": 0.18229166666666666,
+      "nmse1": 0.3140881195300583,
+      "nmse2": 0.39265860348974313
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 128,
+      "method": "source_pretrained_mlp",
+      "single": 0.875,
+      "both": 0.78125,
+      "nmse1": 0.013139861186605088,
+      "nmse2": 0.01827646479498498
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 128,
+      "method": "source_output_alignment",
+      "single": 0.7395833333333334,
+      "both": 0.578125,
+      "nmse1": 0.07654815019033598,
+      "nmse2": 0.08906658267942612
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 128,
+      "method": "random_features",
+      "single": 0.9375,
+      "both": 0.8385416666666666,
+      "nmse1": 0.007526775476416304,
+      "nmse2": 0.008248129786828816
+    },
+    {
+      "s": 2,
+      "regime": "same_function",
+      "N": 128,
+      "method": "target_linear",
+      "single": 0.5104166666666666,
+      "both": 0.3177083333333333,
+      "nmse1": 0.23532475274250858,
+      "nmse2": 0.24106135281396995
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "transport",
+      "single": 0.3385416666666667,
+      "both": 0.17708333333333334,
+      "nmse1": 0.35278163404859153,
+      "nmse2": 0.4202890770787678
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "source_pretrained_mlp",
+      "single": 0.6354166666666666,
+      "both": 0.4739583333333333,
+      "nmse1": 0.11019464091052251,
+      "nmse2": 0.11450604499687433
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "source_output_alignment",
+      "single": 0.5885416666666666,
+      "both": 0.4635416666666667,
+      "nmse1": 0.14848081829579263,
+      "nmse2": 0.1520049095549325
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "random_features",
+      "single": 0.6875,
+      "both": 0.53125,
+      "nmse1": 0.13356893414002874,
+      "nmse2": 0.14094278035988045
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "target_linear",
+      "single": 0.4427083333333333,
+      "both": 0.25,
+      "nmse1": 0.2756845895654788,
+      "nmse2": 0.2819263870876361
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "transport",
+      "single": 0.40625,
+      "both": 0.19270833333333334,
+      "nmse1": 0.32341115956209554,
+      "nmse2": 0.4031284920619936
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "source_pretrained_mlp",
+      "single": 0.6979166666666666,
+      "both": 0.5364583333333334,
+      "nmse1": 0.0764868980566804,
+      "nmse2": 0.07987969183496282
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "source_output_alignment",
+      "single": 0.6614583333333334,
+      "both": 0.5104166666666666,
+      "nmse1": 0.11536713726125061,
+      "nmse2": 0.11884234869714327
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "random_features",
+      "single": 0.734375,
+      "both": 0.6145833333333334,
+      "nmse1": 0.08208550590392542,
+      "nmse2": 0.07664128022701579
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "target_linear",
+      "single": 0.4322916666666667,
+      "both": 0.28125,
+      "nmse1": 0.24654917607744306,
+      "nmse2": 0.260662067895358
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "transport",
+      "single": 0.4114583333333333,
+      "both": 0.19270833333333334,
+      "nmse1": 0.3239954426977603,
+      "nmse2": 0.40463291550464986
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "source_pretrained_mlp",
+      "single": 0.7916666666666666,
+      "both": 0.6458333333333334,
+      "nmse1": 0.0445209883123038,
+      "nmse2": 0.04736489934199297
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "source_output_alignment",
+      "single": 0.703125,
+      "both": 0.5677083333333334,
+      "nmse1": 0.095552072627913,
+      "nmse2": 0.10557621097075835
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "random_features",
+      "single": 0.90625,
+      "both": 0.8125,
+      "nmse1": 0.01968464416514202,
+      "nmse2": 0.022862819756736374
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "target_linear",
+      "single": 0.421875,
+      "both": 0.265625,
+      "nmse1": 0.23163520891558012,
+      "nmse2": 0.24088055658842739
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "transport",
+      "single": 0.421875,
+      "both": 0.18229166666666666,
+      "nmse1": 0.32651808568339785,
+      "nmse2": 0.40924699797736697
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "source_pretrained_mlp",
+      "single": 0.8125,
+      "both": 0.6770833333333334,
+      "nmse1": 0.024609858200563613,
+      "nmse2": 0.027599286564153183
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "source_output_alignment",
+      "single": 0.75,
+      "both": 0.59375,
+      "nmse1": 0.08748167187162424,
+      "nmse2": 0.09998849207403403
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "random_features",
+      "single": 0.9270833333333334,
+      "both": 0.8541666666666666,
+      "nmse1": 0.010798909162166309,
+      "nmse2": 0.014042226026837194
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "target_linear",
+      "single": 0.40625,
+      "both": 0.25,
+      "nmse1": 0.2255421471121864,
+      "nmse2": 0.23599522798969982
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "transport",
+      "single": 0.4114583333333333,
+      "both": 0.18229166666666666,
+      "nmse1": 0.3268853552119479,
+      "nmse2": 0.4062531274638949
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "source_pretrained_mlp",
+      "single": 0.8854166666666666,
+      "both": 0.7864583333333334,
+      "nmse1": 0.014056774305677458,
+      "nmse2": 0.016690817222090405
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "source_output_alignment",
+      "single": 0.734375,
+      "both": 0.5989583333333334,
+      "nmse1": 0.0716204735498642,
+      "nmse2": 0.0828370020280771
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "random_features",
+      "single": 0.9479166666666666,
+      "both": 0.8802083333333334,
+      "nmse1": 0.007797566800987486,
+      "nmse2": 0.010720910686145346
+    },
+    {
+      "s": 2,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "target_linear",
+      "single": 0.453125,
+      "both": 0.2708333333333333,
+      "nmse1": 0.21650763022983918,
+      "nmse2": 0.2291693496625955
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 8,
+      "method": "transport",
+      "single": 0.453125,
+      "both": 0.19270833333333334,
+      "nmse1": 0.3334952478201547,
+      "nmse2": 0.5026872593873069
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 8,
+      "method": "source_pretrained_mlp",
+      "single": 0.5625,
+      "both": 0.4166666666666667,
+      "nmse1": 0.48013764705600837,
+      "nmse2": 0.5167108130194872
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 8,
+      "method": "source_output_alignment",
+      "single": 0.5677083333333334,
+      "both": 0.34375,
+      "nmse1": 0.47012176936897015,
+      "nmse2": 0.5290799114403278
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 8,
+      "method": "random_features",
+      "single": 0.5572916666666666,
+      "both": 0.4114583333333333,
+      "nmse1": 0.31011785310996975,
+      "nmse2": 0.32900657103281467
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 8,
+      "method": "target_linear",
+      "single": 0.515625,
+      "both": 0.3541666666666667,
+      "nmse1": 0.7488341248214925,
+      "nmse2": 0.7814313174781331
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 16,
+      "method": "transport",
+      "single": 0.4479166666666667,
+      "both": 0.1875,
+      "nmse1": 0.332987625435425,
+      "nmse2": 0.5024222324684252
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 16,
+      "method": "source_pretrained_mlp",
+      "single": 0.703125,
+      "both": 0.53125,
+      "nmse1": 0.16465652193292668,
+      "nmse2": 0.2078342402577399
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 16,
+      "method": "source_output_alignment",
+      "single": 0.5833333333333334,
+      "both": 0.4114583333333333,
+      "nmse1": 0.23260924481086898,
+      "nmse2": 0.2745641544149967
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 16,
+      "method": "random_features",
+      "single": 0.7083333333333334,
+      "both": 0.5364583333333334,
+      "nmse1": 0.17601945126153506,
+      "nmse2": 0.2159911090214616
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 16,
+      "method": "target_linear",
+      "single": 0.4895833333333333,
+      "both": 0.3072916666666667,
+      "nmse1": 0.27681218140947883,
+      "nmse2": 0.32039788527573476
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 32,
+      "method": "transport",
+      "single": 0.4427083333333333,
+      "both": 0.1875,
+      "nmse1": 0.3329999946529664,
+      "nmse2": 0.5026009076753486
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 32,
+      "method": "source_pretrained_mlp",
+      "single": 0.7760416666666666,
+      "both": 0.6354166666666666,
+      "nmse1": 0.061615687263996084,
+      "nmse2": 0.07412524974884686
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 32,
+      "method": "source_output_alignment",
+      "single": 0.6302083333333334,
+      "both": 0.4583333333333333,
+      "nmse1": 0.14071708604400618,
+      "nmse2": 0.16372683130582683
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 32,
+      "method": "random_features",
+      "single": 0.8802083333333334,
+      "both": 0.8177083333333334,
+      "nmse1": 0.02394745116204361,
+      "nmse2": 0.02990919309054141
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 32,
+      "method": "target_linear",
+      "single": 0.5729166666666666,
+      "both": 0.3385416666666667,
+      "nmse1": 0.218580226206197,
+      "nmse2": 0.2602335212620783
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 64,
+      "method": "transport",
+      "single": 0.4427083333333333,
+      "both": 0.1875,
+      "nmse1": 0.3330444576876017,
+      "nmse2": 0.5026921465208174
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 64,
+      "method": "source_pretrained_mlp",
+      "single": 0.8333333333333334,
+      "both": 0.7135416666666666,
+      "nmse1": 0.03436624195409409,
+      "nmse2": 0.03657370539955345
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 64,
+      "method": "source_output_alignment",
+      "single": 0.6979166666666666,
+      "both": 0.5260416666666666,
+      "nmse1": 0.11068992560790422,
+      "nmse2": 0.11873368525199993
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 64,
+      "method": "random_features",
+      "single": 0.9375,
+      "both": 0.875,
+      "nmse1": 0.006272058622588771,
+      "nmse2": 0.008085203692623876
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 64,
+      "method": "target_linear",
+      "single": 0.578125,
+      "both": 0.328125,
+      "nmse1": 0.20212755499461568,
+      "nmse2": 0.22306347391921974
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 128,
+      "method": "transport",
+      "single": 0.4427083333333333,
+      "both": 0.1875,
+      "nmse1": 0.3330572180672956,
+      "nmse2": 0.5027214789390758
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 128,
+      "method": "source_pretrained_mlp",
+      "single": 0.8802083333333334,
+      "both": 0.7395833333333334,
+      "nmse1": 0.024699979777982398,
+      "nmse2": 0.025423039543810796
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 128,
+      "method": "source_output_alignment",
+      "single": 0.7083333333333334,
+      "both": 0.5520833333333334,
+      "nmse1": 0.10406284812212899,
+      "nmse2": 0.10821509877003622
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 128,
+      "method": "random_features",
+      "single": 0.9427083333333334,
+      "both": 0.90625,
+      "nmse1": 0.003564790476420223,
+      "nmse2": 0.003915909014265129
+    },
+    {
+      "s": 3,
+      "regime": "same_function",
+      "N": 128,
+      "method": "target_linear",
+      "single": 0.5833333333333334,
+      "both": 0.34375,
+      "nmse1": 0.19092691117528096,
+      "nmse2": 0.21299494478143438
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "transport",
+      "single": 0.3802083333333333,
+      "both": 0.13020833333333334,
+      "nmse1": 0.3784105910550009,
+      "nmse2": 0.5532925898391358
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "source_pretrained_mlp",
+      "single": 0.4010416666666667,
+      "both": 0.23958333333333334,
+      "nmse1": 0.46848102309477097,
+      "nmse2": 0.5223058861225874
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "source_output_alignment",
+      "single": 0.4895833333333333,
+      "both": 0.3229166666666667,
+      "nmse1": 0.493996200830526,
+      "nmse2": 0.5377360623755212
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "random_features",
+      "single": 0.4583333333333333,
+      "both": 0.2708333333333333,
+      "nmse1": 0.40206595269510026,
+      "nmse2": 0.3714467825302282
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "target_linear",
+      "single": 0.3645833333333333,
+      "both": 0.21354166666666666,
+      "nmse1": 0.6719928683698568,
+      "nmse2": 0.7332328035394758
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "transport",
+      "single": 0.3958333333333333,
+      "both": 0.11979166666666667,
+      "nmse1": 0.3677640719306845,
+      "nmse2": 0.5301367912795057
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "source_pretrained_mlp",
+      "single": 0.4322916666666667,
+      "both": 0.22395833333333334,
+      "nmse1": 0.22446361356549835,
+      "nmse2": 0.2555212301106066
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "source_output_alignment",
+      "single": 0.4479166666666667,
+      "both": 0.2604166666666667,
+      "nmse1": 0.2645390383481426,
+      "nmse2": 0.2945958558534946
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "random_features",
+      "single": 0.5729166666666666,
+      "both": 0.4166666666666667,
+      "nmse1": 0.17630647830678056,
+      "nmse2": 0.19723077976717115
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "target_linear",
+      "single": 0.4010416666666667,
+      "both": 0.24479166666666666,
+      "nmse1": 0.2782135355065037,
+      "nmse2": 0.30811288400510894
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "transport",
+      "single": 0.3854166666666667,
+      "both": 0.125,
+      "nmse1": 0.35890940572431723,
+      "nmse2": 0.5243593158226739
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "source_pretrained_mlp",
+      "single": 0.65625,
+      "both": 0.5,
+      "nmse1": 0.08614165691300997,
+      "nmse2": 0.08899398682847307
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "source_output_alignment",
+      "single": 0.5052083333333334,
+      "both": 0.3489583333333333,
+      "nmse1": 0.15475949466832817,
+      "nmse2": 0.16246745111137467
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "random_features",
+      "single": 0.875,
+      "both": 0.7864583333333334,
+      "nmse1": 0.027281331387248867,
+      "nmse2": 0.026199553302237083
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "target_linear",
+      "single": 0.453125,
+      "both": 0.28125,
+      "nmse1": 0.21810092345117243,
+      "nmse2": 0.24363504267556274
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "transport",
+      "single": 0.3958333333333333,
+      "both": 0.16145833333333334,
+      "nmse1": 0.3549228066227004,
+      "nmse2": 0.5236879614601895
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "source_pretrained_mlp",
+      "single": 0.765625,
+      "both": 0.640625,
+      "nmse1": 0.05192272490682792,
+      "nmse2": 0.047901779522530524
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "source_output_alignment",
+      "single": 0.5729166666666666,
+      "both": 0.375,
+      "nmse1": 0.13010568827866656,
+      "nmse2": 0.1246829870441927
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "random_features",
+      "single": 0.9375,
+      "both": 0.890625,
+      "nmse1": 0.006793807515401012,
+      "nmse2": 0.007591800690706165
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "target_linear",
+      "single": 0.4739583333333333,
+      "both": 0.296875,
+      "nmse1": 0.20855020185647644,
+      "nmse2": 0.21865557333505692
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "transport",
+      "single": 0.4010416666666667,
+      "both": 0.16145833333333334,
+      "nmse1": 0.35471926402075005,
+      "nmse2": 0.5229227203119632
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "source_pretrained_mlp",
+      "single": 0.8072916666666666,
+      "both": 0.671875,
+      "nmse1": 0.04103283443538554,
+      "nmse2": 0.03599903781298713
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "source_output_alignment",
+      "single": 0.5520833333333334,
+      "both": 0.34375,
+      "nmse1": 0.12587560482449536,
+      "nmse2": 0.11430949984235544
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "random_features",
+      "single": 0.9479166666666666,
+      "both": 0.9010416666666666,
+      "nmse1": 0.003602046900051945,
+      "nmse2": 0.003946873318256209
+    },
+    {
+      "s": 3,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "target_linear",
+      "single": 0.4739583333333333,
+      "both": 0.265625,
+      "nmse1": 0.196113279306634,
+      "nmse2": 0.20575127319279432
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 8,
+      "method": "transport",
+      "single": 0.5416666666666666,
+      "both": 0.265625,
+      "nmse1": 0.30091852318972484,
+      "nmse2": 0.4133937319184704
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 8,
+      "method": "source_pretrained_mlp",
+      "single": 0.6145833333333334,
+      "both": 0.4739583333333333,
+      "nmse1": 0.24633093150401705,
+      "nmse2": 0.1988638407429456
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 8,
+      "method": "source_output_alignment",
+      "single": 0.4322916666666667,
+      "both": 0.3072916666666667,
+      "nmse1": 0.3889391985588522,
+      "nmse2": 0.3265361034691289
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 8,
+      "method": "random_features",
+      "single": 0.3802083333333333,
+      "both": 0.22916666666666666,
+      "nmse1": 0.2351156101180843,
+      "nmse2": 0.1966832541338568
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 8,
+      "method": "target_linear",
+      "single": 0.4583333333333333,
+      "both": 0.328125,
+      "nmse1": 0.6386391181053613,
+      "nmse2": 0.5051111261418999
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 16,
+      "method": "transport",
+      "single": 0.5416666666666666,
+      "both": 0.2604166666666667,
+      "nmse1": 0.29996701099786477,
+      "nmse2": 0.41454570951952385
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 16,
+      "method": "source_pretrained_mlp",
+      "single": 0.7083333333333334,
+      "both": 0.5885416666666666,
+      "nmse1": 0.1310988197874119,
+      "nmse2": 0.09764928452471905
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 16,
+      "method": "source_output_alignment",
+      "single": 0.6302083333333334,
+      "both": 0.4583333333333333,
+      "nmse1": 0.18453760148008705,
+      "nmse2": 0.1525749026334611
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 16,
+      "method": "random_features",
+      "single": 0.71875,
+      "both": 0.5572916666666666,
+      "nmse1": 0.08054480412438517,
+      "nmse2": 0.06078347864071916
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 16,
+      "method": "target_linear",
+      "single": 0.4947916666666667,
+      "both": 0.328125,
+      "nmse1": 0.23062859830646906,
+      "nmse2": 0.19989282184782348
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 32,
+      "method": "transport",
+      "single": 0.5416666666666666,
+      "both": 0.2604166666666667,
+      "nmse1": 0.29995924968435006,
+      "nmse2": 0.414646425344636
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 32,
+      "method": "source_pretrained_mlp",
+      "single": 0.78125,
+      "both": 0.6145833333333334,
+      "nmse1": 0.07884922989892992,
+      "nmse2": 0.05700214945234583
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 32,
+      "method": "source_output_alignment",
+      "single": 0.6510416666666666,
+      "both": 0.4479166666666667,
+      "nmse1": 0.1652850048095378,
+      "nmse2": 0.1384810958362308
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 32,
+      "method": "random_features",
+      "single": 0.8385416666666666,
+      "both": 0.7447916666666666,
+      "nmse1": 0.024725211491733633,
+      "nmse2": 0.018976199071286958
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 32,
+      "method": "target_linear",
+      "single": 0.5677083333333334,
+      "both": 0.3385416666666667,
+      "nmse1": 0.2237799052389742,
+      "nmse2": 0.20240887791469403
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 64,
+      "method": "transport",
+      "single": 0.5416666666666666,
+      "both": 0.2604166666666667,
+      "nmse1": 0.29996082142184427,
+      "nmse2": 0.4146851355200103
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 64,
+      "method": "source_pretrained_mlp",
+      "single": 0.8072916666666666,
+      "both": 0.6979166666666666,
+      "nmse1": 0.052287923945285336,
+      "nmse2": 0.03625869581762073
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 64,
+      "method": "source_output_alignment",
+      "single": 0.6875,
+      "both": 0.5,
+      "nmse1": 0.1410675671655012,
+      "nmse2": 0.11549276958820237
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 64,
+      "method": "random_features",
+      "single": 0.8489583333333334,
+      "both": 0.78125,
+      "nmse1": 0.0186743064228173,
+      "nmse2": 0.010817721422155108
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 64,
+      "method": "target_linear",
+      "single": 0.546875,
+      "both": 0.328125,
+      "nmse1": 0.20794110873959615,
+      "nmse2": 0.19162268512423195
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 128,
+      "method": "transport",
+      "single": 0.5416666666666666,
+      "both": 0.2604166666666667,
+      "nmse1": 0.29998297739688834,
+      "nmse2": 0.41471420260695757
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 128,
+      "method": "source_pretrained_mlp",
+      "single": 0.84375,
+      "both": 0.75,
+      "nmse1": 0.028342887691076016,
+      "nmse2": 0.021801379422200527
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 128,
+      "method": "source_output_alignment",
+      "single": 0.7135416666666666,
+      "both": 0.53125,
+      "nmse1": 0.11352640927227071,
+      "nmse2": 0.09358232702772393
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 128,
+      "method": "random_features",
+      "single": 0.875,
+      "both": 0.8072916666666666,
+      "nmse1": 0.006691587754468316,
+      "nmse2": 0.004833950525641825
+    },
+    {
+      "s": 4,
+      "regime": "same_function",
+      "N": 128,
+      "method": "target_linear",
+      "single": 0.5677083333333334,
+      "both": 0.3333333333333333,
+      "nmse1": 0.2070812649743912,
+      "nmse2": 0.19214109620569195
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "transport",
+      "single": 0.4114583333333333,
+      "both": 0.21875,
+      "nmse1": 0.3282031955599194,
+      "nmse2": 0.40758563945021453
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "source_pretrained_mlp",
+      "single": 0.4375,
+      "both": 0.296875,
+      "nmse1": 0.3301403276099447,
+      "nmse2": 0.2706600008065962
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "source_output_alignment",
+      "single": 0.2708333333333333,
+      "both": 0.16145833333333334,
+      "nmse1": 0.4836335318899117,
+      "nmse2": 0.40652468638333694
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "random_features",
+      "single": 0.578125,
+      "both": 0.4479166666666667,
+      "nmse1": 0.19856739821761113,
+      "nmse2": 0.15434684567626883
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 8,
+      "method": "target_linear",
+      "single": 0.19791666666666666,
+      "both": 0.11979166666666667,
+      "nmse1": 0.669630689598337,
+      "nmse2": 0.5395255505221024
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "transport",
+      "single": 0.390625,
+      "both": 0.1875,
+      "nmse1": 0.3105087502123128,
+      "nmse2": 0.3897018034831092
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "source_pretrained_mlp",
+      "single": 0.6666666666666666,
+      "both": 0.5104166666666666,
+      "nmse1": 0.11456374168767272,
+      "nmse2": 0.10724438652585751
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "source_output_alignment",
+      "single": 0.46875,
+      "both": 0.3125,
+      "nmse1": 0.19551137734342197,
+      "nmse2": 0.16950456474769635
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "random_features",
+      "single": 0.765625,
+      "both": 0.65625,
+      "nmse1": 0.1000942306879881,
+      "nmse2": 0.0754059211620868
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 16,
+      "method": "target_linear",
+      "single": 0.390625,
+      "both": 0.234375,
+      "nmse1": 0.22692866240673182,
+      "nmse2": 0.196882572906719
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "transport",
+      "single": 0.40625,
+      "both": 0.1875,
+      "nmse1": 0.30677722128748863,
+      "nmse2": 0.3869477687919885
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "source_pretrained_mlp",
+      "single": 0.7239583333333334,
+      "both": 0.609375,
+      "nmse1": 0.07050750139195125,
+      "nmse2": 0.06044376077430207
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "source_output_alignment",
+      "single": 0.515625,
+      "both": 0.3541666666666667,
+      "nmse1": 0.1660758320835437,
+      "nmse2": 0.14902053298154383
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "random_features",
+      "single": 0.8802083333333334,
+      "both": 0.8020833333333334,
+      "nmse1": 0.0303696133185962,
+      "nmse2": 0.020403617232753267
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 32,
+      "method": "target_linear",
+      "single": 0.4479166666666667,
+      "both": 0.265625,
+      "nmse1": 0.2161013210416953,
+      "nmse2": 0.19835046805344356
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "transport",
+      "single": 0.4427083333333333,
+      "both": 0.20833333333333334,
+      "nmse1": 0.3047992550727183,
+      "nmse2": 0.38954259476099745
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "source_pretrained_mlp",
+      "single": 0.8177083333333334,
+      "both": 0.7291666666666666,
+      "nmse1": 0.041343142787402296,
+      "nmse2": 0.03568903538019557
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "source_output_alignment",
+      "single": 0.6041666666666666,
+      "both": 0.4166666666666667,
+      "nmse1": 0.12472175089861533,
+      "nmse2": 0.11168719500820184
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "random_features",
+      "single": 0.9114583333333334,
+      "both": 0.8385416666666666,
+      "nmse1": 0.01802035271304995,
+      "nmse2": 0.00936146926283835
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 64,
+      "method": "target_linear",
+      "single": 0.4479166666666667,
+      "both": 0.25,
+      "nmse1": 0.18352463181231726,
+      "nmse2": 0.1701936893705575
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "transport",
+      "single": 0.4427083333333333,
+      "both": 0.19270833333333334,
+      "nmse1": 0.3056404099741451,
+      "nmse2": 0.3931127999719899
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "source_pretrained_mlp",
+      "single": 0.8541666666666666,
+      "both": 0.7604166666666666,
+      "nmse1": 0.028931980060873535,
+      "nmse2": 0.025105198510733416
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "source_output_alignment",
+      "single": 0.6614583333333334,
+      "both": 0.484375,
+      "nmse1": 0.1018364295313544,
+      "nmse2": 0.08982265702540412
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "random_features",
+      "single": 0.9322916666666666,
+      "both": 0.8645833333333334,
+      "nmse1": 0.007921212801641205,
+      "nmse2": 0.005344160613929498
+    },
+    {
+      "s": 4,
+      "regime": "changed_function",
+      "N": 128,
+      "method": "target_linear",
+      "single": 0.4947916666666667,
+      "both": 0.28125,
+      "nmse1": 0.19040303111571152,
+      "nmse2": 0.17340093685847774
+    }
+  ]
+}
