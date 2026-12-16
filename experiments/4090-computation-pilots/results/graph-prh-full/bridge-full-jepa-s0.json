@@ -1,0 +1,63 @@
+{
+ "objective": "jepa",
+ "native": [
+  {
+   "0": {
+    "node": 1.0,
+    "exact": 1.0
+   },
+   "1": {
+    "node": 0.996337890625,
+    "exact": 0.9453125
+   },
+   "2": {
+    "node": 1.0,
+    "exact": 1.0
+   },
+   "3": {
+    "node": 0.982177734375,
+    "exact": 0.73828125
+   }
+  },
+  {
+   "0": {
+    "node": 1.0,
+    "exact": 1.0
+   },
+   "1": {
+    "node": 0.316162109375,
+    "exact": 0.0
+   },
+   "2": {
+    "node": 1.0,
+    "exact": 1.0
+   },
+   "3": {
+    "node": 0.2978515625,
+    "exact": 0.0
+   }
+  }
+ ],
+ "qualified": false,
+ "settings": {
+  "run": "runs/graph-prh-full",
+  "objectives": [
+   "direct",
+   "rollout",
+   "jepa"
+  ],
+  "seed": 0,
+  "device": "cuda",
+  "pool": 64,
+  "bridge_steps": 2000,
+  "bridge_lr": 0.003,
+  "b1_sequences": 4,
+  "test": 256,
+  "sequences": 8,
+  "chain": 8,
+  "qualify": 0.95,
+  "n": 16,
+  "degree": 3
+ },
+ "folds": {}
+}
