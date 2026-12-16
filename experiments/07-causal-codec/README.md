@@ -321,3 +321,8 @@ Reading:
 - **The absolute level is below ordinary learning.** A full block trained from scratch on the same evidence and steps beats every frozen-code executor, at roughly 1,000× the per-network bits.
 - **Pretraining helps as conventional transfer.** Fine-tuning the pretrained executor beats scratch: AUC exact 0.37 vs 0.30, and exact ≥0.5 reached by 0.70 vs 0.36 of networks at 128 graphs. That is a pretraining benefit through ordinary fine-tuning, not through compact codes.
 - **Interpretation, conditional on the failed Reconstruction gate:** this is evidence against this combination of FiLM codes, census executor and code-only acquisition. It does not show that computational population learning fails. The positive exact-AUC trend is worth repeating with a qualified reconstruction target.
+
+
+## F. Interim multi-seed factorial and adaptive-context research record
+
+See [reported multi-seed factorial](factorial-reported-2026-12-16.md) for the researcher-supplied interim table, missing cells, and matched-compute caveats. See [reported adaptive-context research record](../08-observability-reproduction/reported-adaptive-context-2026-12-16.md) for the synthetic experiments and proposed next benchmark. These notes are not independently reproduced raw artifacts.
