@@ -1,0 +1,4 @@
+# Learned causal gate
+
+Executed CPU PyTorch 2.10.0, three seeds, 80 independently trained MLP donors per seed, 60 train and 20 held out. Supervised binary mechanism identification: output 40/60, output plus pooled hidden-state energy 33/60, input perturbation plus output and hidden response 60/60. Output-only active probe also 60/60. No internal-state advantage; perturbation is at input, not hidden state. No JEPA, no execution transfer, no matched parameter or evidence budget. Ordinary outputs may leak rule via approximation error. Composition.py and causal_gate.py independently rerun and reproduce committed numeric results exactly. Next: hidden-state interventions on recurrent donors, matched active behavioral probes, held-out architectures, latent prediction versus supervised trace encoder.
+

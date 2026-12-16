@@ -1,0 +1,23 @@
+[
+  {
+    "seed": 0,
+    "natural_identification": 0.494873046875,
+    "intervention_identification": 1,
+    "natural_execution_mse": 0.5486421938858788,
+    "intervention_execution_mse": 0
+  },
+  {
+    "seed": 1,
+    "natural_identification": 0.5009765625,
+    "intervention_identification": 1,
+    "natural_execution_mse": 0.5406498502700068,
+    "intervention_execution_mse": 0
+  },
+  {
+    "seed": 2,
+    "natural_identification": 0.4951171875,
+    "intervention_identification": 1,
+    "natural_execution_mse": 0.5463364693468473,
+    "intervention_execution_mse": 0
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "seed": 0,
+    "single": 0.00023495921050198376,
+    "polynomial_single": 0.0001128697840613313,
+    "composition": 0.00023793723084963858,
+    "polynomial_composition": 0.00015993112174328417,
+    "wrong_code": 0.11010587960481644
+  },
+  {
+    "seed": 1,
+    "single": 0.00021734059555456042,
+    "polynomial_single": 0.0001881439093267545,
+    "composition": 0.00031081822817213833,
+    "polynomial_composition": 0.00038668818888254464,
+    "wrong_code": 0.21127849817276
+  },
+  {
+    "seed": 2,
+    "single": 0.00120731967035681,
+    "polynomial_single": 0.0003011302906088531,
+    "composition": 0.0023429810535162687,
+    "polynomial_composition": 0.0004176273650955409,
+    "wrong_code": 0.06369104236364365
+  }
+]
