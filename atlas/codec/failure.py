@@ -1,0 +1,295 @@
+"""Why does an approximate reconstruction keep ~99% of decisions but lose exact execution?
+
+Separates three failure modes for a reconstructed census block (a codec reconstruction saved by
+`codec.py run --save`, or a GPTQ reconstruction as the reference point) against its teacher, on the
+eval16 graphs, in the teacher's own (raw or aligned) coordinates:
+
+  structure    per-loop autonomous agreement; final-loop errors per execution; the exact-execution rate
+               errors would give if independent (mean over executions of p^n) next to the observed one.
+  forced       teacher forcing: the reconstruction runs one loop from the teacher's state at every loop.
+               Local accuracy (forced) against compounding (autonomous).
+  precision    oracle threshold correction: while running autonomously, every threshold bit of a and b
+               whose reconstructed pre-activation lies within tau x (median |pre-activation|) is replaced
+               by the bit the teacher's weights give on the same state. Sweeping tau gives the bits of
+               side information needed for exact execution (log2 of choosing the corrected positions).
+               tau = inf replaces every bit: if that does not recover execution, the error is not in
+               the discrete decisions but in the continuous path (gates, min-plus, MLP).
+  propagation  the teacher's own sensitivity: one threshold bit flipped at loop l (a random bit, and
+               the bit nearest its threshold), share of executions whose final outputs change.
+  causal       intervention fidelity (trained and held-out edit families), plain and under the tau=inf
+               oracle: does correcting the decisions also restore the response to interventions?
+
+    python -m atlas.codec.failure --pt runs/codec/codec-WFC-aligned-algo-K64-s0.pt --evidence 128
+    python -m atlas.codec.failure --gptq 4 --split algo --cond raw
+"""
+import argparse
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from atlas.codec import frontier as Fr
+from atlas.census.simulator import gelu, lin, norm
+
+OUT = Path("runs/codec")
+TAUS = (0.0, 0.001, 0.01, 0.1, 1.0, math.inf)
+
+
+def loop(b, z, m, bt=None, tau=0.0, flip=None):
+    """census_loop (forward only). bt, tau: replace bits with |pre-activation| < tau by the teacher's.
+    flip: (rows, which, c, i, j) single bits to invert. Returns the state and corrections per row."""
+    t = norm(z)
+    xa, xc = lin(t, b["a"], b["ba"]), lin(t, b["b"], b["bb"])
+    h = b["th_t"].shape[0]
+    A, C = (xa[:, :h] > 0).float(), (xc[:, :h] > 0).float()
+    fixed = torch.zeros(len(z), device=z.device)
+    if bt is not None and tau > 0:
+        TA = (lin(t, bt["a"], bt["ba"])[:, :h] > 0).float()
+        TC = (lin(t, bt["b"], bt["bb"])[:, :h] > 0).float()
+        ma, mc = xa[:, :h].abs() < tau, xc[:, :h].abs() < tau
+        fixed = ((A != TA) & ma).flatten(1).sum(1) + ((C != TC) & mc).flatten(1).sum(1)
+        A, C = torch.where(ma, TA, A), torch.where(mc, TC, C)
+    if flip is not None:
+        rows, which, c, i, j = flip
+        for X, w in ((A, 0), (C, 1)):
+            s = which == w
+            X[rows[s], c[s], i[s], j[s]] = 1 - X[rows[s], c[s], i[s], j[s]]
+    count = torch.matmul(A * m[:, None, None, :], C * m[:, None, :, None])
+    d = count[:, 0::2] - count[:, 1::2]
+    counts = torch.stack([(d > 0).float(), (d == 0).float()], 2).reshape(count.shape)
+    th = b["th_t"].clamp(0, 1)
+    ca, cc = torch.nn.functional.softplus(-xa[:, h:]), torch.nn.functional.softplus(-xc[:, h:])
+    n, best = z.shape[-1], []
+    chunk = max(1, min(h, 2 ** 23 // (z.shape[0] * n ** 3)))
+    for k in range(0, h, chunk):
+        P, Q = ca[:, k:k + chunk, :, :, None], cc[:, k:k + chunk, None, :, :]
+        v = torch.maximum(P, Q) + th[k:k + chunk, None, None, None] * torch.minimum(P, Q)
+        best.append(v.masked_fill(m[:, None, None, :, None] == 0, math.inf).amin(3))
+    y = torch.cat([counts, torch.exp(-torch.cat(best, 1))], 1)
+    z = z + torch.sigmoid(lin(t, b["g"], b["bg"])) * lin(y, b["o"], b["bo"])
+    return z + lin(gelu(lin(norm(z), b["f1"], b["bf1"])), b["f2"], b["bf2"]), fixed
+
+
+def decisions(head, outputs, z):
+    from atlas.census.dynamics import decide, readout
+    net = type("N", (), {"head": head})()
+    return {n: decide(readout(net, z, k, n), k) for n, k in outputs}
+
+
+def rollout(b, head, outputs, x, z=None, loops=Fr.LOOPS, bt=None, tau=0.0, flip_at=None, flip=None):
+    from atlas.census.simulator import embed
+    z = embed(head, x) if z is None else z
+    dec = {n: [] for n, _ in outputs}
+    fixed = torch.zeros(len(z), device=z.device)
+    for l in range(loops):
+        z, f = loop(b, z, x["m"], bt, tau, flip if l == flip_at else None)
+        fixed += f
+        for n, d in decisions(head, outputs, z).items():
+            dec[n].append(d)
+    return {n: torch.stack(v, 1) for n, v in dec.items()}, fixed
+
+
+def compare(dec, ref, outputs):
+    """Per-loop agreement, final-loop wrong decisions per execution, decisions per execution, exact."""
+    per_loop = 0
+    wrong = n_dec = 0
+    for n, _ in outputs:
+        eq = dec[n] == ref[n]
+        eq = eq.reshape(eq.shape[0], eq.shape[1], -1)
+        per_loop = per_loop + eq.float().mean((0, 2)) * eq.shape[2]
+        f = eq[:, -1]
+        wrong = wrong + (~f).sum(1)
+        n_dec += f.shape[1]
+    per_loop = per_loop / sum(ref[n][0, 0].numel() for n, _ in outputs)
+    return per_loop.tolist(), wrong, n_dec
+
+
+def side_bits(fixed, positions):
+    """log2 C(positions, k) per execution: bits to name which decisions the oracle corrected."""
+    k = fixed.double()
+    return (torch.lgamma(torch.tensor(positions + 1.0, dtype=torch.float64)) - torch.lgamma(k + 1)
+            - torch.lgamma(positions - k + 1)) / math.log(2)
+
+
+@torch.no_grad()
+def diagnose(sb, ctx):
+    head, outputs, x, ref, tb = ctx["head"], ctx["outputs"], ctx["x"], ctx["ref"], ctx["blk"]
+    m = x["m"]
+    h = tb["th_t"].shape[0]
+    _, states = Fr.run(tb, head, outputs, x)
+    out = {}
+
+    dec, _ = rollout(sb, head, outputs, x)
+    per_loop, wrong, n_dec = compare(dec, ref, outputs)
+    p = 1 - wrong.float().mean().item() / n_dec
+    out["structure"] = {"per_loop_agree": per_loop, "final_agree": p, "decisions_per_execution": n_dec,
+                        "exact": (wrong == 0).float().mean().item(), "exact_if_independent": p ** n_dec,
+                        "wrong_per_failed_execution": wrong[wrong > 0].float().mean().item() if (wrong > 0).any() else 0.0,
+                        "wrong_histogram": torch.bincount(wrong.clamp(max=20), minlength=21).tolist()}
+
+    forced = {n: [] for n, _ in outputs}
+    for l in range(Fr.LOOPS):
+        z, _ = loop(sb, states[l], m)
+        for n, d in decisions(head, outputs, z).items():
+            forced[n].append(d)
+    forced = {n: torch.stack(v, 1) for n, v in forced.items()}
+    f_loop, f_wrong, _ = compare(forced, ref, outputs)
+    exact_l = torch.ones(len(m), Fr.LOOPS, dtype=torch.bool, device=m.device)
+    for n, _ in outputs:
+        exact_l &= (forced[n] == ref[n]).reshape(len(m), Fr.LOOPS, -1).all(-1)
+    out["forced"] = {"per_loop_agree": f_loop, "final_exact": (f_wrong == 0).float().mean().item(),
+                     "every_loop_exact": exact_l.all(1).float().mean().item(),
+                     "per_loop_exact": exact_l.float().mean(0).tolist()}
+
+    t0 = norm(states[1])  # scale for tau: median |pre-activation| of the reconstruction on teacher states
+    med = torch.cat([lin(t0, sb["a"], sb["ba"])[:, :h].abs().flatten(), lin(t0, sb["b"], sb["bb"])[:, :h].abs().flatten()])
+    med = med[torch.randperm(len(med), device=med.device)[:1_000_000]].median().item()
+    positions = 2 * h * m.shape[-1] ** 2 * Fr.LOOPS
+    out["precision"] = []
+    for r in TAUS:
+        d, fixed = rollout(sb, head, outputs, x, bt=tb, tau=r * med if r > 0 else 0.0)
+        _, w, _ = compare(d, ref, outputs)
+        out["precision"].append({"tau": r, "exact": (w == 0).float().mean().item(),
+                                 "final_agree": 1 - w.float().mean().item() / n_dec,
+                                 "corrections_per_execution": fixed.mean().item(),
+                                 "side_bits_per_execution": side_bits(fixed, positions).mean().item()})
+
+    rng = torch.Generator(device="cpu").manual_seed(0)
+    B, N = len(m), m.shape[-1]
+    out["propagation"] = {"random": [], "nearest": []}
+    for l in range(Fr.LOOPS):
+        rows = torch.arange(B, device=m.device)
+        which = torch.randint(2, (B,), generator=rng).to(m.device)
+        c = torch.randint(h, (B,), generator=rng).to(m.device)
+        i, j = (torch.randint(N, (B,), generator=rng).to(m.device) for _ in range(2))
+        d, _ = rollout(tb, head, outputs, x, flip_at=l, flip=(rows, which, c, i, j))
+        _, w, _ = compare(d, ref, outputs)
+        out["propagation"]["random"].append({"loop": l + 1, "changed": (w > 0).float().mean().item(),
+                                             "wrong_per_execution": w.float().mean().item()})
+        t = norm(states[l])
+        xs = torch.stack([lin(t, tb["a"], tb["ba"])[:, :h], lin(t, tb["b"], tb["bb"])[:, :h]], 1).abs()
+        idx = xs.flatten(1).argmin(1)
+        which, rest = idx // (h * N * N), idx % (h * N * N)
+        c, i, j = rest // (N * N), (rest // N) % N, rest % N
+        d, _ = rollout(tb, head, outputs, x, flip_at=l, flip=(rows, which, c, i, j))
+        _, w, _ = compare(d, ref, outputs)
+        out["propagation"]["nearest"].append({"loop": l + 1, "changed": (w > 0).float().mean().item(),
+                                              "wrong_per_execution": w.float().mean().item()})
+
+    from atlas.codec.codec import HELDOUT_FAMILIES, TRAIN_FAMILIES
+    out["causal"] = {}
+    for label, tau in (("plain", 0.0), ("oracle_bits", math.inf)):
+        fam = {}
+        for f, (start, at, want, rec) in ctx["edits"].items():
+            got, _ = rollout(sb, head, outputs, ctx["xe"], z=start, loops=Fr.LOOPS - at, bt=tb, tau=tau)
+            right = sum(int(((got[n][:, -1] == want[n]) & rec[n]).sum()) for n, _ in outputs)
+            fam[f] = (right, sum(int(rec[n].sum()) for n, _ in outputs))
+        pool = lambda fs: sum(fam[f][0] for f in fs) / max(1, sum(fam[f][1] for f in fs))
+        out["causal"][label] = {"trained": pool(TRAIN_FAMILIES), "heldout": pool(HELDOUT_FAMILIES), "families": fam}
+    return out
+
+
+def check_loop(ctx):
+    """The re-implemented loop must match census_loop exactly."""
+    from atlas.census.simulator import census_loop, embed
+    z = embed(ctx["head"], ctx["x"])
+    a = census_loop(ctx["blk"], z, ctx["x"]["m"])
+    b, _ = loop(ctx["blk"], z, ctx["x"]["m"])
+    assert (a - b).abs().max().item() < 1e-5, (a - b).abs().max().item()
+
+
+def students(a, test, flats, teachers_blk, ctxs, dev):
+    """Yield (name, reconstructed block) for the requested source."""
+    if a.gptq:
+        from atlas.codec.linear import gptq_block
+        for e in test:
+            yield e["name"], gptq_block(ctxs[e["name"]]["blk"], ctxs[e["name"]]["hess"], a.gptq)
+        return
+    from atlas.codec.codec import Decoder, GROUPS, quantize_codes
+    saved = torch.load(a.pt, map_location=dev)
+    for e in test:
+        name = e["name"]
+        if name not in saved["nets"]:
+            continue
+        item = saved["nets"][name][a.evidence]
+        if saved["dec"] is None:  # scratch: the fitted block itself
+            yield name, {k: v.to(dev) for k, v in item.items()}
+            continue
+        sd = saved["dec"]
+        dec = Decoder({g: sd[f"mu.{g}"] for g in GROUPS}, {g: sd[f"B.{g}"] for g in GROUPS}).to(dev)
+        dec.like = teachers_blk[name]
+        z, _ = quantize_codes({g: v.to(dev) for g, v in item.items()}, a.bits)
+        yield name, {k: v.detach() for k, v in dec(z).items()}
+
+
+def main():
+    from safetensors.numpy import load_file
+    from atlas.codec.codec import split_networks
+    from atlas.codec.linear import context_from
+    from atlas.codec.rebasin import align
+
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--pt", help="a codec .pt saved with --save")
+    p.add_argument("--gptq", type=int, help="diagnose GPTQ at this many bits instead")
+    p.add_argument("--split", default="algo")
+    p.add_argument("--cond", default="raw")
+    p.add_argument("--evidence", type=int, default=128)
+    p.add_argument("--bits", type=int, default=16)
+    p.add_argument("--limit", type=int, default=None, help="at most this many test networks")
+    p.add_argument("--device", default="cuda")
+    a = p.parse_args()
+    if a.pt:
+        args = torch.load(a.pt, map_location="cpu")["args"]
+        a.split, a.cond = args["split"], args["cond"]
+    dev = a.device
+    evals = np.load(OUT / "frontier-graphs.npz")
+    index = json.loads((Fr.TRAJ / "index.json").read_text())
+    flats = {e["name"]: {k: np.asarray(v, np.float32) for k, v in load_file(Fr.ZOO / e["name"] / "model.safetensors").items()}
+             for e in index}
+    train, test = split_networks(index, a.split)
+    if a.cond == "aligned":
+        ref = flats[f"census/{sorted({e['task'] for e in train})[0]}/seed0"]
+        flats = {n: align(ref, f)[0] for n, f in flats.items()}
+    test = test[:a.limit] if a.limit else test
+    ctxs = {e["name"]: context_from(e, flats[e["name"]], evals, dev) for e in test}
+    check_loop(next(iter(ctxs.values())))
+    tag = f"gptq{a.gptq}-{a.cond}-{a.split}" if a.gptq else f"{Path(a.pt).stem}-ev{a.evidence}-b{a.bits}"
+    rows = {}
+    for name, sb in students(a, test, flats, {n: c["blk"] for n, c in ctxs.items()}, ctxs, dev):
+        r = diagnose(sb, ctxs[name])
+        rows[name] = r
+        s, f, pr = r["structure"], r["forced"], r["precision"]
+        print(f"{name:40s} agree {s['final_agree']:.4f} exact {s['exact']:.3f} (indep {s['exact_if_independent']:.3f}) "
+              f"| forced exact {f['final_exact']:.3f} | oracle exact "
+              + " ".join(f"{q['tau']}:{q['exact']:.2f}" for q in pr)
+              + f" | causal {r['causal']['plain']['heldout']:.2f}->{r['causal']['oracle_bits']['heldout']:.2f}", flush=True)
+        (OUT / f"failure-{tag}.json").write_text(json.dumps(rows, indent=1))
+    report(rows)
+
+
+def report(rows):
+    mean = lambda xs: sum(xs) / max(1, len(xs))
+    R = list(rows.values())
+    print(f"\n{len(R)} networks")
+    print(f"exact {mean([r['structure']['exact'] for r in R]):.3f}   if independent {mean([r['structure']['exact_if_independent'] for r in R]):.3f}"
+          f"   final agree {mean([r['structure']['final_agree'] for r in R]):.4f}"
+          f"   wrong per failed execution {mean([r['structure']['wrong_per_failed_execution'] for r in R]):.2f}")
+    print("autonomous agree by loop " + " ".join(f"{mean([r['structure']['per_loop_agree'][l] for r in R]):.3f}" for l in range(Fr.LOOPS)))
+    print("forced     agree by loop " + " ".join(f"{mean([r['forced']['per_loop_agree'][l] for r in R]):.3f}" for l in range(Fr.LOOPS)))
+    print("forced     exact by loop " + " ".join(f"{mean([r['forced']['per_loop_exact'][l] for r in R]):.3f}" for l in range(Fr.LOOPS)))
+    print("oracle threshold correction (tau x median |pre-activation|):")
+    for k, tau in enumerate(TAUS):
+        q = [r["precision"][k] for r in R]
+        print(f"  tau {tau:>6}: exact {mean([x['exact'] for x in q]):.3f}  agree {mean([x['final_agree'] for x in q]):.4f}"
+              f"  corrections/exec {mean([x['corrections_per_execution'] for x in q]):8.1f}  side bits/exec {mean([x['side_bits_per_execution'] for x in q]):9.1f}")
+    for kind in ("random", "nearest"):
+        print(f"teacher, one {kind:7s} bit flipped at loop 1..8: changed " + " ".join(
+            f"{mean([r['propagation'][kind][l]['changed'] for r in R]):.2f}" for l in range(Fr.LOOPS)))
+    for label in ("plain", "oracle_bits"):
+        print(f"causal {label:11s}: trained {mean([r['causal'][label]['trained'] for r in R]):.3f}  heldout {mean([r['causal'][label]['heldout'] for r in R]):.3f}")
+
+
+if __name__ == "__main__":
+    main()
