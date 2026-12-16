@@ -1,0 +1,478 @@
+{
+  "args": {
+    "banks": [
+      "/Users/rohansharma/Desktop/Code/new-ml-ideas-codec/runs/codec-pod/evidence/bellman_ford-seed0.npz",
+      "/Users/rohansharma/Desktop/Code/new-ml-ideas-codec/runs/codec-pod/evidence/bellman_ford-seed1.npz",
+      "/Users/rohansharma/Desktop/Code/new-ml-ideas-codec/runs/codec-pod/evidence/bellman_ford-seed2.npz",
+      "/Users/rohansharma/Desktop/Code/new-ml-ideas-codec/runs/codec-pod/evidence/bfs-seed0.npz",
+      "/Users/rohansharma/Desktop/Code/new-ml-ideas-codec/runs/codec-pod/evidence/bfs-seed1.npz",
+      "/Users/rohansharma/Desktop/Code/new-ml-ideas-codec/runs/codec-pod/evidence/bfs-seed2.npz",
+      "/Users/rohansharma/Desktop/Code/new-ml-ideas-codec/runs/codec-pod/evidence/dijkstra-seed0.npz",
+      "/Users/rohansharma/Desktop/Code/new-ml-ideas-codec/runs/codec-pod/evidence/dijkstra-seed1.npz",
+      "/Users/rohansharma/Desktop/Code/new-ml-ideas-codec/runs/codec-pod/evidence/dijkstra-seed2.npz"
+    ],
+    "out": "runs/codec/path-count-audit.json",
+    "device": "cuda",
+    "holdout_family": "bfs",
+    "holdout_target": "lognsp",
+    "mode": "early",
+    "steps": 300,
+    "width": 64,
+    "seed": 0,
+    "budgets": [
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "audit_only": true,
+    "force": false,
+    "same_target": false
+  },
+  "audit": [
+    {
+      "net": "census/bellman_ford/seed0",
+      "task": "bellman_ford",
+      "outputs": [
+        [
+          "pi",
+          "node"
+        ]
+      ],
+      "families": [
+        "shift@1",
+        "swap@1",
+        "shift@2",
+        "swap@2",
+        "shift@3",
+        "swap@3",
+        "delete@1",
+        "delete@2",
+        "negate@1",
+        "negate@2"
+      ],
+      "eps": [
+        0.001,
+        0.1
+      ],
+      "fd_loops": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "directions": 4,
+      "qualified_16": {
+        "exact_loop8": 0.96875,
+        "settled": 0.9921875
+      },
+      "count_audit": {
+        "support": {
+          "predecessor_nmse": 0.1300475835013289,
+          "true_hops_nmse": 1.6374638196807036e-16,
+          "pred_hops_exact": 0.7484130859375
+        },
+        "query": {
+          "predecessor_nmse": 0.12314476066886423,
+          "true_hops_nmse": 1.522611994522194e-16,
+          "pred_hops_exact": 0.734375
+        }
+      }
+    },
+    {
+      "net": "census/bellman_ford/seed1",
+      "task": "bellman_ford",
+      "outputs": [
+        [
+          "pi",
+          "node"
+        ]
+      ],
+      "families": [
+        "shift@1",
+        "swap@1",
+        "shift@2",
+        "swap@2",
+        "shift@3",
+        "swap@3",
+        "delete@1",
+        "delete@2",
+        "negate@1",
+        "negate@2"
+      ],
+      "eps": [
+        0.001,
+        0.1
+      ],
+      "fd_loops": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "directions": 4,
+      "qualified_16": {
+        "exact_loop8": 0.984375,
+        "settled": 1.0
+      },
+      "count_audit": {
+        "support": {
+          "predecessor_nmse": 0.12843296801540682,
+          "true_hops_nmse": 1.6374638196807036e-16,
+          "pred_hops_exact": 0.7471923828125
+        },
+        "query": {
+          "predecessor_nmse": 0.12355949681096888,
+          "true_hops_nmse": 1.522611994522194e-16,
+          "pred_hops_exact": 0.73193359375
+        }
+      }
+    },
+    {
+      "net": "census/bellman_ford/seed2",
+      "task": "bellman_ford",
+      "outputs": [
+        [
+          "pi",
+          "node"
+        ]
+      ],
+      "families": [
+        "shift@1",
+        "swap@1",
+        "shift@2",
+        "swap@2",
+        "shift@3",
+        "swap@3",
+        "delete@1",
+        "delete@2",
+        "negate@1",
+        "negate@2"
+      ],
+      "eps": [
+        0.001,
+        0.1
+      ],
+      "fd_loops": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "directions": 4,
+      "qualified_16": {
+        "exact_loop8": 0.984375,
+        "settled": 1.0
+      },
+      "count_audit": {
+        "support": {
+          "predecessor_nmse": 0.1288729116067983,
+          "true_hops_nmse": 1.6374638196807036e-16,
+          "pred_hops_exact": 0.7474365234375
+        },
+        "query": {
+          "predecessor_nmse": 0.12355393504392419,
+          "true_hops_nmse": 1.522611994522194e-16,
+          "pred_hops_exact": 0.73291015625
+        }
+      }
+    },
+    {
+      "net": "census/bfs/seed0",
+      "task": "bfs",
+      "outputs": [
+        [
+          "pi",
+          "node"
+        ]
+      ],
+      "families": [
+        "shift@1",
+        "swap@1",
+        "shift@2",
+        "swap@2",
+        "shift@3",
+        "swap@3",
+        "delete@1",
+        "delete@2",
+        "negate@1",
+        "negate@2"
+      ],
+      "eps": [
+        0.001,
+        0.1
+      ],
+      "fd_loops": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "directions": 4,
+      "qualified_16": {
+        "exact_loop8": 1.0,
+        "settled": 1.0
+      },
+      "count_audit": {
+        "support": {
+          "predecessor_nmse": 1.6360764434179205e-16,
+          "true_hops_nmse": 1.6360764434179205e-16,
+          "pred_hops_exact": 1.0
+        },
+        "query": {
+          "predecessor_nmse": 1.5195811878575562e-16,
+          "true_hops_nmse": 1.5195811878575562e-16,
+          "pred_hops_exact": 1.0
+        }
+      }
+    },
+    {
+      "net": "census/bfs/seed1",
+      "task": "bfs",
+      "outputs": [
+        [
+          "pi",
+          "node"
+        ]
+      ],
+      "families": [
+        "shift@1",
+        "swap@1",
+        "shift@2",
+        "swap@2",
+        "shift@3",
+        "swap@3",
+        "delete@1",
+        "delete@2",
+        "negate@1",
+        "negate@2"
+      ],
+      "eps": [
+        0.001,
+        0.1
+      ],
+      "fd_loops": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "directions": 4,
+      "qualified_16": {
+        "exact_loop8": 1.0,
+        "settled": 1.0
+      },
+      "count_audit": {
+        "support": {
+          "predecessor_nmse": 1.6360764434179205e-16,
+          "true_hops_nmse": 1.6360764434179205e-16,
+          "pred_hops_exact": 1.0
+        },
+        "query": {
+          "predecessor_nmse": 1.5195811878575562e-16,
+          "true_hops_nmse": 1.5195811878575562e-16,
+          "pred_hops_exact": 1.0
+        }
+      }
+    },
+    {
+      "net": "census/bfs/seed2",
+      "task": "bfs",
+      "outputs": [
+        [
+          "pi",
+          "node"
+        ]
+      ],
+      "families": [
+        "shift@1",
+        "swap@1",
+        "shift@2",
+        "swap@2",
+        "shift@3",
+        "swap@3",
+        "delete@1",
+        "delete@2",
+        "negate@1",
+        "negate@2"
+      ],
+      "eps": [
+        0.001,
+        0.1
+      ],
+      "fd_loops": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "directions": 4,
+      "qualified_16": {
+        "exact_loop8": 1.0,
+        "settled": 1.0
+      },
+      "count_audit": {
+        "support": {
+          "predecessor_nmse": 1.6360764434179205e-16,
+          "true_hops_nmse": 1.6360764434179205e-16,
+          "pred_hops_exact": 1.0
+        },
+        "query": {
+          "predecessor_nmse": 1.5195811878575562e-16,
+          "true_hops_nmse": 1.5195811878575562e-16,
+          "pred_hops_exact": 1.0
+        }
+      }
+    },
+    {
+      "net": "census/dijkstra/seed0",
+      "task": "dijkstra",
+      "outputs": [
+        [
+          "pi",
+          "node"
+        ]
+      ],
+      "families": [
+        "shift@1",
+        "swap@1",
+        "shift@2",
+        "swap@2",
+        "shift@3",
+        "swap@3",
+        "delete@1",
+        "delete@2",
+        "negate@1",
+        "negate@2"
+      ],
+      "eps": [
+        0.001,
+        0.1
+      ],
+      "fd_loops": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "directions": 4,
+      "qualified_16": {
+        "exact_loop8": 0.9921875,
+        "settled": 1.0
+      },
+      "count_audit": {
+        "support": {
+          "predecessor_nmse": 0.12894180287320484,
+          "true_hops_nmse": 1.6374638196807036e-16,
+          "pred_hops_exact": 0.7470703125
+        },
+        "query": {
+          "predecessor_nmse": 0.12313633684103668,
+          "true_hops_nmse": 1.522611994522194e-16,
+          "pred_hops_exact": 0.73291015625
+        }
+      }
+    },
+    {
+      "net": "census/dijkstra/seed1",
+      "task": "dijkstra",
+      "outputs": [
+        [
+          "pi",
+          "node"
+        ]
+      ],
+      "families": [
+        "shift@1",
+        "swap@1",
+        "shift@2",
+        "swap@2",
+        "shift@3",
+        "swap@3",
+        "delete@1",
+        "delete@2",
+        "negate@1",
+        "negate@2"
+      ],
+      "eps": [
+        0.001,
+        0.1
+      ],
+      "fd_loops": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "directions": 4,
+      "qualified_16": {
+        "exact_loop8": 0.9921875,
+        "settled": 0.9921875
+      },
+      "count_audit": {
+        "support": {
+          "predecessor_nmse": 0.12897712438362693,
+          "true_hops_nmse": 1.6374638196807036e-16,
+          "pred_hops_exact": 0.7479248046875
+        },
+        "query": {
+          "predecessor_nmse": 0.12313633684103668,
+          "true_hops_nmse": 1.522611994522194e-16,
+          "pred_hops_exact": 0.73291015625
+        }
+      }
+    },
+    {
+      "net": "census/dijkstra/seed2",
+      "task": "dijkstra",
+      "outputs": [
+        [
+          "pi",
+          "node"
+        ]
+      ],
+      "families": [
+        "shift@1",
+        "swap@1",
+        "shift@2",
+        "swap@2",
+        "shift@3",
+        "swap@3",
+        "delete@1",
+        "delete@2",
+        "negate@1",
+        "negate@2"
+      ],
+      "eps": [
+        0.001,
+        0.1
+      ],
+      "fd_loops": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "directions": 4,
+      "qualified_16": {
+        "exact_loop8": 0.9921875,
+        "settled": 0.9921875
+      },
+      "count_audit": {
+        "support": {
+          "predecessor_nmse": 0.1293027727321383,
+          "true_hops_nmse": 1.6374638196807036e-16,
+          "pred_hops_exact": 0.747802734375
+        },
+        "query": {
+          "predecessor_nmse": 0.12313633684103668,
+          "true_hops_nmse": 1.522611994522194e-16,
+          "pred_hops_exact": 0.73291015625
+        }
+      }
+    }
+  ],
+  "rows": [],
+  "train_loss": []
+}

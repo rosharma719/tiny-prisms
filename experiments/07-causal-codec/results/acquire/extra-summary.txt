@@ -1,0 +1,53 @@
+180 recipient, 18 native, 12 scratch runs
+
+Means over (teacher, seed, target); exact0 = before fine-tuning
+source        init        n       auc    exact0     exact   heldout self_edit   exact32
+bellman_ford  b@1812      9     0.414     0.019     0.445     0.267     0.323     0.260
+bellman_ford  bt@1812     9     0.403     0.003     0.442     0.350     0.378     0.253
+bellman_ford  native      3     0.436     0.000     0.490     0.429     0.328     0.250
+dfs           b@1812      9     0.436     0.001     0.522     0.352     0.418     0.257
+dfs           bt@1812     9     0.475     0.000     0.575     0.299     0.403     0.278
+dfs           native      3     0.536     0.000     0.622     0.244     0.315     0.281
+mst_kruskal   b@1812      9     0.096     0.000     0.177     0.119     0.280     0.007
+mst_kruskal   bt@1812     9     0.094     0.000     0.166     0.120     0.231     0.021
+mst_kruskal   native      3     0.177     0.000     0.297     0.074     0.144     0.042
+mst_prim      b          27     0.399     0.012     0.449     0.248     0.315     0.237
+mst_prim      b@1812      9     0.436     0.020     0.480     0.237     0.320     0.260
+mst_prim      bc         27     0.414     0.058     0.473     0.259     0.299     0.248
+mst_prim      bt         27     0.423     0.069     0.473     0.318     0.388     0.264
+mst_prim      bt@1812     9     0.458     0.015     0.492     0.427     0.468     0.264
+mst_prim      btc        27     0.420     0.044     0.468     0.333     0.381     0.258
+mst_prim      native      9     0.413     0.031     0.438     0.246     0.264     0.267
+(any)         scratch    12     0.315     0.042     0.379     0.236     0.354     0.180
+
+Paired contrasts (mean [95% interval], units > 0)
+  mst_prim        bt-b        auc       +0.024 [+0.005, +0.043]  21/27
+  mst_prim        bt-b        exact     +0.024 [-0.001, +0.049]  14/27
+  mst_prim        bt-b        self_edit +0.073 [+0.014, +0.133]  17/27
+  mst_prim        bc-b        auc       +0.014 [-0.001, +0.029]  19/27
+  mst_prim        bc-b        exact     +0.025 [+0.006, +0.043]  15/27
+  mst_prim        bc-b        self_edit -0.015 [-0.051, +0.021]  11/27
+  mst_prim       btc-b        auc       +0.021 [+0.005, +0.037]  20/27
+  mst_prim       btc-b        exact     +0.019 [+0.008, +0.030]  18/27
+  mst_prim       btc-b        self_edit +0.066 [+0.003, +0.130]  18/27
+  mst_prim       btc-bt       auc       -0.003 [-0.018, +0.013]  12/27
+  mst_prim       btc-bt       exact     -0.005 [-0.025, +0.015]  12/27
+  mst_prim       btc-bt       self_edit -0.007 [-0.045, +0.031]  12/27
+  mst_prim         b-scratch  auc       +0.016 [-0.002, +0.035]  12/27
+  mst_prim         b-scratch  exact     +0.003 [-0.015, +0.020]  11/27
+  mst_prim         b-scratch  self_edit +0.018 [-0.028, +0.064]  17/27
+  mst_prim       btc-scratch  auc       +0.037 [+0.008, +0.067]  18/27
+  mst_prim       btc-scratch  exact     +0.021 [+0.001, +0.042]  14/27
+  mst_prim       btc-scratch  self_edit +0.085 [+0.006, +0.163]  18/27
+  mst_prim       btc-native   auc       +0.007 [-0.015, +0.030]  13/27
+  mst_prim       btc-native   exact     +0.029 [-0.007, +0.065]  13/27
+  mst_prim       btc-native   self_edit +0.117 [+0.030, +0.204]  15/27
+  mst_prim         b-native   auc       -0.014 [-0.042, +0.015]  11/27
+  mst_prim         b-native   exact     +0.010 [-0.026, +0.047]  12/27
+  mst_prim         b-native   self_edit +0.050 [+0.003, +0.098]  17/27
+
+Across recipients: correlation of acquisition AUC with source metrics (pooled targets)
+  bellman_ford  r(auc, src exact)=-0.01  r(auc, src self-edit)=-0.01  r(auc, src teacher-edit)=-0.01  n=18
+  dfs           r(auc, src exact)=+0.05  r(auc, src self-edit)=+0.06  r(auc, src teacher-edit)=+0.05  n=18
+  mst_kruskal   r(auc, src exact)=+0.01  r(auc, src self-edit)=-0.01  r(auc, src teacher-edit)=-0.02  n=18
+  mst_prim      r(auc, src exact)=+0.03  r(auc, src self-edit)=+0.03  r(auc, src teacher-edit)=+0.03  n=126

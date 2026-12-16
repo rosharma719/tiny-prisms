@@ -321,3 +321,58 @@ Reading:
 - **The absolute level is below ordinary learning.** A full block trained from scratch on the same evidence and steps beats every frozen-code executor, at roughly 1,000× the per-network bits.
 - **Pretraining helps as conventional transfer.** Fine-tuning the pretrained executor beats scratch: AUC exact 0.37 vs 0.30, and exact ≥0.5 reached by 0.70 vs 0.36 of networks at 128 graphs. That is a pretraining benefit through ordinary fine-tuning, not through compact codes.
 - **Interpretation, conditional on the failed Reconstruction gate:** this is evidence against this combination of FiLM codes, census executor and code-only acquisition. It does not show that computational population learning fails. The positive exact-AUC trend is worth repeating with a qualified reconstruction target.
+
+## F. Causal factorial, recipient acquisition and the census close-out (2026-12-16 night, RTX 4090)
+
+Raw curves: `results/factorial/` (per run JSON; `.pt` checkpoints kept off-repo in `runs/codec-pod/`), `results/acquire/`
+(573 acquisition runs + `*-summary.txt` from `python -m atlas.codec.acquire_summary`), `results/offline/`.
+
+### F1. Four-arm factorial (`atlas/codec/factorial.py`)
+Recipients trained from scratch on one census teacher with: b (per-loop decisions), bt (+ teacher state trajectory),
+bc (+ own-state edits with teacher-recomputed decisions), btc (both). 1,000 steps, batch 8, 128 evidence graphs.
+3 teachers (seeds 0–2) × 3 recipient seeds per algorithm. Held-out edit fidelity = held-out intervention families.
+
+| teacher | b | bc | bt | btc | interaction (teacher-state edits) | interaction (own-state edits) |
+|---|---|---|---|---|---|---|
+| Bellman-Ford | .13 | .16 | .43 | .64 | +.18 [.11, .25], 9/9 | +.23 [.08, .38] |
+| DFS | .15 | .17 | .26 | .32 | +.04 [.02, .07] | +.01 |
+| mst_kruskal (exact .98 in every arm) | .50 | .55 | .59 | .62 | −.02 | −.18 [−.33, −.04] |
+
+Internal supervision (trajectories most reliably) raises causal fidelity over behaviour alone; whether trajectories and
+interventions are complementary (Bellman-Ford) or substitutes (Kruskal) depends on the teacher. Intervals treat the 9
+units as independent although they come from 3 teachers. bc/btc use 1.8× the graph-loops of b/bt; b/bt rerun at 1,812
+steps (`factorial-e2-matched`, teacher seed 0) for the acquisition comparison below.
+
+### F2. Does causal reconstruction make new algorithms cheaper to learn? (`atlas/codec/acquire_recipients.py`)
+Each recipient is an initialization, fine-tuned on each other held-out algorithm (teacher seed 0) with the behaviour-only
+objective, identical batches/evidence/steps (300). Controls: scratch, and the source teacher's own block (native).
+AUC = mean exact over the curve.
+
+| source | b | bc | bt | btc | native | paired btc − b |
+|---|---|---|---|---|---|---|
+| Bellman-Ford | .385 | .395 | .381 | .395 | .386 | +.010 [.002, .018] |
+| DFS | .418 | .428 | .435 | .447 | .479 | +.029 [.015, .044] |
+| mst_kruskal | .101 | .103 | .095 | .098 | .124 | −.004 |
+| mst_prim | .399 | .414 | .423 | .420 | .413 | +.021 [.005, .037] |
+
+Compute-matched (b vs bt at 1,812 steps, teacher seed 0, n = 9): DFS +.039 [.014, .064] (8/9), others null.
+Source causal fidelity does not predict acquisition AUC (|r| ≤ .06 for every source). Recipients beat scratch by ≤ .04 AUC.
+**Conclusion:** for fine-tuning transfer, faithful causal reconstruction barely changes the cost of learning a new
+algorithm. This rejects that transfer mechanism, not frozen-component or context-based reuse.
+
+### F3. Offline evidence banks (`atlas/codec/extract.py`; main's `acquisition_bank.py`, `meta_acquire.py`)
+Banks from 9 qualified teachers (Bellman-Ford, BFS, Dijkstra × 3): outputs, early-stop logits, node trajectories,
+finite-difference responses, controlled continuations, off-head targets. Frozen ridge readouts on held graphs:
+distances and reachability are solved by any teacher evidence; shortest-path counts on BFS teachers drop from .078
+(outputs) to .026 (early-stop, 128 graphs) — but the exact predecessor recurrence on the teacher's own outputs gives 0
+error on BFS (`path-count-audit.json`), so this is a linearization of output-recoverable information, not privileged
+knowledge. Bellman-Ford/Dijkstra counts are informative but no evidence beats outputs by more than ~10%; finite
+differences and continuations add little. The BFS meta-training pilot fails its own gate and was not run.
+
+### F4. First real-checkpoint capacity probe (Pythia-14m rev cf967c0, TinyStories validation, Mac CPU)
+`experiments/09-public-checkpoint-population/block_gate_v2.py`, layers 0/2/4, MLP replaced in the forward pass.
+Native NLL 3.746. Round-to-nearest INT4 (69 KiB) gives equal or lower grafted NLL than variable-projection rank 128
+(193 KiB) on every layer (+.13/+.21/+.02 vs +.23/+.22/+.09 nats). NMSE does not predict graft loss (layer 2 linear:
+NMSE .012, +.62 nats). Varpro selected its last step everywhere (underfit at 100 steps); one model, one seed.
+
+Pod stopped 23:16Z after all artifacts were copied (1,004 result files verified).

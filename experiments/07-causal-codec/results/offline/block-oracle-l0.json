@@ -1,0 +1,70 @@
+{
+  "args": {
+    "model": "EleutherAI/pythia-14m",
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "docs": "runs/public/tinystories-val-200.jsonl",
+    "out": "runs/public/block-oracle-l0.json",
+    "layer": 0,
+    "device": "cpu",
+    "support_docs": 64,
+    "query_docs": 32,
+    "tokens": 64,
+    "ranks": [
+      8,
+      32,
+      64
+    ],
+    "steps": 500,
+    "seed": 0
+  },
+  "native_words": 131712,
+  "support_tokens": 4081,
+  "query_tokens": 2048,
+  "rows": [
+    {
+      "arm": "fixed_features",
+      "rank": 8,
+      "nmse": 0.1294182986021042,
+      "words": 17537
+    },
+    {
+      "arm": "adaptive_features",
+      "rank": 8,
+      "nmse": 0.16167393326759338,
+      "words": 18569,
+      "seconds": 0.26510483300080523
+    },
+    {
+      "arm": "fixed_features",
+      "rank": 32,
+      "nmse": 0.12402816116809845,
+      "words": 20609
+    },
+    {
+      "arm": "adaptive_features",
+      "rank": 32,
+      "nmse": 0.14213484525680542,
+      "words": 24737,
+      "seconds": 0.26103249995503575
+    },
+    {
+      "arm": "fixed_features",
+      "rank": 64,
+      "nmse": 0.11856143176555634,
+      "words": 24705
+    },
+    {
+      "arm": "adaptive_features",
+      "rank": 64,
+      "nmse": 0.13914668560028076,
+      "words": 32961,
+      "seconds": 0.2818997499998659
+    },
+    {
+      "arm": "linear",
+      "rank": 0,
+      "nmse": 0.13261407613754272,
+      "words": 16513
+    }
+  ]
+}
