@@ -131,7 +131,7 @@ There is no encoder, no slots, no operation labels and no primitives.
 **Information.**
 - Every fit gets the teacher's input embedding and read-out heads, uncharged.
 - Evidence graphs come from `codec-graphs.npz`. Evaluation and intervention graphs come from `frontier-graphs.npz` and are disjoint from the evidence.
-- States are in Re-Basin aligned coordinates. Alignment uses each network's weights only, never trajectories or interventions. The permutations cost 3,348 bits (ALIGN_BITS) and are reported next to the code rate.
+- States are in Re-Basin aligned coordinates. Alignment uses each network's weights only, never trajectories or interventions. The permutations cost 3,270 bits (ALIGN_BITS) and are reported next to the code rate.
 - Algorithm identities are used only to build splits.
 
 **Objectives.**
