@@ -34,6 +34,10 @@ have such a family; the other two count as no evidence, not failure).
 | INT4 | 74.8 | 7.6 | 0.9825 | 0.900 | 0.748 | 0.887 | 0.911 | 0.913 | 14 | 6/34 | 2 |
 | INT3 | 57.1 | 10.0 | 0.8675 | 0.602 | 0.426 | 0.653 | 0.841 | 0.752 | 6 | 2/34 | 1 |
 | INT2 | 39.3 | 14.5 | 0.4945 | 0.114 | 0.033 | 0.387 | 0.314 | 0.458 | 1 | 0/34 | 0 |
+| GPTQ 8 | 145.8 | 3.9 | 0.9994 | 0.995 | 0.932 | 0.997 | 0.988 | 0.983 | 35 | 30/34 | 29 |
+| GPTQ 4 | 74.8 | 7.6 | 0.9937 | 0.950 | 0.828 | 0.961 | 0.944 | 0.955 | 26 | 16/34 | 13 |
+| GPTQ 3 | 57.1 | 10.0 | 0.9866 | 0.926 | 0.760 | 0.925 | 0.907 | 0.887 | 15 | 6/34 | 4 |
+| GPTQ 2 | 39.3 | 14.5 | 0.8981 | 0.609 | 0.398 | 0.691 | 0.706 | 0.617 | 8 | 0/34 | 0 |
 | Wanda 50% | 161.7 | 3.5 | 0.9739 | 0.882 | 0.639 | 0.908 | 0.893 | 0.810 | 11 | 1/34 | 1 |
 | magnitude 50% | 161.7 | 3.5 | 0.9049 | 0.658 | 0.454 | 0.705 | 0.900 | 0.833 | 7 | 2/34 | 1 |
 | Wanda 70% | 104.4 | 5.5 | 0.7902 | 0.384 | 0.219 | 0.794 | 0.814 | 0.679 | 4 | 0/34 | 0 |
@@ -42,16 +46,17 @@ have such a family; the other two count as no evidence, not failure).
 | SVD r8 | 31.7 | 18.0 | 0.5698 | 0.256 | 0.199 | 0.357 | 0.473 | 0.559 | 3 | 0/34 | 0 |
 
 Edit columns pool recomputed decisions over all 36 networks. Full table, all ten edit families and
-per-network rows: `results/frontier.json`.
+per-network rows: `results/frontier-v2.json` (GPTQ added; `frontier.json` is the first run, identical
+on the shared methods).
 
 **Reading.** These processors are fragile under conventional compression. Only fp16 keeps every
-network's computation; INT8 keeps 26 of 36 on both gates, and every method at 4 bits or below, or at
-50% sparsity, keeps almost none. Size generalization degrades first (INT8 exact executions at 32
+network's computation. Round-to-nearest INT8 keeps 26 of 36 on both gates; GPTQ, which compensates
+each rounding error through the input Hessian, keeps 29 at 8 bits and 13 at 4 bits (round-to-nearest
+INT4: 2). Pruning at 50% and rank-64 SVD keep almost none. Size generalization degrades first (INT8 exact executions at 32
 nodes: 92%). A likely cause is the block's hard (straight-through) count bits, which flip under small
-weight perturbations. So the frontier a learned codec must beat is currently about 146-286 KiB per
-network, roughly 70-140x above the 2 KiB payload the proposal sketches.
+weight perturbations. So the frontier a learned codec must beat is GPTQ: about 146 KiB per network for
+29/36 on both gates, 75 KiB for 13/36, and fp16 (286 KiB) for all. The proposal's 2 KiB payload is
+about 37-70x below where any conventional method keeps most networks' computation.
 
-**Not yet included, and needed before any comparison:** a sensitivity-aware quantizer (GPTQ or
-Optimal Brain Compression style), quantization of SVD factors, released Theta, and direct
-distillation into a smaller processor. Round-to-nearest and Wanda are weak baselines; a codec
-beating them proves little.
+**Not yet included:** quantized SVD factors, mixed precision allocated by sensitivity, released
+Theta, and direct distillation into a smaller processor.
