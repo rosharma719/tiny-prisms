@@ -1,0 +1,128 @@
+{
+ "arm": "scratch",
+ "seed": 0,
+ "n_train_programs": 337,
+ "n_test_programs": 61,
+ "test_programs": [
+  "triple>reverse",
+  "reverse>triple",
+  "cummax>diff",
+  "diff>cummax",
+  "firstall>diff",
+  "triple>firstall",
+  "firstall>triple",
+  "add1>rotright",
+  "rotright>add1",
+  "square>rotate",
+  "rotate>square",
+  "min3>cummax",
+  "cummax>min3",
+  "neg>keepup",
+  "keepup>neg",
+  "triple>sort",
+  "sort>triple",
+  "cummin>shiftin0",
+  "square>diff",
+  "diff>square",
+  "neg>firstall",
+  "firstall>neg",
+  "add2>firstall",
+  "firstall>add2",
+  "isbig>firstall",
+  "firstall>isbig",
+  "double>countless",
+  "countless>double",
+  "min3>rotright",
+  "rotright>min3",
+  "add3>minall",
+  "minall>add3",
+  "square>minall",
+  "minall>square",
+  "cummax>keepup",
+  "keepup>cummax",
+  "add3>triple",
+  "triple>add3",
+  "square>isbig",
+  "min3>firstall",
+  "firstall>min3",
+  "reverse>rotright",
+  "rotright>reverse",
+  "add3>firstall",
+  "firstall>add3",
+  "add2>neg",
+  "neg>add2",
+  "add3>neg",
+  "neg>add3",
+  "add1>shiftin0",
+  "shiftin0>add1",
+  "rotate>diff",
+  "diff>rotate",
+  "add2>rotright",
+  "rotright>add2",
+  "neg>minall",
+  "minall>neg",
+  "isbig>cummax",
+  "cummax>isbig",
+  "add2>countless",
+  "countless>add2"
+ ],
+ "results": {
+  "1": {
+   "5": {
+    "token_acc": 0.3207479417324066,
+    "exact": 0.11987704783678055
+   },
+   "8": {
+    "token_acc": 0.30900999903678894,
+    "exact": 0.12346311658620834
+   },
+   "12": {
+    "token_acc": 0.3246670067310333,
+    "exact": 0.13140368461608887
+   }
+  },
+  "4": {
+   "5": {
+    "token_acc": 0.37407785654067993,
+    "exact": 0.14139343798160553
+   },
+   "8": {
+    "token_acc": 0.34301358461380005,
+    "exact": 0.12397541105747223
+   },
+   "12": {
+    "token_acc": 0.3186688721179962,
+    "exact": 0.1075819656252861
+   }
+  },
+  "16": {
+   "5": {
+    "token_acc": 0.5535348653793335,
+    "exact": 0.3027663826942444
+   },
+   "8": {
+    "token_acc": 0.4530929923057556,
+    "exact": 0.1598360687494278
+   },
+   "12": {
+    "token_acc": 0.3945739269256592,
+    "exact": 0.1057889312505722
+   }
+  },
+  "32": {
+   "5": {
+    "token_acc": 0.6080430150032043,
+    "exact": 0.3401639461517334
+   },
+   "8": {
+    "token_acc": 0.46868595480918884,
+    "exact": 0.20056352019309998
+   },
+   "12": {
+    "token_acc": 0.3969860076904297,
+    "exact": 0.13498975336551666
+   }
+  }
+ },
+ "seconds": 1163
+}

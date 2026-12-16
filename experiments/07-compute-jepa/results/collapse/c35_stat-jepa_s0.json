@@ -1,0 +1,109 @@
+{
+ "method": "stat-jepa",
+ "seed": 0,
+ "world": "corpus",
+ "n_train": 35,
+ "n_train_nets": 68,
+ "n_heldout_nets": 90,
+ "heldout": {
+  "1": {
+   "token_acc": 0.19767360389232635,
+   "exact": 0.008333333767950535
+  },
+  "2": {
+   "token_acc": 0.19649305939674377,
+   "exact": 0.008854166604578495
+  },
+  "4": {
+   "token_acc": 0.19111111760139465,
+   "exact": 0.0065972222946584225
+  },
+  "8": {
+   "token_acc": 0.19451388716697693,
+   "exact": 0.0072916666977107525
+  },
+  "16": {
+   "token_acc": 0.19774305820465088,
+   "exact": 0.008333333767950535
+  },
+  "32": {
+   "token_acc": 0.18628472089767456,
+   "exact": 0.0062500000931322575
+  }
+ },
+ "seen_new_seed": {
+  "1": {
+   "token_acc": 0.44577205181121826,
+   "exact": 0.12178308516740799
+  },
+  "4": {
+   "token_acc": 0.4826286733150482,
+   "exact": 0.15900735557079315
+  },
+  "16": {
+   "token_acc": 0.4714154303073883,
+   "exact": 0.15900735557079315
+  },
+  "32": {
+   "token_acc": 0.4829963147640228,
+   "exact": 0.1695772111415863
+  }
+ },
+ "input_only": {
+  "r2_input_only": 0.0035778840199325312,
+  "r2_predictor": 0.9534028416588036
+ },
+ "collapse": {
+  "train": {
+   "n_nets": 68,
+   "code_before_norm": {
+    "eff_rank": 3.68,
+    "spread": 0.9169,
+    "signal": 550.973,
+    "scale": 14.943
+   },
+   "code_after_norm": {
+    "eff_rank": 5.25,
+    "spread": 0.987,
+    "signal": 639.563,
+    "scale": 9.4682
+   },
+   "target_before_norm": {
+    "eff_rank": 9.28,
+    "spread": 0.9803,
+    "scale": 9.4178
+   },
+   "target_after_norm": {
+    "eff_rank": 9.27,
+    "spread": 0.9804,
+    "scale": 8.0
+   }
+  },
+  "heldout": {
+   "n_nets": 90,
+   "code_before_norm": {
+    "eff_rank": 4.48,
+    "spread": 0.964,
+    "signal": 383.614,
+    "scale": 10.8932
+   },
+   "code_after_norm": {
+    "eff_rank": 5.93,
+    "spread": 0.9072,
+    "signal": 135.799,
+    "scale": 9.4726
+   },
+   "target_before_norm": {
+    "eff_rank": 11.36,
+    "spread": 0.8719,
+    "scale": 9.4248
+   },
+   "target_after_norm": {
+    "eff_rank": 11.35,
+    "spread": 0.8716,
+    "scale": 8.0
+   }
+  }
+ },
+ "seconds": 1692
+}
