@@ -222,3 +222,53 @@ Freeze reference adaptive executor; establish abundant-data capacity on genuinel
 Scale cautiously: 500K pilot, then 5M shared model if gates pass; 128/512/1024 teacher population levels are proposed, not completed. Separate implementation, composition and mechanism diversity. Use disjoint teachers/families/architectures; compare strong generic identification, scratch, pretrained fine-tuning, native pruning/QAT, independent distillation, and Theta where applicable. External CLRS/census/InterpBench evaluations should be locked and qualified; shared heads and state mappings must be charged or disclosed. Report acquisition curves, total and marginal bytes, wall time/FLOPs, autonomous rollout and intervention fidelity. Causal reconstruction is not yet demonstrated to improve novel capability acquisition. See [reported factorial results](../07-causal-codec/factorial-reported-2026-12-16.md).
 
 Weight-space literature leads supplied by researcher (not verified in this note): Permutation Equivariant Neural Functionals; Equivariant Architectures for Learning in Deep Weight Spaces; Graph Metanetworks for Processing Diverse Neural Architectures; Graph Metanetworks for Transformer Based Language Models. No new literature review or code implementation is implied by archiving these leads.
+
+
+## 7. Learned covariance and evidence-dependent refinement (subsequent reported update)
+
+Source: additional researcher-supplied results from the same conversation. Neither raw artifacts nor exact protocol differences between the two covariance tables were supplied; keep them separate.
+
+| Observations | Tuned ordinary ridge | Learned covariance |
+|---:|---:|---:|
+| 4 | .616 | .590 |
+| 8 | .509 | .445 |
+| 16 | .379 | .322 |
+| 32 | .237 | .215 |
+| 64 | .170 | .162 |
+| 128 | .136 | .135 |
+
+| Observations | Ordinary ridge | Learned covariance |
+|---:|---:|---:|
+| 4 | .605 | .544 |
+| 8 | .493 | .425 |
+| 16 | .365 | .297 |
+| 32 | .244 | .215 |
+| 64 | .167 | .151 |
+
+| Observations | Previous unrestricted refinement | Tuned ridge, no refinement | Evidence-dependent refinement |
+|---:|---:|---:|---:|
+| 16 | .664 | .493 | .493 |
+| 32 | .688 | .369 | .348 |
+| 64 | .396 | .305 | .231 |
+| 128 | .125 | .265 | .123 |
+
+Descriptive interpretation: covariance is most helpful at limited observation budgets, with the first table showing a 15.0% relative error reduction at 16 observations and less than 1% at 128. In the second table the 16-observation improvement is 18.6%. Evidence-dependent refinement matches ridge at 16, improves over ridge at 32 and 64, and approaches unrestricted refinement at 128. These are not paired confidence estimates or established improvements across unseen algorithms. Report support-only rank/regularization selection, coordinate transport, population splits, random/PCA covariance controls and acquisition FLOPs before asserting transferable adaptation.
+
+Researcher-reported links to existing work (branch names are provenance, already integrated into main at the time of archiving):
+
+- main: distinguish identification, prediction, execution and integration.
+- research/compute-jepa-causal-audit: causal transport helps at low target-data budgets; direct nonlinear recomputation eventually wins.
+- claude/project-thread-3i20ri: ContextRNN and Neural Production Systems positive controls.
+- research/theta-comparison: released Theta, symmetry-corrected and JEPA representation comparisons.
+
+Current solutions or next steps: evidence-dependent context refinement; covariance in teacher-relative coordinates; static connected-weight estimates or a few Jacobian probes for structural initialization; variable-projection Gauss–Newton for optimization. General coordinate-independent knowledge, cross-algorithm accumulation and integration into existing reasoners remain unresolved.
+
+### Next external gates (proposed, not run)
+
+| Gate | Test | Success condition |
+|---|---|---|
+| Representation | Optimize executable contexts against actual teacher trajectories | Accurate autonomous execution including intermediate states, with explicit state mappings |
+| Structural extraction | Infer contexts from connected weights, activations and interventions | Lower acquisition cost than behavior-only learning at comparable evidence, storage and compute |
+| Accumulation | Train on some CLRS algorithms and acquire entirely withheld algorithms | Positive transfer beyond matched conventional pretraining and target-only acquisition |
+
+Use qualified teachers, disjoint graphs/algorithms, explicit interface costs and separate ground-truth correctness, teacher agreement and causal fidelity. Do not scale the failed shared census executor without resolving its reconstruction gate; the adaptive-context substrate is a distinct candidate and needs its own oracle qualification.
