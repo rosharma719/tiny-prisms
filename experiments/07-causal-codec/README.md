@@ -222,3 +222,23 @@ Interpreting C: a negative accumulation curve counts against this combination of
 2. **Is the teachers' functional geometry compressible?** Finite-horizon sensitivity G_H = Σ_k J_kᵀJ_k for H = 1, 2, 4, 8. Because the processors have thresholds, supplement it with finite perturbations and measured decision flips. Compare equal-rank PCA, observability, balanced and random subspaces. The quantity that matters is autonomous execution fidelity versus retained dimension.
 3. **Does functional geometry transfer?** In this order: unseen graphs, function-preserving permutations, seeds of the same algorithm, other algorithms, then other architectures. Use linear alignment and ridge first.
 4. **Can direct identification beat neural reconstruction?** Fit the transition with regularized linear regression, low-rank nonlinear regression, paired hidden-state fitting, derivative-constrained fitting and intervention-constrained fitting.
+
+## D0. Teacher correctness by graph size (ground truth, native JAX)
+
+`results/teacher-sizes.json` (`atlas/codec/teacher_sizes.py`). It uses the same evaluation graph seeds as every agreement metric: 16 and 32 nodes, plus 64 nodes (32 graphs). The table gives the share of graphs where every output is right at the census read-out (loop 8) and at loop 16. "Settled" is the share of graphs whose decisions do not change between loops 8 and 16.
+
+| teacher (3 seeds) | 16 nodes, L8 | 32 nodes, L8 / L16 / settled | 64 nodes, L8 / L16 |
+|---|---|---|---|
+| bfs, articulation_points, topological_sort | 1.00 | 0.97–1.00 / 1.00 / ~1.0 | 0.97–1.00 |
+| bridges | 1.00 | 1.00 / 0.97–1.00 / 0.56–0.84 | 1.00 (settled 0–0.22) |
+| bellman_ford, dijkstra, dag_shortest_paths, mst_kruskal, mst_prim | 0.97–1.00 | 0.94–1.00 / similar / 0.97–1.00 | 0.62–0.94 |
+| strongly_connected_components | 1.00 | 0.81–0.91 / similar / ~1.0 | 0.28–0.41 |
+| **dfs** | **1.00** | **0.12–0.22 / 0.78–0.84 / 0.16–0.22** | **0.00 / 0.00** |
+| **floyd_warshall** | **0.79–0.88 (L16: 0.57–0.66)** | 0.34–0.47 / 0.00–0.03 | 0.00 |
+
+Reading:
+- **DFS's 32-node "collapse" belongs to the teacher's read-out, not the reconstruction.** At 32 nodes the DFS teacher has not finished by loop 8. Its exact accuracy by loop is 0, 0, 0, 0, 0, 0.06, 0.09, 0.19, 0.34, 0.44, 0.59, 0.75, 0.78, 0.84, 0.81, 0.81. So Stage 0's 0.03 agreement at 32 nodes compares the reconstruction with a mid-computation, mostly wrong teacher state. That is a transient, hard to reproduce exactly, and not a measure of whether the algorithm was recovered. DFS needs size-dependent loop counts; upstream's shared-block rule reads DFS after n loops. Its 16-node Stage 0 result (0.945 exact) stands.
+- **Floyd–Warshall teachers are not stable even at 16 nodes.** They are correct 0.79–0.88 at loop 8 and get worse with more loops (0.57–0.66 at loop 16). This matches the shared executor's 0.00 exact on Floyd–Warshall training networks: an unsettled read-out is hard to share. Treat it as a reconstruction-difficult teacher, not a compression failure.
+- **bridges is correct but never settles** at larger sizes. Its decisions keep changing after loop 8 while staying right, so agreement metrics will undercount reconstructions there.
+- For the remaining algorithms, 32-node agreement is a fair proxy, and 64 nodes is past most teachers' range.
+- **Consequence for Stage 0 and every 32-node agreement number:** report agreement only where the teacher itself is correct and settled, or compare against ground truth directly.
