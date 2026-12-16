@@ -10,6 +10,7 @@ the input embedding and read-out heads stay exact and are not charged. Vectors a
 in every method.
 
 Methods (per matrix): fp16; round-to-nearest INT8/4/3/2 with per-output-channel fp16 scales;
+GPTQ INT8/4/3/2 (same storage; error-compensating, using calibration input second moments);
 magnitude pruning and activation-aware (Wanda: |W| x input-channel norm, per output) pruning at
 50/70/80/90% (fp16 values + 1-bit mask); truncated SVD at ranks 64/32/16/8 (fp16 factors).
 Activation norms come from calibration graphs disjoint from evaluation.
@@ -89,6 +90,29 @@ def prune(w, sparsity, score):
     return out, 16 * (w.numel() - k * w.shape[1]) + w.numel()
 
 
+def gptq(w, H, bits, damp=0.01):
+    """GPTQ (Frantar et al. 2023; the practical form of Optimal Brain Compression): quantize input
+    dimensions in order with per-output-channel scales, pushing each one's error onto the not yet
+    quantized inputs through the inverse input Hessian H = sum x x^T from calibration executions."""
+    import torch
+    W = w.T.clone().double()  # (out, in)
+    H = H.clone().double()
+    dead = H.diagonal() == 0
+    H[dead, dead] = 1
+    W[:, dead] = 0
+    H += damp * H.diagonal().mean() * torch.eye(len(H), dtype=H.dtype, device=H.device)
+    Hinv = torch.linalg.cholesky(torch.cholesky_inverse(torch.linalg.cholesky(H)), upper=True)
+    q = 2 ** (bits - 1) - 1
+    scale = (W.abs().amax(1) / q).clamp_min(1e-12)
+    Q = torch.zeros_like(W)
+    for i in range(W.shape[1]):
+        col = W[:, i]
+        Q[:, i] = (col / scale).round().clamp(-q - 1, q) * scale
+        err = (col - Q[:, i]) / Hinv[i, i]
+        W[:, i:] -= err[:, None] * Hinv[i, i:][None, :]
+    return Q.T.float(), bits * w.numel() + 16 * w.shape[1]
+
+
 def low_rank(w, rank):
     import torch
     rank = min(rank, *w.shape)
@@ -101,6 +125,8 @@ def methods():
     yield "fp16", ("fp16",)
     for b in (8, 4, 3, 2):
         yield f"int{b}", ("int", b)
+    for b in (8, 4, 3, 2):
+        yield f"gptq{b}", ("gptq", b)
     for s in (0.5, 0.7, 0.8, 0.9):
         yield f"magnitude{int(s * 100)}", ("magnitude", s)
         yield f"wanda{int(s * 100)}", ("wanda", s)
@@ -108,7 +134,7 @@ def methods():
         yield f"svd{r}", ("svd", r)
 
 
-def compress(blk, spec, norms):
+def compress(blk, spec, norms, hessians):
     import torch
     if spec is None:
         return blk, 32 * sum(v.numel() for v in blk.values())
@@ -119,6 +145,8 @@ def compress(blk, spec, norms):
             nw, b = w.half().float(), 16 * w.numel()
         elif spec[0] == "int":
             nw, b = quantize(w, spec[1])
+        elif spec[0] == "gptq":
+            nw, b = gptq(w, hessians[k], spec[1])
         elif spec[0] == "magnitude":
             nw, b = prune(w, spec[1], w.abs())
         elif spec[0] == "wanda":
@@ -132,17 +160,22 @@ def compress(blk, spec, norms):
 
 # ----------------------------------------------------------------------------------------- execution
 def activation_norms(blk, head, x):
-    """Per-input-channel L2 norms of every matrix's input over calibration executions."""
+    """Per-input-channel L2 norms of every matrix's input, and its input second moments (GPTQ's Hessian)."""
     import torch
     from atlas.census import simulator as S
 
     names = {id(blk[k]): k for k in MATRICES}
     sums = {k: torch.zeros(blk[k].shape[0], device=blk[k].device) for k in MATRICES}
+    hess = {k: torch.zeros(blk[k].shape[0], blk[k].shape[0], device=blk[k].device, dtype=torch.float64)
+            for k in MATRICES}
     original = S.lin
 
     def recording(t, w, b=None):
         if id(w) in names:
-            sums[names[id(w)]] += (t ** 2).sum(dim=(0, 2, 3))
+            k = names[id(w)]
+            sums[k] += (t ** 2).sum(dim=(0, 2, 3))
+            X = t.permute(0, 2, 3, 1).reshape(-1, t.shape[1]).double()
+            hess[k] += X.T @ X
         return original(t, w, b)
 
     S.lin = recording
@@ -152,7 +185,7 @@ def activation_norms(blk, head, x):
             z = S.census_loop(blk, z, x["m"])
     finally:
         S.lin = original
-    return {k: v.sqrt() for k, v in sums.items()}
+    return {k: v.sqrt() for k, v in sums.items()}, hess
 
 
 def run(blk, head, outputs, x, z=None, loops=LOOPS):
@@ -205,7 +238,7 @@ def score_network(entry, data, device, edit_graphs):
     net = type("N", (), {"head": head})()
     task = entry["task"]
     x = {s: {k: torch.from_numpy(data[f"{task}/{s}/{k}"]).to(device) for k in KEYS} for s in SPLITS}
-    norms = activation_norms(blk, head, x["calib16"])
+    norms, hessians = activation_norms(blk, head, x["calib16"])
 
     # Teacher references: natural decisions, and edited continuations from fixed edited states.
     ref = {s: run(blk, head, outputs, x[s]) for s in ("eval16", "eval32")}
@@ -226,7 +259,7 @@ def score_network(entry, data, device, edit_graphs):
 
     rows = []
     for name, spec in methods():
-        cblk, bits = compress(blk, spec, norms)
+        cblk, bits = compress(blk, spec, norms, hessians)
         row = {"method": name, "bits": bits, "ratio": 32 * 146424 / bits}
         for s in ("eval16", "eval32"):
             dec, _ = run(cblk, head, outputs, x[s])

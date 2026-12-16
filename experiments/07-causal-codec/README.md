@@ -60,3 +60,26 @@ about 37-70x below where any conventional method keeps most networks' computatio
 
 **Not yet included:** quantized SVD factors, mixed precision allocated by sensitivity, released
 Theta, and direct distillation into a smaller processor.
+
+## A2. Where conventional compression breaks (fragility localization)
+
+`atlas/codec/fragility.py`, all 36 networks. The block's discrete decisions are 64 threshold bits per
+node pair and direction (signs of the first 64 outputs of a and b) and integer count comparisons
+built from them; only the threshold bits can flip under small weight error.
+
+- **Flips happen only at near-threshold bits.** 0.47% of the teacher's threshold pre-activations lie
+  within 1% of the median |pre-activation|. Under GPTQ-4, 31% of those flip, 2.3% of those within
+  1-10%, and essentially none beyond (1e-5).
+- **The error is not located in the threshold weights.** Keeping the 64 threshold output columns of
+  a and b at fp16 under GPTQ-4 keeps 28/36 networks on the preservation gate, against 27 for an
+  equal-storage control protecting the witness columns and 26 for plain GPTQ-4. Restoring any single
+  matrix to full precision keeps 27-29/36; quantizing any single matrix alone already loses 3-8
+  networks (o and f1 most). Small errors anywhere move the residual state; the near-threshold bits
+  convert that into discrete flips.
+- **The failure is gradual, not discontinuous.** No graph's rollout state error jumps more than 10x
+  within one loop. Disagreement is largest at loop 1 (GPTQ-4 teacher-forced agreement 97.8%) and is
+  mostly corrected by loop 8 (99.99%); rollouts compound it only mildly (99.4% vs 99.7% at loop 3).
+
+Consequence for the codec: a weight loss cannot target fidelity. The objective must see the
+near-threshold pre-activations and the early-loop decisions, which the causal distortion's state and
+decision terms do.
