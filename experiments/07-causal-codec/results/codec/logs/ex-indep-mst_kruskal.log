@@ -1,0 +1,15 @@
+/workspace/codec/atlas/codec/executor.py:194: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  log.append({"net": teacher.name, "step": step, "loss": float(loss), "seconds": perf_counter() - t0})
+{"net": "census/mst_kruskal/seed0", "step": 0, "loss": 1.6807987689971924, "seconds": 1.4752519010799006}
+{"net": "census/mst_kruskal/seed0", "step": 500, "loss": 0.022712228819727898, "seconds": 235.42201702506281}
+{"net": "census/mst_kruskal/seed0", "step": 1000, "loss": 0.01577497087419033, "seconds": 478.6488349069841}
+{"net": "census/mst_kruskal/seed0", "step": 1500, "loss": 0.01039885450154543, "seconds": 726.9495990460273}
+{"net": "census/mst_kruskal/seed0", "step": 2000, "loss": 0.011411492712795734, "seconds": 961.598064067075}
+{"net": "census/mst_kruskal/seed0", "step": 2500, "loss": 0.013906756415963173, "seconds": 1194.1031870479928}
+{"net": "census/mst_kruskal/seed0", "step": 3000, "loss": 0.0057754842564463615, "seconds": 1448.4430611929856}
+{"net": "census/mst_kruskal/seed0", "step": 3500, "loss": 0.007078304886817932, "seconds": 1694.1540485280566}
+{"net": "census/mst_kruskal/seed0", "step": 4000, "loss": 0.01078582089394331, "seconds": 1944.2933767070062}
+{"net": "census/mst_kruskal/seed0", "step": 4500, "loss": 0.004628241993486881, "seconds": 2175.633166993037}
+{"net": "census/mst_kruskal/seed0", "step": 4999, "loss": 0.009326656349003315, "seconds": 2396.0568852559663}
+census/mst_kruskal/seed0                 agree 0.9998 exact 0.984 exact32 0.844 traj 0.001 trained-fam 0.847 heldout-fam 0.850

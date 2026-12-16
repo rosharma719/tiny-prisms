@@ -1,0 +1,29 @@
+{"step": 0, "loss": 10.486286401748657, "seconds": 1.5363345170626417}
+{"step": 250, "loss": 4.16166877746582, "seconds": 269.01394688303117}
+{"step": 500, "loss": 0.7202042043209076, "seconds": 544.3219764110399}
+{"step": 750, "loss": 0.9684421718120575, "seconds": 816.3809356989805}
+{"step": 1000, "loss": 0.39725636690855026, "seconds": 1073.750235117972}
+{"step": 1250, "loss": 0.18730172514915466, "seconds": 1290.4535269440385}
+{"step": 1500, "loss": 0.9199976623058319, "seconds": 1531.2620508510154}
+{"step": 1750, "loss": 0.7285134643316269, "seconds": 1772.3624444310553}
+{"step": 2000, "loss": 0.6705350130796432, "seconds": 2006.0581319930498}
+{"step": 2250, "loss": 0.6772803664207458, "seconds": 2236.495485168998}
+{"step": 2500, "loss": 0.5635416805744171, "seconds": 2491.995818717056}
+{"step": 2750, "loss": 1.2600121274590492, "seconds": 2740.807788670063}
+{"step": 2999, "loss": 0.8088155686855316, "seconds": 2991.2238366260426}
+train     census/articulation_points/seed0     exact 0.945 exact32 0.531 agree 0.9967 traj 0.073 heldout-fam 0.441
+train     census/articulation_points/seed1     exact 0.969 exact32 0.438 agree 0.9968 traj 0.067 heldout-fam 0.933
+train     census/bfs/seed0                     exact 1.000 exact32 1.000 agree 0.9852 traj 0.072 heldout-fam 0.559
+train     census/bfs/seed1                     exact 0.984 exact32 1.000 agree 0.9932 traj 0.071 heldout-fam 0.406
+train     census/bridges/seed0                 exact 0.969 exact32 0.594 agree 0.9988 traj 0.025 heldout-fam 0.948
+train     census/bridges/seed1                 exact 0.414 exact32 0.000 agree 0.9932 traj 0.035 heldout-fam 0.708
+train     census/dag_shortest_paths/seed0      exact 0.781 exact32 0.281 agree 0.9696 traj 0.101 heldout-fam 0.483
+train     census/dag_shortest_paths/seed1      exact 0.789 exact32 0.438 agree 0.9777 traj 0.098 heldout-fam 0.411
+train     census/dijkstra/seed0                exact 0.547 exact32 0.125 agree 0.9547 traj 0.125 heldout-fam 0.527
+train     census/dijkstra/seed1                exact 0.508 exact32 0.031 agree 0.9415 traj 0.160 heldout-fam 0.543
+train     census/floyd_warshall/seed0          exact 0.000 exact32 0.000 agree 0.8934 traj 0.211 heldout-fam 0.284
+train     census/floyd_warshall/seed1          exact 0.000 exact32 0.000 agree 0.8811 traj 0.217 heldout-fam 0.272
+train     census/strongly_connected_components/seed0 exact 0.977 exact32 0.625 agree 0.9927 traj 0.168 heldout-fam 0.627
+train     census/strongly_connected_components/seed1 exact 0.992 exact32 0.594 agree 0.9883 traj 0.148 heldout-fam 0.352
+train     census/topological_sort/seed0        exact 0.617 exact32 0.156 agree 0.9257 traj 0.215 heldout-fam 0.438
+train     census/topological_sort/seed1        exact 0.680 exact32 0.125 agree 0.9342 traj 0.214 heldout-fam 0.448

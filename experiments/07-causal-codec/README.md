@@ -114,3 +114,96 @@ Reading:
 - **Quantizing the residual from the shared mean is no better than quantizing the weights directly** (26 vs 26 networks at 4 bits).
 - **Alignment helps only within an algorithm.** On the seed split it adds 2 networks at 4 and 3 bits. On the algo split it does nothing.
 - A codec that beats GPTQ therefore has to get its advantage from something other than a linear weight prior. The behavioral and causal arms in B2 test whether it can.
+
+## C. Decoder-first computational compression (pre-registered before results)
+
+Code: `atlas/codec/executor.py` (its docstring records exactly what each fit receives). Diagnostics: `atlas/codec/failure.py`.
+
+**Question.** Can one shared recurrent executor reconstruct an unfamiliar computation from a compact code, without being told what its operations are? Does exposure to more computations make new ones cheaper to acquire?
+
+**Executor.** A census block of the teachers' own width, with shared weights. A per-network code z conditions it at every recurrent iteration. Conditioning starts near identity (about 1% modulation). There are three conditionings:
+- **film** (main): per-channel scale and shift on every layer.
+- **inject:** a persistent instruction, a constant shift on every layer, equivalent to z as extra input channels.
+- **additive:** a weight-space basis, as in the codec.
+
+There is no encoder, no slots, no operation labels and no primitives.
+
+**Information.**
+- Every fit gets the teacher's input embedding and read-out heads, uncharged.
+- Evidence graphs come from `codec-graphs.npz`. Evaluation and intervention graphs come from `frontier-graphs.npz` and are disjoint from the evidence.
+- States are in Re-Basin aligned coordinates. Alignment uses each network's weights only, never trajectories or interventions. The permutations cost 3,270 bits (ALIGN_BITS) and are reported next to the code rate.
+- Algorithm identities are used only to build splits.
+
+**Objectives.**
+- b: decisions only.
+- bt: decisions plus internal states.
+- btc: decisions, states and edited continuations (shift and swap at loops 1 and 2). Edit families shift@3, swap@3, delete and negate are never trained on.
+
+**Splits** (partition 0):
+- Training: seeds 0 and 1 of 8 algorithms, 16 networks.
+- Held-out networks: seed 2 of those algorithms, 8 networks.
+- Held-out algorithms: bellman_ford, dfs, mst_kruskal, mst_prim, all seeds, 12 networks.
+
+**Acquisition baselines**, compared at matched evidence (16 or 128 graphs) and steps (300), with curves at 0, 25, 50, 100, 200 and 300 steps, wall-clock and graph-loops:
+- pretrained: a code fitted on the frozen pretrained executor.
+- untrained: a code fitted on a frozen random executor of the same shape.
+- scratch: an independent block trained from random initialization.
+- finetune: all of the pretrained executor's parameters plus the code.
+
+Pretraining cost is reported separately.
+
+**Runs.**
+- Main: film, K=128, btc, with all four baselines on all 20 held-out networks.
+- Accumulation (headline): film K=128 trained on 1, 2, 4 and 8 families. Subsets are nested within each of two family orderings (shuffle seeds 1 and 2), with evaluation networks, evidence and initialization fixed. Same steps (3,000 × 2 networks × 16 graphs), batch and capacity. Scored on all 12 held-out-algorithm networks.
+- Objective ablation: b vs bt vs btc.
+- Conditioning: film vs inject vs additive.
+- Latent sweep: K = 8, 32, 128, 512 and 2048, with continuous codes quantized to 2, 4, 8 and 16 bits for scoring.
+- Stage 0: independent blocks for the 4 held-out-algorithm seed-0 networks, trained 5,000 steps on all 512 graphs.
+
+**Gates**, fixed before results. "Reliably" means at least 95% exact executions on eval16 and at least 90% held-out intervention fidelity.
+
+| Gate | Required finding |
+|---|---|
+| Reconstruction | Stage 0 independent executors reliably reproduce their teachers. Teachers that fail here are reported but excluded from compression claims. |
+| Sharing | The shared executor's training networks with their own codes (16-bit) come within 5 points of Stage 0 on exact and intervention fidelity. |
+| Compression | Some K × bits with code ≤ 1 KiB per network keeps the Sharing level. |
+| Acquisition | On held-out networks, pretrained reaches a fidelity that scratch and untrained reach only with more evidence or more steps, at matched graph-loops. |
+| Abstraction | The Acquisition advantage holds on the held-out algorithms. It also grows with the number of training families, at matched pretraining compute. |
+
+Notes:
+- Post-training quantization measures how robust the code is to quantization, not the minimum information needed. If continuous codes work and quantized ones fail, quantization-aware fitting is the follow-up.
+- Code rates include the per-code range (32 bits).
+- The frozen random executor isolates the value of pretraining. A small independently trained executor, the control for a genuine compression advantage, is deferred.
+
+Only Acquisition and Abstraction are evidence for the foundation-model hypothesis. The others establish feasibility.
+
+Caveat: 16 training networks make this a feasibility pilot, not a scaling law.
+
+## B2. Additive codec arms (results)
+
+Raw output: `results/codec/` (JSONs, logs, `report.txt`). All runs use the algo split, fold 0: the decoder is trained on 24 networks, and the held-out networks are the 12 networks of bellman_ford, dfs, mst_kruskal and mst_prim. K=64 per group. Codes are fitted for 400 steps. "pass" means both gates (preservation and causal).
+
+| arm (cond) | evidence | marg KiB | amort KiB | pass | agree | exact | interv. trained | interv. held-out |
+|---|---|---|---|---|---|---|---|---|
+| W (aligned) | any | 0.9 | 517 | 0/12 | 0.52 | 0.01 | 0.15 | 0.20 |
+| random (raw) | 128 | 0.9 | 517 | 0/12 | 0.73 | 0.14 | 0.20 | 0.24 |
+| BB (raw) | 128 | 0.9 | 517 | 3/12 | 0.83 | 0.34 | 0.26 | 0.16 |
+| BFC (aligned) | 128 | 0.9 | 517 | 1/12 | 0.81 | 0.29 | 0.29 | 0.23 |
+| BFC (raw) | 128 | 0.9 | 517 | 0/12 | 0.82 | 0.36 | 0.32 | 0.22 |
+| WFC (aligned) | 128 | 0.9 | 517 | 1/12 | 0.82 | 0.31 | 0.33 | 0.26 |
+| WFC (raw) | 128 | 0.9 | 517 | 1/12 | 0.85 | 0.40 | 0.35 | 0.37 |
+| scratch (raw, 4 seed-0 networks) | 128 | 286 | 286 | 1/4 | 0.93 | 0.62 | 0.62 | 0.59 |
+| GPTQ-4 | – | 75 | 75 | 9/12 | 0.99 | 0.99 | 0.90 | 0.87 |
+| GPTQ-3 | – | 57 | 57 | 4/12 | 0.98 | 0.97 | 0.82 | 0.78 |
+
+(`codec-scratch-aligned` comes from an earlier, interrupted launch: evidence 16 only, 0/12 pass, exact 0.14. It is kept for completeness.)
+
+Reading:
+- **The additive codec fails every gate.** The best arm, WFC raw, passes 1/12 networks with exact execution 0.40. GPTQ-4 passes 9/12 with exact 0.99.
+- **The shared decoder costs more than it saves.** Each held-out network's code is small (under 1 KiB), but the shared decoder amortized over 36 networks adds 517 KiB per network. That is more than fp16 (286 KiB).
+- **Code precision is not the bottleneck.** 4-bit and 16-bit codes score the same. The limit is what the decoder can express.
+- **Evidence ranks the arms:** weights only < random bases < black-box < white-box (states and edits). Weight-only codes reconstruct neither behavior nor mechanism.
+- **Black-box decisions fit behavior but not mechanism.** BB reaches exact 0.34, but its held-out intervention fidelity (0.16) is below the random-decoder control. Seeing internal states and edits (WFC, BFC) roughly doubles intervention fidelity.
+- **Raw beats aligned for both white-box arms.** Re-Basin alignment does not make the additive basis easier to use.
+- **The 98.6% agreement / 0.8% exact figure was one network** (W, mst_kruskal seed 2, evidence 16). On average, W's agreement is 0.52.
+- **Reconstruction itself is feasible; the shared additive decoder is not.** A block trained from scratch on the same evidence and loss beats every codec arm (exact 0.62, interventions 0.59 on the 4 seed-0 networks). This motivates section C.

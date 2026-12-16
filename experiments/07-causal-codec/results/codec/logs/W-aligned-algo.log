@@ -1,0 +1,48 @@
+/workspace/codec/atlas/codec/codec.py:297: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  loss += float(l)
+{"step": 0, "loss": 5.350116407028e-14, "seconds": 5.130761937005445}
+{"step": 250, "loss": 0.0009357180097140372, "seconds": 9.32532083906699}
+{"step": 500, "loss": 0.00031083992507774383, "seconds": 16.6733872940531}
+{"step": 750, "loss": 0.0018627573153935373, "seconds": 24.838526492007077}
+{"step": 1000, "loss": 0.0036756732151843607, "seconds": 29.144244721974246}
+{"step": 1250, "loss": 0.0009327048319391906, "seconds": 33.44599815597758}
+{"step": 1500, "loss": 0.0017947162850759923, "seconds": 41.39306507608853}
+{"step": 1750, "loss": 0.00017041582032106817, "seconds": 49.428789376979694}
+{"step": 1999, "loss": 0.0014224365586414933, "seconds": 54.86907479807269}
+census/bellman_ford/seed0                  ev    4  agree 0.7597 exact 0.039 trained-fam 0.595 heldout-fam 0.836
+census/bellman_ford/seed0                  ev   16  agree 0.7597 exact 0.039 trained-fam 0.595 heldout-fam 0.836
+census/bellman_ford/seed0                  ev  128  agree 0.7597 exact 0.039 trained-fam 0.595 heldout-fam 0.836
+census/bellman_ford/seed1                  ev    4  agree 0.3160 exact 0.000 trained-fam 0.048 heldout-fam 0.089
+census/bellman_ford/seed1                  ev   16  agree 0.3160 exact 0.000 trained-fam 0.048 heldout-fam 0.089
+census/bellman_ford/seed1                  ev  128  agree 0.3160 exact 0.000 trained-fam 0.048 heldout-fam 0.089
+census/bellman_ford/seed2                  ev    4  agree 0.1567 exact 0.000 trained-fam 0.093 heldout-fam 0.075
+census/bellman_ford/seed2                  ev   16  agree 0.1567 exact 0.000 trained-fam 0.093 heldout-fam 0.075
+census/bellman_ford/seed2                  ev  128  agree 0.1567 exact 0.000 trained-fam 0.093 heldout-fam 0.075
+census/dfs/seed0                           ev    4  agree 0.1822 exact 0.000 trained-fam 0.101 heldout-fam 0.077
+census/dfs/seed0                           ev   16  agree 0.1822 exact 0.000 trained-fam 0.101 heldout-fam 0.077
+census/dfs/seed0                           ev  128  agree 0.1822 exact 0.000 trained-fam 0.101 heldout-fam 0.077
+census/dfs/seed1                           ev    4  agree 0.1680 exact 0.000 trained-fam 0.031 heldout-fam 0.034
+census/dfs/seed1                           ev   16  agree 0.1680 exact 0.000 trained-fam 0.031 heldout-fam 0.034
+census/dfs/seed1                           ev  128  agree 0.1680 exact 0.000 trained-fam 0.031 heldout-fam 0.034
+census/dfs/seed2                           ev    4  agree 0.0372 exact 0.000 trained-fam 0.130 heldout-fam 0.077
+census/dfs/seed2                           ev   16  agree 0.0372 exact 0.000 trained-fam 0.130 heldout-fam 0.077
+census/dfs/seed2                           ev  128  agree 0.0372 exact 0.000 trained-fam 0.130 heldout-fam 0.077
+census/mst_kruskal/seed0                   ev    4  agree 0.7568 exact 0.086 trained-fam 0.153 heldout-fam 0.363
+census/mst_kruskal/seed0                   ev   16  agree 0.7568 exact 0.086 trained-fam 0.153 heldout-fam 0.363
+census/mst_kruskal/seed0                   ev  128  agree 0.7568 exact 0.086 trained-fam 0.153 heldout-fam 0.363
+census/mst_kruskal/seed1                   ev    4  agree 0.9747 exact 0.008 trained-fam 0.239 heldout-fam 0.477
+census/mst_kruskal/seed1                   ev   16  agree 0.9747 exact 0.008 trained-fam 0.239 heldout-fam 0.477
+census/mst_kruskal/seed1                   ev  128  agree 0.9747 exact 0.008 trained-fam 0.239 heldout-fam 0.477
+census/mst_kruskal/seed2                   ev    4  agree 0.9857 exact 0.008 trained-fam 0.257 heldout-fam 0.133
+census/mst_kruskal/seed2                   ev   16  agree 0.9857 exact 0.008 trained-fam 0.257 heldout-fam 0.133
+census/mst_kruskal/seed2                   ev  128  agree 0.9857 exact 0.008 trained-fam 0.257 heldout-fam 0.133
+census/mst_prim/seed0                      ev    4  agree 0.6459 exact 0.000 trained-fam 0.308 heldout-fam 0.222
+census/mst_prim/seed0                      ev   16  agree 0.6459 exact 0.000 trained-fam 0.308 heldout-fam 0.222
+census/mst_prim/seed0                      ev  128  agree 0.6459 exact 0.000 trained-fam 0.308 heldout-fam 0.222
+census/mst_prim/seed1                      ev    4  agree 0.6136 exact 0.000 trained-fam 0.058 heldout-fam 0.272
+census/mst_prim/seed1                      ev   16  agree 0.6136 exact 0.000 trained-fam 0.058 heldout-fam 0.272
+census/mst_prim/seed1                      ev  128  agree 0.6136 exact 0.000 trained-fam 0.058 heldout-fam 0.272
+census/mst_prim/seed2                      ev    4  agree 0.6208 exact 0.000 trained-fam 0.117 heldout-fam 0.058
+census/mst_prim/seed2                      ev   16  agree 0.6208 exact 0.000 trained-fam 0.117 heldout-fam 0.058
+census/mst_prim/seed2                      ev  128  agree 0.6208 exact 0.000 trained-fam 0.117 heldout-fam 0.058

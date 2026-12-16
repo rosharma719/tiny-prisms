@@ -1,0 +1,5 @@
+held_algo census/bellman_ford/seed0            ev   16 pretrained exact 0.000 exact32 0.000 agree 0.6296 traj 1.020 heldout-fam 0.132
+held_algo census/bellman_ford/seed0            ev  128 pretrained exact 0.016 exact32 0.000 agree 0.6696 traj 0.878 heldout-fam 0.267
+held_algo census/bellman_ford/seed1            ev   16 pretrained exact 0.000 exact32 0.000 agree 0.6405 traj 0.802 heldout-fam 0.055
+held_algo census/bellman_ford/seed1            ev  128 pretrained exact 0.000 exact32 0.000 agree 0.6463 traj 0.807 heldout-fam 0.020
+held_algo census/bellman_ford/seed2            ev   16 pretrained exact 0.000 exact32 0.000 agree 0.5447 traj 0.944 heldout-fam 0.198
