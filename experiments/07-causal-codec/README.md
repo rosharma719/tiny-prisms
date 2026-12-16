@@ -242,3 +242,24 @@ Reading:
 - **bridges is correct but never settles** at larger sizes. Its decisions keep changing after loop 8 while staying right, so agreement metrics will undercount reconstructions there.
 - For the remaining algorithms, 32-node agreement is a fair proxy, and 64 nodes is past most teachers' range.
 - **Consequence for Stage 0 and every 32-node agreement number:** report agreement only where the teacher itself is correct and settled, or compare against ground truth directly.
+
+**Evaluation axes from here on.** Report these separately:
+- teacher correctness (ground truth, `results/teacher-sizes.json`);
+- teacher agreement (every metric above);
+- recipient correctness (reconstruction vs ground truth, using `results/targets.npz` for eval16/32/64);
+- convergence fidelity (whether settling and its timing are preserved).
+
+**Teacher classes** are computed from measured dynamics, never from algorithm names. At the evaluation size, *qualified* means correct (≥0.95 exact at loop 8) and settled (≥0.95 unchanged from loop 8 to 16); *unsettled* means correct but not settled; *unqualified* means incorrect, incomplete or unstable.
+- At 16 nodes: 31 qualified, 2 unsettled (bridges seeds 1 and 2), 3 unqualified (Floyd–Warshall).
+- At 32 nodes: 23 qualified.
+- All 12 held-out-algorithm networks are qualified at 16 nodes.
+
+The accumulation summary prints the preregistered aggregate ("all") plus a panel per class.
+
+**Temporal regimes to recover from observed dynamics, never as labels:**
+- convergent (most teachers);
+- problem-dependent horizon (DFS);
+- correct without settling (bridges);
+- unstable under more computation (Floyd–Warshall).
+
+Functional importance should be measured as a distribution over horizons (e.g. 1–16 loops), not at one fixed horizon.
