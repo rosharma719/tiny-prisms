@@ -59,3 +59,18 @@ Interpretation plan:
 ### Preliminary acquisition update (researcher report, incomplete)
 
 The first approximately 60 runs reportedly showed near-zero correlation between source edit fidelity and target acquisition speed, with similar learning speed across supervision arms. Both acquisition sets reportedly still running, now 573 total planned fits. No full table, manifest, confidence intervals, per-target panels or raw results supplied. Treat this as preliminary, not evidence of equivalence or a definitive null; completion-order selection may matter. Do not use reconstruction as a proxy for acquisition. Report paired within-target contrasts, source-cluster uncertainty, actual source/target compute, and whether confidence bounds exclude practically meaningful acquisition advantages. Preserve the census evidence banks for offline matched-evidence analysis; leave GPU queue unchanged. No live pod status verified.
+
+
+### Completed core acquisition set (researcher report, 2026-12-16)
+
+363/363 core fits: 324 recipient, 27 native teacher, 12 scratch. AUC of exact-match learning curve during output-only fine-tuning on an unseen algorithm. Higher is better. Reported values (not audited against raw files):
+
+| Source | b | bc | bt | btc | Native | Paired btc minus b (reported interval) |
+|---|---:|---:|---:|---:|---:|---|
+| Bellman-Ford | .385 | .395 | .381 | .395 | .386 | +.010 [.002,.018] |
+| DFS | .418 | .428 | .435 | .447 | .479 | +.029 [.015,.044] |
+| mst_kruskal | .101 | .103 | .095 | .098 | .124 | -.004 (no reported detectable effect) |
+
+Reported source causal fidelity versus acquisition correlation within each source between -.03 and +.03 (108 recipient-target fits per source; repeated recipient/checkpoint observations are not independent). Kruskal arms do not differ detectably on reported acquisition metrics. Native DFS initializes better than all recipients; recipients retain better edit-following on the new task (+.11 to +.14 compared with native, as reported). Recipient AUC exceeds scratch only modestly on Bellman-Ford (+.03 to +.04) and reportedly not on Kruskal. Scratch absolute rows, paired-unit manifest and interval construction not supplied. Small positive Bellman-Ford/DFS contrasts are not zero; source training cost differs (~1.8x for causal arms), so they do not establish matched-compute benefit. Acquisition result is specific to full fine-tuning of recipients, not a test of independent executable context reuse or frozen-component acquisition. No causal-fidelity surrogate for acquisition established. Preserve nested source/recipient/target structure for inference; report paired effects and uncertainty, not a definitive equivalence claim from near-zero correlations.
+
+Extra 210 fits (Prim and compute-matched) remain incomplete at report time (133–140 completed). Do not treat as completed. Researcher intends to copy artifacts, stop pod early, and commit raw results/script separately. No live job control or raw data access by this writer.
