@@ -125,6 +125,16 @@ def compare(dec, ref, outputs):
     return per_loop.tolist(), wrong, n_dec
 
 
+def first_divergence(dec, ref, outputs, B):
+    """Loop (1..8) of the first decision differing from the teacher's, per execution; 0 = never. Histogram + mean."""
+    diff = torch.zeros(B, Fr.LOOPS, dtype=torch.bool, device=next(iter(ref.values())).device)
+    for n, _ in outputs:
+        diff |= (dec[n] != ref[n]).reshape(B, Fr.LOOPS, -1).any(-1)
+    first = torch.where(diff.any(1), diff.float().argmax(1) + 1, torch.zeros(B, device=diff.device)).long()
+    return {"histogram": torch.bincount(first, minlength=Fr.LOOPS + 1).tolist(),
+            "mean_loop_if_diverged": first[first > 0].float().mean().item() if (first > 0).any() else None}
+
+
 def side_bits(fixed, positions):
     """log2 C(positions, k) per execution: bits to name which decisions the oracle corrected."""
     k = fixed.double()
@@ -142,6 +152,7 @@ def diagnose(sb, ctx):
 
     dec, _ = rollout(sb, head, outputs, x)
     per_loop, wrong, n_dec = compare(dec, ref, outputs)
+    out["first_divergence"] = first_divergence(dec, ref, outputs, len(m))
     p = 1 - wrong.float().mean().item() / n_dec
     out["structure"] = {"per_loop_agree": per_loop, "final_agree": p, "decisions_per_execution": n_dec,
                         "exact": (wrong == 0).float().mean().item(), "exact_if_independent": p ** n_dec,
@@ -158,7 +169,8 @@ def diagnose(sb, ctx):
     exact_l = torch.ones(len(m), Fr.LOOPS, dtype=torch.bool, device=m.device)
     for n, _ in outputs:
         exact_l &= (forced[n] == ref[n]).reshape(len(m), Fr.LOOPS, -1).all(-1)
-    out["forced"] = {"per_loop_agree": f_loop, "final_exact": (f_wrong == 0).float().mean().item(),
+    fd_forced = first_divergence(forced, ref, outputs, len(m))
+    out["forced"] = {"first_divergence": fd_forced, "per_loop_agree": f_loop, "final_exact": (f_wrong == 0).float().mean().item(),
                      "every_loop_exact": exact_l.all(1).float().mean().item(),
                      "per_loop_exact": exact_l.float().mean(0).tolist()}
 
@@ -359,6 +371,7 @@ def main():
     p.add_argument("--cond", default="raw")
     p.add_argument("--evidence", type=int, default=128)
     p.add_argument("--bits", type=int, default=16)
+    p.add_argument("--size", default="eval16", choices=["eval16", "eval32"], help="evaluation graphs")
     p.add_argument("--which", choices=["all", "train", "held"], default="held", help="executor: which networks")
     p.add_argument("--limit", type=int, default=None, help="at most this many test networks")
     p.add_argument("--device", default="cuda")
@@ -390,9 +403,10 @@ def main():
         have = set(sv["codes"]) | {n for n, f in sv.get("fitted", {}).items() if f"pretrained-{a.evidence}" in f}
         test = [e for e in test if e["name"] in have and (a.which == "all" or (e["name"] in sv["codes"]) == (a.which == "train"))]
     test = test[:a.limit] if a.limit else test
-    ctxs = {e["name"]: context_from(e, flats[e["name"]], evals, dev) for e in test}
+    ctxs = {e["name"]: context_from(e, flats[e["name"]], evals, dev, split=a.size) for e in test}
     check_loop(next(iter(ctxs.values())))
-    tag = f"gptq{a.gptq}-{a.cond}-{a.split}" if a.gptq else f"{Path(a.pt).stem}-ev{a.evidence}-b{a.bits}"
+    tag = (f"gptq{a.gptq}-{a.cond}-{a.split}" if a.gptq else f"{Path(a.pt).stem}-ev{a.evidence}-b{a.bits}") + \
+        ("" if a.size == "eval16" else f"-{a.size}")
     rows = {}
     for name, sb in students(a, test, flats, {n: c["blk"] for n, c in ctxs.items()}, ctxs, dev):
         r = diagnose(sb, ctxs[name])
@@ -413,6 +427,9 @@ def report(rows):
     print(f"exact {mean([r['structure']['exact'] for r in R]):.3f}   if independent {mean([r['structure']['exact_if_independent'] for r in R]):.3f}"
           f"   final agree {mean([r['structure']['final_agree'] for r in R]):.4f}"
           f"   wrong per failed execution {mean([r['structure']['wrong_per_failed_execution'] for r in R]):.2f}")
+    for label, key in (("autonomous", None), ("forced", "forced")):
+        h = [sum(x) for x in zip(*[(r[key]["first_divergence"] if key else r["first_divergence"])["histogram"] for r in R])]
+        print(f"first divergent loop ({label}): never {h[0]}  " + " ".join(f"L{l}:{h[l]}" for l in range(1, len(h))))
     print("autonomous agree by loop " + " ".join(f"{mean([r['structure']['per_loop_agree'][l] for r in R]):.3f}" for l in range(Fr.LOOPS)))
     print("forced     agree by loop " + " ".join(f"{mean([r['forced']['per_loop_agree'][l] for r in R]):.3f}" for l in range(Fr.LOOPS)))
     print("forced     exact by loop " + " ".join(f"{mean([r['forced']['per_loop_exact'][l] for r in R]):.3f}" for l in range(Fr.LOOPS)))

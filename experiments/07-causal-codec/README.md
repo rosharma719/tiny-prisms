@@ -207,3 +207,18 @@ Reading:
 - **Raw beats aligned for both white-box arms.** Re-Basin alignment does not make the additive basis easier to use.
 - **The 98.6% agreement / 0.8% exact figure was one network** (W, mst_kruskal seed 2, evidence 16). On average, W's agreement is 0.52.
 - **Reconstruction itself is feasible; the shared additive decoder is not.** A block trained from scratch on the same evidence and loss beats every codec arm (exact 0.62, interventions 0.59 on the 4 seed-0 networks). This motivates section C.
+
+## D. Next iteration (planned after the frozen queue; diagnosis before any new architecture)
+
+Interpreting C: a negative accumulation curve counts against this combination of representation, executor and acquisition procedure. It cannot show that computational population learning itself fails. The Reconstruction gate is still unresolved.
+
+1. **Where does DFS reconstruction break?** Run on the saved Stage 0 DFS block (`executor-indep-dfs-save.pt`) with `atlas/codec/failure.py`, at 16 and 32 nodes (`--size eval32`):
+   - teacher-forced vs autonomous execution, and the first divergent loop for each;
+   - single-component oracles, the all-continuous oracle and the everything-replaced oracle;
+   - margin-conditioned bit corrections;
+   - interventions at loops 1–3.
+
+   Teacher correctness against ground truth by size and loop count comes from `atlas/codec/teacher_sizes.py`, so teacher agreement and algorithmic correctness are reported separately.
+2. **Is the teachers' functional geometry compressible?** Finite-horizon sensitivity G_H = Σ_k J_kᵀJ_k for H = 1, 2, 4, 8. Because the processors have thresholds, supplement it with finite perturbations and measured decision flips. Compare equal-rank PCA, observability, balanced and random subspaces. The quantity that matters is autonomous execution fidelity versus retained dimension.
+3. **Does functional geometry transfer?** In this order: unseen graphs, function-preserving permutations, seeds of the same algorithm, other algorithms, then other architectures. Use linear alignment and ridge first.
+4. **Can direct identification beat neural reconstruction?** Fit the transition with regularized linear regression, low-rank nonlinear regression, paired hidden-state fitting, derivative-constrained fitting and intervention-constrained fitting.
