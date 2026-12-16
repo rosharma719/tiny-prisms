@@ -1,0 +1,24 @@
+{
+  "nets": [
+    "census/mst_kruskal/seed1",
+    "census/mst_kruskal/seed2"
+  ],
+  "arms": [
+    "b",
+    "bt",
+    "bc",
+    "btc"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "steps": 1000,
+  "batch": 8,
+  "evidence": 128,
+  "lr": 0.001,
+  "device": "cuda",
+  "tag": "e2-mst_kruskal-t12",
+  "eval_every": 250
+}

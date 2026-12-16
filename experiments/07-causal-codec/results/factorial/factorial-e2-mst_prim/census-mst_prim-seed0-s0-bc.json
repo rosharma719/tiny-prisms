@@ -1,0 +1,657 @@
+{
+  "net": "census/mst_prim/seed0",
+  "seed": 0,
+  "arm": "bc",
+  "curve": [
+    {
+      "step": 0,
+      "train_seconds": 0.0,
+      "agree": 0.57232666015625,
+      "exact": 0.0,
+      "families": {
+        "shift@1": [
+          32,
+          81
+        ],
+        "swap@1": [
+          45,
+          130
+        ],
+        "shift@2": [
+          24,
+          86
+        ],
+        "swap@2": [
+          29,
+          102
+        ],
+        "shift@3": [
+          16,
+          82
+        ],
+        "swap@3": [
+          14,
+          68
+        ],
+        "delete@1": [
+          23,
+          162
+        ],
+        "delete@2": [
+          29,
+          167
+        ],
+        "negate@1": [
+          316,
+          558
+        ],
+        "negate@2": [
+          264,
+          430
+        ]
+      },
+      "trained_families": 0.3258145363408521,
+      "heldout_families": 0.4512610770279482,
+      "self_edit_families": {
+        "shift@1": {
+          "right": 23,
+          "count": 81,
+          "all_right": 1175,
+          "all_count": 2048,
+          "whole": 0.0
+        },
+        "swap@1": {
+          "right": 39,
+          "count": 130,
+          "all_right": 1167,
+          "all_count": 2048,
+          "whole": 0.0
+        },
+        "shift@2": {
+          "right": 35,
+          "count": 86,
+          "all_right": 1169,
+          "all_count": 2048,
+          "whole": 0.0
+        },
+        "swap@2": {
+          "right": 39,
+          "count": 102,
+          "all_right": 1174,
+          "all_count": 2048,
+          "whole": 0.0
+        },
+        "shift@3": {
+          "right": 34,
+          "count": 82,
+          "all_right": 1169,
+          "all_count": 2048,
+          "whole": 0.0
+        },
+        "swap@3": {
+          "right": 17,
+          "count": 68,
+          "all_right": 1158,
+          "all_count": 2048,
+          "whole": 0.0
+        },
+        "delete@1": {
+          "right": 23,
+          "count": 162,
+          "all_right": 1099,
+          "all_count": 2048,
+          "whole": 0.0
+        },
+        "delete@2": {
+          "right": 45,
+          "count": 167,
+          "all_right": 1129,
+          "all_count": 2048,
+          "whole": 0.0
+        },
+        "negate@1": {
+          "right": 39,
+          "count": 558,
+          "all_right": 739,
+          "all_count": 2048,
+          "whole": 0.0
+        },
+        "negate@2": {
+          "right": 47,
+          "count": 430,
+          "all_right": 819,
+          "all_count": 2048,
+          "whole": 0.0
+        }
+      },
+      "self_edit_trained": 0.3408521303258145,
+      "self_edit_heldout": 0.13974096796182686,
+      "trajectory": 1.297666922211647,
+      "exact32": 0.0
+    },
+    {
+      "step": 250,
+      "train_seconds": 25.735773284570314,
+      "graph_loops": 57936,
+      "decision_elements": 463488,
+      "state_elements": 0,
+      "graphs": 2000,
+      "edit_queries": 2000,
+      "agree": 0.88238525390625,
+      "exact": 0.1953125,
+      "families": {
+        "shift@1": [
+          33,
+          81
+        ],
+        "swap@1": [
+          56,
+          130
+        ],
+        "shift@2": [
+          25,
+          86
+        ],
+        "swap@2": [
+          31,
+          102
+        ],
+        "shift@3": [
+          28,
+          82
+        ],
+        "swap@3": [
+          27,
+          68
+        ],
+        "delete@1": [
+          25,
+          162
+        ],
+        "delete@2": [
+          23,
+          167
+        ],
+        "negate@1": [
+          45,
+          558
+        ],
+        "negate@2": [
+          49,
+          430
+        ]
+      },
+      "trained_families": 0.3634085213032581,
+      "heldout_families": 0.13428766189502386,
+      "self_edit_families": {
+        "shift@1": {
+          "right": 45,
+          "count": 81,
+          "all_right": 1801,
+          "all_count": 2048,
+          "whole": 0.15625
+        },
+        "swap@1": {
+          "right": 70,
+          "count": 130,
+          "all_right": 1783,
+          "all_count": 2048,
+          "whole": 0.1328125
+        },
+        "shift@2": {
+          "right": 46,
+          "count": 86,
+          "all_right": 1802,
+          "all_count": 2048,
+          "whole": 0.1640625
+        },
+        "swap@2": {
+          "right": 47,
+          "count": 102,
+          "all_right": 1800,
+          "all_count": 2048,
+          "whole": 0.1953125
+        },
+        "shift@3": {
+          "right": 53,
+          "count": 82,
+          "all_right": 1806,
+          "all_count": 2048,
+          "whole": 0.1328125
+        },
+        "swap@3": {
+          "right": 41,
+          "count": 68,
+          "all_right": 1824,
+          "all_count": 2048,
+          "whole": 0.171875
+        },
+        "delete@1": {
+          "right": 38,
+          "count": 162,
+          "all_right": 1716,
+          "all_count": 2048,
+          "whole": 0.015625
+        },
+        "delete@2": {
+          "right": 40,
+          "count": 167,
+          "all_right": 1699,
+          "all_count": 2048,
+          "whole": 0.0078125
+        },
+        "negate@1": {
+          "right": 259,
+          "count": 558,
+          "all_right": 1312,
+          "all_count": 2048,
+          "whole": 0.015625
+        },
+        "negate@2": {
+          "right": 258,
+          "count": 430,
+          "all_right": 1228,
+          "all_count": 2048,
+          "whole": 0.0
+        }
+      },
+      "self_edit_trained": 0.5213032581453634,
+      "self_edit_heldout": 0.46966598500340834,
+      "trajectory": 1.816387102007866,
+      "exact32": 0.0
+    },
+    {
+      "step": 500,
+      "train_seconds": 52.215035030734725,
+      "graph_loops": 115840,
+      "decision_elements": 926720,
+      "state_elements": 0,
+      "graphs": 4000,
+      "edit_queries": 4000,
+      "agree": 0.9080810546875,
+      "exact": 0.359375,
+      "families": {
+        "shift@1": [
+          34,
+          81
+        ],
+        "swap@1": [
+          53,
+          130
+        ],
+        "shift@2": [
+          23,
+          86
+        ],
+        "swap@2": [
+          23,
+          102
+        ],
+        "shift@3": [
+          22,
+          82
+        ],
+        "swap@3": [
+          19,
+          68
+        ],
+        "delete@1": [
+          27,
+          162
+        ],
+        "delete@2": [
+          30,
+          167
+        ],
+        "negate@1": [
+          43,
+          558
+        ],
+        "negate@2": [
+          45,
+          430
+        ]
+      },
+      "trained_families": 0.3333333333333333,
+      "heldout_families": 0.12678936605316973,
+      "self_edit_families": {
+        "shift@1": {
+          "right": 40,
+          "count": 81,
+          "all_right": 1834,
+          "all_count": 2048,
+          "whole": 0.234375
+        },
+        "swap@1": {
+          "right": 77,
+          "count": 130,
+          "all_right": 1837,
+          "all_count": 2048,
+          "whole": 0.2109375
+        },
+        "shift@2": {
+          "right": 43,
+          "count": 86,
+          "all_right": 1825,
+          "all_count": 2048,
+          "whole": 0.2421875
+        },
+        "swap@2": {
+          "right": 54,
+          "count": 102,
+          "all_right": 1843,
+          "all_count": 2048,
+          "whole": 0.21875
+        },
+        "shift@3": {
+          "right": 44,
+          "count": 82,
+          "all_right": 1833,
+          "all_count": 2048,
+          "whole": 0.2578125
+        },
+        "swap@3": {
+          "right": 35,
+          "count": 68,
+          "all_right": 1848,
+          "all_count": 2048,
+          "whole": 0.28125
+        },
+        "delete@1": {
+          "right": 41,
+          "count": 162,
+          "all_right": 1753,
+          "all_count": 2048,
+          "whole": 0.078125
+        },
+        "delete@2": {
+          "right": 34,
+          "count": 167,
+          "all_right": 1760,
+          "all_count": 2048,
+          "whole": 0.046875
+        },
+        "negate@1": {
+          "right": 273,
+          "count": 558,
+          "all_right": 1341,
+          "all_count": 2048,
+          "whole": 0.015625
+        },
+        "negate@2": {
+          "right": 240,
+          "count": 430,
+          "all_right": 1134,
+          "all_count": 2048,
+          "whole": 0.0
+        }
+      },
+      "self_edit_trained": 0.5363408521303258,
+      "self_edit_heldout": 0.4546693933197001,
+      "trajectory": 1.4856784790754318,
+      "exact32": 0.03125
+    },
+    {
+      "step": 750,
+      "train_seconds": 77.9530096470844,
+      "graph_loops": 173936,
+      "decision_elements": 1391488,
+      "state_elements": 0,
+      "graphs": 6000,
+      "edit_queries": 6000,
+      "agree": 0.92303466796875,
+      "exact": 0.4453125,
+      "families": {
+        "shift@1": [
+          46,
+          81
+        ],
+        "swap@1": [
+          60,
+          130
+        ],
+        "shift@2": [
+          35,
+          86
+        ],
+        "swap@2": [
+          39,
+          102
+        ],
+        "shift@3": [
+          26,
+          82
+        ],
+        "swap@3": [
+          27,
+          68
+        ],
+        "delete@1": [
+          34,
+          162
+        ],
+        "delete@2": [
+          30,
+          167
+        ],
+        "negate@1": [
+          50,
+          558
+        ],
+        "negate@2": [
+          54,
+          430
+        ]
+      },
+      "trained_families": 0.45112781954887216,
+      "heldout_families": 0.15064758009543286,
+      "self_edit_families": {
+        "shift@1": {
+          "right": 42,
+          "count": 81,
+          "all_right": 1873,
+          "all_count": 2048,
+          "whole": 0.3125
+        },
+        "swap@1": {
+          "right": 82,
+          "count": 130,
+          "all_right": 1872,
+          "all_count": 2048,
+          "whole": 0.28125
+        },
+        "shift@2": {
+          "right": 46,
+          "count": 86,
+          "all_right": 1874,
+          "all_count": 2048,
+          "whole": 0.3359375
+        },
+        "swap@2": {
+          "right": 64,
+          "count": 102,
+          "all_right": 1877,
+          "all_count": 2048,
+          "whole": 0.34375
+        },
+        "shift@3": {
+          "right": 42,
+          "count": 82,
+          "all_right": 1870,
+          "all_count": 2048,
+          "whole": 0.34375
+        },
+        "swap@3": {
+          "right": 38,
+          "count": 68,
+          "all_right": 1884,
+          "all_count": 2048,
+          "whole": 0.3046875
+        },
+        "delete@1": {
+          "right": 28,
+          "count": 162,
+          "all_right": 1760,
+          "all_count": 2048,
+          "whole": 0.046875
+        },
+        "delete@2": {
+          "right": 31,
+          "count": 167,
+          "all_right": 1774,
+          "all_count": 2048,
+          "whole": 0.0859375
+        },
+        "negate@1": {
+          "right": 110,
+          "count": 558,
+          "all_right": 1384,
+          "all_count": 2048,
+          "whole": 0.015625
+        },
+        "negate@2": {
+          "right": 140,
+          "count": 430,
+          "all_right": 1451,
+          "all_count": 2048,
+          "whole": 0.0078125
+        }
+      },
+      "self_edit_trained": 0.5864661654135338,
+      "self_edit_heldout": 0.26516700749829586,
+      "trajectory": 1.3207728639245033,
+      "exact32": 0.09375
+    },
+    {
+      "step": 1000,
+      "train_seconds": 104.88972324400675,
+      "graph_loops": 231872,
+      "decision_elements": 1854976,
+      "state_elements": 0,
+      "graphs": 8000,
+      "edit_queries": 8000,
+      "agree": 0.9256591796875,
+      "exact": 0.40625,
+      "families": {
+        "shift@1": [
+          43,
+          81
+        ],
+        "swap@1": [
+          68,
+          130
+        ],
+        "shift@2": [
+          38,
+          86
+        ],
+        "swap@2": [
+          43,
+          102
+        ],
+        "shift@3": [
+          29,
+          82
+        ],
+        "swap@3": [
+          32,
+          68
+        ],
+        "delete@1": [
+          26,
+          162
+        ],
+        "delete@2": [
+          40,
+          167
+        ],
+        "negate@1": [
+          53,
+          558
+        ],
+        "negate@2": [
+          60,
+          430
+        ]
+      },
+      "trained_families": 0.48120300751879697,
+      "heldout_families": 0.16359918200409,
+      "self_edit_families": {
+        "shift@1": {
+          "right": 43,
+          "count": 81,
+          "all_right": 1870,
+          "all_count": 2048,
+          "whole": 0.296875
+        },
+        "swap@1": {
+          "right": 84,
+          "count": 130,
+          "all_right": 1877,
+          "all_count": 2048,
+          "whole": 0.328125
+        },
+        "shift@2": {
+          "right": 43,
+          "count": 86,
+          "all_right": 1877,
+          "all_count": 2048,
+          "whole": 0.375
+        },
+        "swap@2": {
+          "right": 63,
+          "count": 102,
+          "all_right": 1869,
+          "all_count": 2048,
+          "whole": 0.3203125
+        },
+        "shift@3": {
+          "right": 45,
+          "count": 82,
+          "all_right": 1891,
+          "all_count": 2048,
+          "whole": 0.34375
+        },
+        "swap@3": {
+          "right": 43,
+          "count": 68,
+          "all_right": 1888,
+          "all_count": 2048,
+          "whole": 0.34375
+        },
+        "delete@1": {
+          "right": 28,
+          "count": 162,
+          "all_right": 1746,
+          "all_count": 2048,
+          "whole": 0.0390625
+        },
+        "delete@2": {
+          "right": 31,
+          "count": 167,
+          "all_right": 1761,
+          "all_count": 2048,
+          "whole": 0.046875
+        },
+        "negate@1": {
+          "right": 114,
+          "count": 558,
+          "all_right": 1392,
+          "all_count": 2048,
+          "whole": 0.015625
+        },
+        "negate@2": {
+          "right": 191,
+          "count": 430,
+          "all_right": 1470,
+          "all_count": 2048,
+          "whole": 0.0
+        }
+      },
+      "self_edit_trained": 0.5839598997493735,
+      "self_edit_heldout": 0.30811179277436945,
+      "trajectory": 1.2975227236747742,
+      "exact32": 0.15625
+    }
+  ]
+}

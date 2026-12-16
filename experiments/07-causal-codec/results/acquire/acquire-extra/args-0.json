@@ -1,0 +1,24 @@
+{
+  "dirs": [
+    "factorial-e2-mst_prim",
+    "factorial-e2-matched"
+  ],
+  "target_seed": 0,
+  "steps": 300,
+  "curve": [
+    0,
+    25,
+    50,
+    100,
+    200,
+    300
+  ],
+  "batch": 8,
+  "evidence": 128,
+  "lr": 0.001,
+  "shard": 0,
+  "of": 2,
+  "device": "cuda",
+  "tag": "extra",
+  "list": false
+}

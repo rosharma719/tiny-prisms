@@ -1,0 +1,24 @@
+{
+  "nets": [
+    "census/bellman_ford/seed0",
+    "census/dfs/seed0",
+    "census/mst_kruskal/seed0",
+    "census/mst_prim/seed0"
+  ],
+  "arms": [
+    "b",
+    "bt"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "steps": 1812,
+  "batch": 8,
+  "evidence": 128,
+  "lr": 0.001,
+  "device": "cuda",
+  "tag": "e2-matched",
+  "eval_every": 250
+}

@@ -1,0 +1,99 @@
+324 recipient, 27 native, 12 scratch runs
+
+Means over (teacher, seed, target); exact0 = before fine-tuning
+source        init        n       auc    exact0     exact   heldout self_edit   exact32
+bellman_ford  b          27     0.385     0.026     0.424     0.292     0.364     0.234
+bellman_ford  bc         27     0.395     0.016     0.439     0.272     0.368     0.257
+bellman_ford  bt         27     0.381     0.023     0.434     0.314     0.356     0.244
+bellman_ford  btc        27     0.395     0.019     0.444     0.335     0.354     0.233
+bellman_ford  native      9     0.386     0.032     0.427     0.340     0.366     0.243
+dfs           b          27     0.418     0.058     0.512     0.272     0.402     0.241
+dfs           bc         27     0.428     0.059     0.515     0.250     0.398     0.252
+dfs           bt         27     0.435     0.036     0.522     0.265     0.399     0.256
+dfs           btc        27     0.447     0.056     0.550     0.242     0.424     0.257
+dfs           native      9     0.479     0.016     0.566     0.235     0.288     0.288
+mst_kruskal   b          27     0.101     0.000     0.181     0.139     0.279     0.012
+mst_kruskal   bc         27     0.103     0.000     0.179     0.137     0.276     0.010
+mst_kruskal   bt         27     0.095     0.000     0.167     0.160     0.271     0.010
+mst_kruskal   btc        27     0.098     0.000     0.175     0.209     0.249     0.013
+mst_kruskal   native      9     0.124     0.000     0.205     0.103     0.220     0.014
+(any)         scratch    12     0.315     0.042     0.379     0.236     0.354     0.180
+
+Paired contrasts (mean [95% interval], units > 0)
+  bellman_ford    bt-b        auc       -0.004 [-0.012, +0.003]  12/27
+  bellman_ford    bt-b        exact     +0.010 [-0.006, +0.026]  14/27
+  bellman_ford    bt-b        self_edit -0.008 [-0.043, +0.027]  12/27
+  bellman_ford    bc-b        auc       +0.010 [-0.002, +0.022]  13/27
+  bellman_ford    bc-b        exact     +0.015 [-0.001, +0.031]  12/27
+  bellman_ford    bc-b        self_edit +0.004 [-0.021, +0.029]  14/27
+  bellman_ford   btc-b        auc       +0.010 [+0.002, +0.018]  17/27
+  bellman_ford   btc-b        exact     +0.021 [+0.005, +0.036]  14/27
+  bellman_ford   btc-b        self_edit -0.010 [-0.059, +0.038]  11/27
+  bellman_ford   btc-bt       auc       +0.014 [+0.004, +0.024]  15/27
+  bellman_ford   btc-bt       exact     +0.011 [-0.004, +0.025]  9/27
+  bellman_ford   btc-bt       self_edit -0.002 [-0.031, +0.027]  12/27
+  bellman_ford     b-scratch  auc       +0.033 [+0.006, +0.060]  14/27
+  bellman_ford     b-scratch  exact     +0.036 [+0.006, +0.065]  11/27
+  bellman_ford     b-scratch  self_edit -0.052 [-0.089, -0.015]  10/27
+  bellman_ford   btc-scratch  auc       +0.043 [+0.011, +0.075]  13/27
+  bellman_ford   btc-scratch  exact     +0.056 [+0.016, +0.096]  13/27
+  bellman_ford   btc-scratch  self_edit -0.062 [-0.106, -0.018]  8/27
+  bellman_ford   btc-native   auc       +0.009 [-0.009, +0.026]  16/27
+  bellman_ford   btc-native   exact     +0.017 [-0.013, +0.048]  13/27
+  bellman_ford   btc-native   self_edit -0.012 [-0.057, +0.032]  12/27
+  bellman_ford     b-native   auc       -0.001 [-0.018, +0.016]  15/27
+  bellman_ford     b-native   exact     -0.003 [-0.033, +0.027]  9/27
+  bellman_ford     b-native   self_edit -0.002 [-0.055, +0.051]  14/27
+  dfs             bt-b        auc       +0.017 [+0.006, +0.029]  18/27
+  dfs             bt-b        exact     +0.010 [-0.006, +0.027]  15/27
+  dfs             bt-b        self_edit -0.004 [-0.041, +0.034]  14/27
+  dfs             bc-b        auc       +0.010 [-0.000, +0.021]  17/27
+  dfs             bc-b        exact     +0.003 [-0.017, +0.024]  13/27
+  dfs             bc-b        self_edit -0.004 [-0.044, +0.036]  11/27
+  dfs            btc-b        auc       +0.029 [+0.015, +0.044]  20/27
+  dfs            btc-b        exact     +0.039 [+0.018, +0.060]  18/27
+  dfs            btc-b        self_edit +0.022 [-0.033, +0.076]  13/27
+  dfs            btc-bt       auc       +0.012 [+0.000, +0.024]  17/27
+  dfs            btc-bt       exact     +0.029 [+0.011, +0.046]  16/27
+  dfs            btc-bt       self_edit +0.025 [-0.030, +0.080]  11/27
+  dfs              b-scratch  auc       -0.002 [-0.013, +0.009]  12/27
+  dfs              b-scratch  exact     +0.007 [-0.010, +0.025]  8/27
+  dfs              b-scratch  self_edit -0.015 [-0.062, +0.033]  13/27
+  dfs            btc-scratch  auc       +0.027 [+0.014, +0.041]  20/27
+  dfs            btc-scratch  exact     +0.046 [+0.021, +0.071]  15/27
+  dfs            btc-scratch  self_edit +0.007 [-0.060, +0.074]  10/27
+  dfs            btc-native   auc       -0.032 [-0.058, -0.005]  13/27
+  dfs            btc-native   exact     -0.016 [-0.049, +0.017]  13/27
+  dfs            btc-native   self_edit +0.136 [+0.055, +0.216]  20/27
+  dfs              b-native   auc       -0.061 [-0.094, -0.029]  10/27
+  dfs              b-native   exact     -0.054 [-0.091, -0.018]  7/27
+  dfs              b-native   self_edit +0.114 [+0.027, +0.201]  19/27
+  mst_kruskal     bt-b        auc       -0.006 [-0.018, +0.006]  9/27
+  mst_kruskal     bt-b        exact     -0.014 [-0.039, +0.011]  5/27
+  mst_kruskal     bt-b        self_edit -0.008 [-0.059, +0.042]  11/27
+  mst_kruskal     bc-b        auc       +0.002 [-0.008, +0.012]  13/27
+  mst_kruskal     bc-b        exact     -0.002 [-0.025, +0.020]  10/27
+  mst_kruskal     bc-b        self_edit -0.003 [-0.028, +0.023]  15/27
+  mst_kruskal    btc-b        auc       -0.004 [-0.013, +0.005]  9/27
+  mst_kruskal    btc-b        exact     -0.005 [-0.022, +0.011]  8/27
+  mst_kruskal    btc-b        self_edit -0.030 [-0.093, +0.033]  11/27
+  mst_kruskal    btc-bt       auc       +0.002 [-0.009, +0.013]  14/27
+  mst_kruskal    btc-bt       exact     +0.008 [-0.010, +0.027]  9/27
+  mst_kruskal    btc-bt       self_edit -0.022 [-0.082, +0.038]  12/27
+  mst_kruskal      b-scratch  auc       -0.005 [-0.013, +0.003]  11/27
+  mst_kruskal      b-scratch  exact     +0.004 [-0.011, +0.018]  14/27
+  mst_kruskal      b-scratch  self_edit -0.010 [-0.036, +0.016]  14/27
+  mst_kruskal    btc-scratch  auc       -0.009 [-0.018, +0.001]  8/27
+  mst_kruskal    btc-scratch  exact     -0.002 [-0.014, +0.010]  8/27
+  mst_kruskal    btc-scratch  self_edit -0.040 [-0.102, +0.022]  13/27
+  mst_kruskal    btc-native   auc       -0.027 [-0.058, +0.004]  9/27
+  mst_kruskal    btc-native   exact     -0.030 [-0.083, +0.024]  9/27
+  mst_kruskal    btc-native   self_edit +0.029 [-0.018, +0.076]  15/27
+  mst_kruskal      b-native   auc       -0.023 [-0.050, +0.004]  10/27
+  mst_kruskal      b-native   exact     -0.024 [-0.074, +0.026]  9/27
+  mst_kruskal      b-native   self_edit +0.059 [-0.021, +0.140]  16/27
+
+Across recipients: correlation of acquisition AUC with source metrics (pooled targets)
+  bellman_ford  r(auc, src exact)=+0.00  r(auc, src self-edit)=+0.01  r(auc, src teacher-edit)=+0.01  n=108
+  dfs           r(auc, src exact)=+0.03  r(auc, src self-edit)=+0.02  r(auc, src teacher-edit)=+0.02  n=108
+  mst_kruskal   r(auc, src exact)=+0.01  r(auc, src self-edit)=+0.01  r(auc, src teacher-edit)=-0.03  n=108

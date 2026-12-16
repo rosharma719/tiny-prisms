@@ -1,0 +1,23 @@
+{
+  "nets": [
+    "census/dfs/seed0"
+  ],
+  "arms": [
+    "b",
+    "bt",
+    "bc",
+    "btc"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "steps": 1000,
+  "batch": 8,
+  "evidence": 128,
+  "lr": 0.001,
+  "device": "cuda",
+  "tag": "e2-dfs",
+  "eval_every": 250
+}
