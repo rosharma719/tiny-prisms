@@ -1,0 +1,484 @@
+{
+  "config": {
+    "teacher": null,
+    "recipient": null,
+    "out": "/mnt/data/qwen_fidelity_v2/smoke.json",
+    "device": "auto",
+    "seed": 17,
+    "symbols": 6,
+    "cal": 6,
+    "train": 12,
+    "test": 6,
+    "batch": 3,
+    "steps": 2,
+    "rank": 8,
+    "latent": 4,
+    "lr": 0.001,
+    "trace_weight": 0.25,
+    "functional_gate": 0.9,
+    "causal_gate": 0.7,
+    "arms": [
+      "gold_adapter",
+      "gold_lora",
+      "behavior",
+      "trace",
+      "causal_behavior",
+      "causal_trace"
+    ],
+    "allow_same_checkpoint": false,
+    "smoke": true,
+    "preflight_only": false
+  },
+  "device": "cpu",
+  "scope": "random tiny hook smoke, NOT Qwen",
+  "teacher_cal_clean": {
+    "base": 0.1666666716337204,
+    "donor": 0.5,
+    "cf": 0.0
+  },
+  "prefix_isolation_max_error": {
+    "0": 0.0,
+    "1": 0.0
+  },
+  "scan": [
+    {
+      "layer": 0,
+      "correct_alternative": 0.0,
+      "donor_answer": 0.5,
+      "base_answer": 0.1666666716337204,
+      "changed": 0.0,
+      "correct_and_changed_from_correct_base": 0.0,
+      "conditional_on_clean_correct": 0.0,
+      "sham": 1.0
+    },
+    {
+      "layer": 1,
+      "correct_alternative": 0.0,
+      "donor_answer": 0.5,
+      "base_answer": 0.1666666716337204,
+      "changed": 0.0,
+      "correct_and_changed_from_correct_base": 0.0,
+      "conditional_on_clean_correct": 0.0,
+      "sham": 1.0
+    }
+  ],
+  "selected_teacher_layer": 0,
+  "teacher_test_clean": {
+    "base": 0.1666666716337204,
+    "donor": 0.5,
+    "cf": 0.0
+  },
+  "teacher_test_edit": {
+    "correct_alternative": 0.0,
+    "donor_answer": 0.5,
+    "base_answer": 0.1666666716337204,
+    "changed": 0.0,
+    "correct_and_changed_from_correct_base": 0.0,
+    "conditional_on_clean_correct": 0.0
+  },
+  "teacher_test_sham": 1.0,
+  "teacher_test_shuffled": {
+    "correct_alternative": 0.0,
+    "donor_answer": 0.5,
+    "base_answer": 0.1666666716337204,
+    "changed": 0.0,
+    "correct_and_changed_from_correct_base": 0.0,
+    "conditional_on_clean_correct": 0.0
+  },
+  "teacher_intermediate_probe": 0.3333333432674408,
+  "selected_recipient_layer": 0,
+  "frozen_recipient": {
+    "gold": {
+      "base": 0.0,
+      "donor": 0.1666666716337204,
+      "cf": 0.5
+    },
+    "edit": {
+      "correct_alternative": 0.5,
+      "donor_answer": 0.1666666716337204,
+      "base_answer": 0.0,
+      "changed": 0.0,
+      "correct_and_changed_from_correct_base": 0.0,
+      "conditional_on_clean_correct": null
+    },
+    "intermediate_probe": 0.1666666716337204
+  },
+  "arms": {
+    "gold_adapter": {
+      "gold": {
+        "base": 0.0,
+        "donor": 0.1666666716337204,
+        "cf": 0.5
+      },
+      "teacher_agreement": {
+        "base": 0.0,
+        "donor": 0.0,
+        "cf": 0.0
+      },
+      "edit": {
+        "correct_alternative": 0.5,
+        "donor_answer": 0.1666666716337204,
+        "base_answer": 0.0,
+        "changed": 0.0,
+        "correct_and_changed_from_correct_base": 0.0,
+        "conditional_on_clean_correct": null
+      },
+      "teacher_edit_agreement": 0.0,
+      "sham_agreement": 1.0,
+      "intermediate_probe": 0.1666666716337204,
+      "bridge_teacher_latent_r2": null,
+      "fit": {
+        "gold": {
+          "base": 0.25,
+          "donor": 0.25,
+          "cf": 0.0
+        },
+        "teacher_agreement": {
+          "base": 0.0,
+          "donor": 0.0,
+          "cf": 0.0
+        },
+        "edit": {
+          "correct_alternative": 0.0,
+          "donor_answer": 0.25,
+          "base_answer": 0.25,
+          "changed": 0.0,
+          "correct_and_changed_from_correct_base": 0.0,
+          "conditional_on_clean_correct": 0.0
+        },
+        "teacher_edit_agreement": 0.0,
+        "sham_agreement": 1.0
+      },
+      "history": [
+        {
+          "step": 1,
+          "loss": 1.9714196920394897,
+          "seconds": 0.021741159999692172
+        },
+        {
+          "step": 2,
+          "loss": 2.0201213359832764,
+          "seconds": 0.034884063999925274
+        }
+      ],
+      "parameters": 428,
+      "seconds": 0.11928688599982706
+    },
+    "gold_lora": {
+      "gold": {
+        "base": 0.0,
+        "donor": 0.1666666716337204,
+        "cf": 0.5
+      },
+      "teacher_agreement": {
+        "base": 0.0,
+        "donor": 0.0,
+        "cf": 0.0
+      },
+      "edit": {
+        "correct_alternative": 0.5,
+        "donor_answer": 0.1666666716337204,
+        "base_answer": 0.0,
+        "changed": 0.0,
+        "correct_and_changed_from_correct_base": 0.0,
+        "conditional_on_clean_correct": null
+      },
+      "teacher_edit_agreement": 0.0,
+      "sham_agreement": 1.0,
+      "intermediate_probe": 0.1666666716337204,
+      "bridge_teacher_latent_r2": null,
+      "lora_rank": 9,
+      "adapter_parameter_target": 428,
+      "fit": {
+        "gold": {
+          "base": 0.25,
+          "donor": 0.25,
+          "cf": 0.0
+        },
+        "teacher_agreement": {
+          "base": 0.0,
+          "donor": 0.0,
+          "cf": 0.0
+        },
+        "edit": {
+          "correct_alternative": 0.0,
+          "donor_answer": 0.25,
+          "base_answer": 0.25,
+          "changed": 0.0,
+          "correct_and_changed_from_correct_base": 0.0,
+          "conditional_on_clean_correct": 0.0
+        },
+        "teacher_edit_agreement": 0.0,
+        "sham_agreement": 1.0
+      },
+      "history": [
+        {
+          "step": 1,
+          "loss": 1.971419095993042,
+          "seconds": 0.019174382000528567
+        },
+        {
+          "step": 2,
+          "loss": 2.019298553466797,
+          "seconds": 0.03720273399994767
+        }
+      ],
+      "parameters": 432,
+      "seconds": 0.12380778599981568
+    },
+    "behavior": {
+      "gold": {
+        "base": 0.0,
+        "donor": 0.1666666716337204,
+        "cf": 0.5
+      },
+      "teacher_agreement": {
+        "base": 0.0,
+        "donor": 0.0,
+        "cf": 0.0
+      },
+      "edit": {
+        "correct_alternative": 0.5,
+        "donor_answer": 0.1666666716337204,
+        "base_answer": 0.0,
+        "changed": 0.0,
+        "correct_and_changed_from_correct_base": 0.0,
+        "conditional_on_clean_correct": null
+      },
+      "teacher_edit_agreement": 0.0,
+      "sham_agreement": 1.0,
+      "intermediate_probe": 0.1666666716337204,
+      "bridge_teacher_latent_r2": null,
+      "fit": {
+        "gold": {
+          "base": 0.25,
+          "donor": 0.25,
+          "cf": 0.0
+        },
+        "teacher_agreement": {
+          "base": 0.0,
+          "donor": 0.0,
+          "cf": 0.0
+        },
+        "edit": {
+          "correct_alternative": 0.0,
+          "donor_answer": 0.25,
+          "base_answer": 0.25,
+          "changed": 0.0,
+          "correct_and_changed_from_correct_base": 0.0,
+          "conditional_on_clean_correct": 0.0
+        },
+        "teacher_edit_agreement": 0.0,
+        "sham_agreement": 1.0
+      },
+      "history": [
+        {
+          "step": 1,
+          "loss": 0.14112888276576996,
+          "seconds": 0.018239365999761503
+        },
+        {
+          "step": 2,
+          "loss": 0.14104247093200684,
+          "seconds": 0.03316133899988927
+        }
+      ],
+      "parameters": 428,
+      "seconds": 0.10010608900029183
+    },
+    "trace": {
+      "gold": {
+        "base": 0.0,
+        "donor": 0.1666666716337204,
+        "cf": 0.5
+      },
+      "teacher_agreement": {
+        "base": 0.0,
+        "donor": 0.0,
+        "cf": 0.0
+      },
+      "edit": {
+        "correct_alternative": 0.5,
+        "donor_answer": 0.1666666716337204,
+        "base_answer": 0.0,
+        "changed": 0.0,
+        "correct_and_changed_from_correct_base": 0.0,
+        "conditional_on_clean_correct": null
+      },
+      "teacher_edit_agreement": 0.0,
+      "sham_agreement": 1.0,
+      "intermediate_probe": 0.1666666716337204,
+      "bridge_teacher_latent_r2": -0.683159589767456,
+      "fit": {
+        "gold": {
+          "base": 0.25,
+          "donor": 0.25,
+          "cf": 0.0
+        },
+        "teacher_agreement": {
+          "base": 0.0,
+          "donor": 0.0,
+          "cf": 0.0
+        },
+        "edit": {
+          "correct_alternative": 0.0,
+          "donor_answer": 0.25,
+          "base_answer": 0.25,
+          "changed": 0.0,
+          "correct_and_changed_from_correct_base": 0.0,
+          "conditional_on_clean_correct": 0.0
+        },
+        "teacher_edit_agreement": 0.0,
+        "sham_agreement": 1.0
+      },
+      "history": [
+        {
+          "step": 1,
+          "loss": 0.3447842001914978,
+          "seconds": 0.015582213000016054
+        },
+        {
+          "step": 2,
+          "loss": 0.40000489354133606,
+          "seconds": 0.031197174999761046
+        }
+      ],
+      "parameters": 428,
+      "seconds": 0.10510951000014757
+    },
+    "causal_behavior": {
+      "gold": {
+        "base": 0.0,
+        "donor": 0.1666666716337204,
+        "cf": 0.5
+      },
+      "teacher_agreement": {
+        "base": 0.0,
+        "donor": 0.0,
+        "cf": 0.0
+      },
+      "edit": {
+        "correct_alternative": 0.5,
+        "donor_answer": 0.1666666716337204,
+        "base_answer": 0.0,
+        "changed": 0.0,
+        "correct_and_changed_from_correct_base": 0.0,
+        "conditional_on_clean_correct": null
+      },
+      "teacher_edit_agreement": 0.0,
+      "sham_agreement": 1.0,
+      "intermediate_probe": 0.1666666716337204,
+      "bridge_teacher_latent_r2": null,
+      "fit": {
+        "gold": {
+          "base": 0.25,
+          "donor": 0.25,
+          "cf": 0.0
+        },
+        "teacher_agreement": {
+          "base": 0.0,
+          "donor": 0.0,
+          "cf": 0.0
+        },
+        "edit": {
+          "correct_alternative": 0.0,
+          "donor_answer": 0.25,
+          "base_answer": 0.25,
+          "changed": 0.0,
+          "correct_and_changed_from_correct_base": 0.0,
+          "conditional_on_clean_correct": 0.0
+        },
+        "teacher_edit_agreement": 0.0,
+        "sham_agreement": 1.0
+      },
+      "history": [
+        {
+          "step": 1,
+          "loss": 0.282116562128067,
+          "seconds": 0.024201770000217948
+        },
+        {
+          "step": 2,
+          "loss": 0.2820524573326111,
+          "seconds": 0.04699331699976028
+        }
+      ],
+      "parameters": 428,
+      "seconds": 0.1286023689999638
+    },
+    "causal_trace": {
+      "gold": {
+        "base": 0.0,
+        "donor": 0.1666666716337204,
+        "cf": 0.5
+      },
+      "teacher_agreement": {
+        "base": 0.0,
+        "donor": 0.0,
+        "cf": 0.0
+      },
+      "edit": {
+        "correct_alternative": 0.5,
+        "donor_answer": 0.1666666716337204,
+        "base_answer": 0.0,
+        "changed": 0.0,
+        "correct_and_changed_from_correct_base": 0.0,
+        "conditional_on_clean_correct": null
+      },
+      "teacher_edit_agreement": 0.0,
+      "sham_agreement": 1.0,
+      "intermediate_probe": 0.1666666716337204,
+      "bridge_teacher_latent_r2": -0.683159351348877,
+      "fit": {
+        "gold": {
+          "base": 0.25,
+          "donor": 0.25,
+          "cf": 0.0
+        },
+        "teacher_agreement": {
+          "base": 0.0,
+          "donor": 0.0,
+          "cf": 0.0
+        },
+        "edit": {
+          "correct_alternative": 0.0,
+          "donor_answer": 0.25,
+          "base_answer": 0.25,
+          "changed": 0.0,
+          "correct_and_changed_from_correct_base": 0.0,
+          "conditional_on_clean_correct": 0.0
+        },
+        "teacher_edit_agreement": 0.0,
+        "sham_agreement": 1.0
+      },
+      "history": [
+        {
+          "step": 1,
+          "loss": 0.48577189445495605,
+          "seconds": 0.02800888500041765
+        },
+        {
+          "step": 2,
+          "loss": 0.541015088558197,
+          "seconds": 0.051457583000228624
+        }
+      ],
+      "parameters": 428,
+      "seconds": 0.13759416999982932
+    }
+  },
+  "accounting": {
+    "teacher_cal_forward_examples": 42,
+    "teacher_train_test_forward_examples": 84,
+    "student_training_forward_examples_per_arm": {
+      "gold_adapter": 18,
+      "gold_lora": 18,
+      "behavior": 18,
+      "trace": 18,
+      "causal_behavior": 24,
+      "causal_trace": 24
+    },
+    "note": "counts exclude student evaluation; wall seconds logged; FLOPs not measured"
+  },
+  "status": "smoke completed"
+}
