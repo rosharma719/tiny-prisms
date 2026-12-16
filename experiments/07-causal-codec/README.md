@@ -284,3 +284,40 @@ Deferred, not cancelled. Code and finished artifacts are kept.
 | E4 blind operator discovery | Can an unfamiliar transformation be identified and executed without labels or boundaries? | If continuous operators cannot beat scratch learning, deprioritize operator reuse. If predictive alignment fails despite sufficient evidence, reconsider the shared-state architecture. |
 
 Scale along implementation, compositional and mechanism diversity separately, never as raw network count.
+
+## C. Results (2026-12-16; `runs/codec-pod/`, summary from `python -m atlas.codec.summary`)
+
+Coverage: main-fit shard 3 was still finishing when this was written, so some baseline rows have n=10–11 of the 12 held-out-algorithm networks. All 12 held-out networks are *qualified* teachers at 16 nodes. The class panels therefore equal the preregistered aggregate.
+
+**Gate status (preregistered).**
+
+| Gate | Result | Status |
+|---|---|---|
+| Reconstruction | Stage 0 exact / held-out interventions: bellman_ford 0.875 / 0.88; dfs 0.945 / 0.60; mst_kruskal 0.984 / 0.85; mst_prim 0.922 / 0.51. None reaches both ≥0.95 and ≥0.90. | **Fail** (mst_kruskal closest) |
+| Sharing | Training networks with their own codes: exact 0.70, held-out interventions 0.52. This is far below Stage 0, although on different networks. | **Fail** |
+| Compression | Codes lose nothing down to 2 bits: 288 bits per network gives exact 0.70, the same as 16-bit. But that is robustness at a failing sharing level. | Not met (sharing level too low) |
+| Acquisition | Pretrained frozen executor + fitted code (2,048 bits) is far below scratch at matched evidence and steps. | **Fail** |
+| Abstraction | See accumulation below. | Not met |
+
+Decision rule E1 applies: independent executors do not yet reliably reconstruct the teachers, so stop scaling shared executors.
+
+**Accumulation (E3)**, held-out algorithms, evidence 16 graphs. AUC is the mean of the fitting curve over 0–300 steps. "adv" is the per-network AUC difference against the frozen random executor at matched evidence and steps.
+
+| arm | ordering | AUC exact | AUC interv. | adv exact | adv interv. |
+|---|---|---|---|---|---|
+| random executor (untrained) | – | 0.080 | 0.205 | 0 | 0 |
+| pretrained, 1 family | 1 / 2 | 0.043 / 0.029 | 0.171 / 0.269 | −0.03 / −0.05 | −0.03 / +0.08 |
+| pretrained, 2 families | 1 / 2 | 0.088 / 0.034 | 0.231 / 0.252 | +0.02 / −0.04 | +0.04 / +0.06 |
+| pretrained, 4 families | 1 / 2 | 0.116 / 0.123 | 0.186 / 0.246 | +0.05 / +0.06 | −0.01 / +0.05 |
+| pretrained, 8 families | – | 0.188 | 0.225 | +0.11 | +0.02 |
+| scratch (full block) | – | 0.299 | 0.367 | +0.22 | +0.16 |
+| finetune (pretrained executor, all parameters) | – | 0.372 | 0.391 | +0.29 | +0.19 |
+
+At 128 graphs the pattern is the same: pretrained 8 families AUC exact 0.194, scratch 0.362, finetune 0.404. The share of networks reaching exact ≥0.5 is 0.36 for pretrained (8 families), 0.36 for scratch and 0.70 for finetune.
+
+Reading:
+- **Exact execution improves with training diversity, in both orderings, for frozen codes.** AUC exact goes 0.04 → 0.09 → 0.12 → 0.19 (ordering 1) and 0.03 → 0.03 → 0.12 → 0.19 (ordering 2). The advantage over the random executor goes from −0.03 to +0.11. This is a modest, consistent accumulation signal in exact execution. It comes mainly from mst_kruskal (per-family AUC exact 0.17 → 0.51) and bellman_ford (0.00 → 0.16); dfs stays at 0 throughout.
+- **Intervention fidelity does not accumulate.** The advantage stays within ±0.08 with no trend. Frozen codes acquire behavior somewhat; they do not acquire mechanism.
+- **The absolute level is below ordinary learning.** A full block trained from scratch on the same evidence and steps beats every frozen-code executor, at roughly 1,000× the per-network bits.
+- **Pretraining helps as conventional transfer.** Fine-tuning the pretrained executor beats scratch: AUC exact 0.37 vs 0.30, and exact ≥0.5 reached by 0.70 vs 0.36 of networks at 128 graphs. That is a pretraining benefit through ordinary fine-tuning, not through compact codes.
+- **Interpretation, conditional on the failed Reconstruction gate:** this is evidence against this combination of FiLM codes, census executor and code-only acquisition. It does not show that computational population learning fails. The positive exact-AUC trend is worth repeating with a qualified reconstruction target.
