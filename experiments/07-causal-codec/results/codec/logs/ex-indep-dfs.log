@@ -1,0 +1,15 @@
+/workspace/codec/atlas/codec/executor.py:194: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  log.append({"net": teacher.name, "step": step, "loss": float(loss), "seconds": perf_counter() - t0})
+{"net": "census/dfs/seed0", "step": 0, "loss": 7.292863368988037, "seconds": 1.2121481399517506}
+{"net": "census/dfs/seed0", "step": 500, "loss": 1.1548632383346558, "seconds": 216.8646227749996}
+{"net": "census/dfs/seed0", "step": 1000, "loss": 0.7956004738807678, "seconds": 463.6390267149545}
+{"net": "census/dfs/seed0", "step": 1500, "loss": 0.7532479763031006, "seconds": 691.8520867900224}
+{"net": "census/dfs/seed0", "step": 2000, "loss": 0.7265796065330505, "seconds": 940.1938448620494}
+{"net": "census/dfs/seed0", "step": 2500, "loss": 0.5061640739440918, "seconds": 1167.620658701053}
+{"net": "census/dfs/seed0", "step": 3000, "loss": 0.4391256868839264, "seconds": 1397.6763297159923}
+{"net": "census/dfs/seed0", "step": 3500, "loss": 0.39545467495918274, "seconds": 1662.4368878960377}
+{"net": "census/dfs/seed0", "step": 4000, "loss": 0.45041948556900024, "seconds": 1903.927425515023}
+{"net": "census/dfs/seed0", "step": 4500, "loss": 0.49030938744544983, "seconds": 2158.921299759997}
+{"net": "census/dfs/seed0", "step": 4999, "loss": 0.318495512008667, "seconds": 2391.116207196028}
+census/dfs/seed0                         agree 0.9495 exact 0.945 exact32 0.031 traj 0.051 trained-fam 0.703 heldout-fam 0.602

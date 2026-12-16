@@ -178,3 +178,32 @@ Notes:
 Only Acquisition and Abstraction are evidence for the foundation-model hypothesis. The others establish feasibility.
 
 Caveat: 16 training networks make this a feasibility pilot, not a scaling law.
+
+## B2. Additive codec arms (results)
+
+Raw output: `results/codec/` (JSONs, logs, `report.txt`). All runs use the algo split, fold 0: the decoder is trained on 24 networks, and the held-out networks are the 12 networks of bellman_ford, dfs, mst_kruskal and mst_prim. K=64 per group. Codes are fitted for 400 steps. "pass" means both gates (preservation and causal).
+
+| arm (cond) | evidence | marg KiB | amort KiB | pass | agree | exact | interv. trained | interv. held-out |
+|---|---|---|---|---|---|---|---|---|
+| W (aligned) | any | 0.9 | 517 | 0/12 | 0.52 | 0.01 | 0.15 | 0.20 |
+| random (raw) | 128 | 0.9 | 517 | 0/12 | 0.73 | 0.14 | 0.20 | 0.24 |
+| BB (raw) | 128 | 0.9 | 517 | 3/12 | 0.83 | 0.34 | 0.26 | 0.16 |
+| BFC (aligned) | 128 | 0.9 | 517 | 1/12 | 0.81 | 0.29 | 0.29 | 0.23 |
+| BFC (raw) | 128 | 0.9 | 517 | 0/12 | 0.82 | 0.36 | 0.32 | 0.22 |
+| WFC (aligned) | 128 | 0.9 | 517 | 1/12 | 0.82 | 0.31 | 0.33 | 0.26 |
+| WFC (raw) | 128 | 0.9 | 517 | 1/12 | 0.85 | 0.40 | 0.35 | 0.37 |
+| scratch (raw, 4 seed-0 networks) | 128 | 286 | 286 | 1/4 | 0.93 | 0.62 | 0.62 | 0.59 |
+| GPTQ-4 | – | 75 | 75 | 9/12 | 0.99 | 0.99 | 0.90 | 0.87 |
+| GPTQ-3 | – | 57 | 57 | 4/12 | 0.98 | 0.97 | 0.82 | 0.78 |
+
+(`codec-scratch-aligned` comes from an earlier, interrupted launch: evidence 16 only, 0/12 pass, exact 0.14. It is kept for completeness.)
+
+Reading:
+- **The additive codec fails every gate.** The best arm, WFC raw, passes 1/12 networks with exact execution 0.40. GPTQ-4 passes 9/12 with exact 0.99.
+- **The shared decoder costs more than it saves.** Each held-out network's code is small (under 1 KiB), but the shared decoder amortized over 36 networks adds 517 KiB per network. That is more than fp16 (286 KiB).
+- **Code precision is not the bottleneck.** 4-bit and 16-bit codes score the same. The limit is what the decoder can express.
+- **Evidence ranks the arms:** weights only < random bases < black-box < white-box (states and edits). Weight-only codes reconstruct neither behavior nor mechanism.
+- **Black-box decisions fit behavior but not mechanism.** BB reaches exact 0.34, but its held-out intervention fidelity (0.16) is below the random-decoder control. Seeing internal states and edits (WFC, BFC) roughly doubles intervention fidelity.
+- **Raw beats aligned for both white-box arms.** Re-Basin alignment does not make the additive basis easier to use.
+- **The 98.6% agreement / 0.8% exact figure was one network** (W, mst_kruskal seed 2, evidence 16). On average, W's agreement is 0.52.
+- **Reconstruction itself is feasible; the shared additive decoder is not.** A block trained from scratch on the same evidence and loss beats every codec arm (exact 0.62, interventions 0.59 on the 4 seed-0 networks). This motivates section C.

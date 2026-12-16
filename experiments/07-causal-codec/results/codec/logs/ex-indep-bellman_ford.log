@@ -1,0 +1,15 @@
+/workspace/codec/atlas/codec/executor.py:194: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  log.append({"net": teacher.name, "step": step, "loss": float(loss), "seconds": perf_counter() - t0})
+{"net": "census/bellman_ford/seed0", "step": 0, "loss": 6.14815616607666, "seconds": 3.4561235459987074}
+{"net": "census/bellman_ford/seed0", "step": 500, "loss": 0.4065277874469757, "seconds": 235.61953198898118}
+{"net": "census/bellman_ford/seed0", "step": 1000, "loss": 0.19137690961360931, "seconds": 485.1926952790236}
+{"net": "census/bellman_ford/seed0", "step": 1500, "loss": 0.14785133302211761, "seconds": 704.7248752160231}
+{"net": "census/bellman_ford/seed0", "step": 2000, "loss": 0.07867435365915298, "seconds": 933.4583414259832}
+{"net": "census/bellman_ford/seed0", "step": 2500, "loss": 0.11194892227649689, "seconds": 1165.7037569079548}
+{"net": "census/bellman_ford/seed0", "step": 3000, "loss": 0.13801097869873047, "seconds": 1415.1653541339329}
+{"net": "census/bellman_ford/seed0", "step": 3500, "loss": 0.12550897896289825, "seconds": 1647.2115470049903}
+{"net": "census/bellman_ford/seed0", "step": 4000, "loss": 0.07198382914066315, "seconds": 1889.750337127014}
+{"net": "census/bellman_ford/seed0", "step": 4500, "loss": 0.07212807238101959, "seconds": 2150.9556837120326}
+{"net": "census/bellman_ford/seed0", "step": 4999, "loss": 0.0962560623884201, "seconds": 2389.2899877349846}
+census/bellman_ford/seed0                agree 0.9871 exact 0.875 exact32 0.469 traj 0.010 trained-fam 0.925 heldout-fam 0.877

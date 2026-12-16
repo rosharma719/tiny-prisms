@@ -1,0 +1,12 @@
+16:35:44 launch main
+16:36:44 launch fam1
+17:18:59 launch indep-bellman_ford
+17:26:59 launch indep-dfs
+17:29:32 launch indep-mst_kruskal
+17:35:11 launch indep-mst_prim
+17:59:25 launch fam1-fit0
+18:07:22 launch fam2
+18:08:22 launch fam4
+18:09:22 launch cond-additive
+18:10:23 launch fam1o2
+18:11:23 launch fam2o2
