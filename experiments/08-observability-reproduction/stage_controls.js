@@ -1,0 +1,31 @@
+function run(){
+let seed=1;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296},nrm=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd());
+const mat=(n,m,f)=>Array.from({length:n},(_,i)=>Array.from({length:m},(_,j)=>f(i,j))),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),tr=a=>a[0].map((_,j)=>a.map(r=>r[j])),mv=(a,x)=>a.map(r=>dot(r,x)),mm=(a,b)=>{let t=tr(b);return a.map(r=>t.map(c=>dot(r,c)))},sub=(a,b)=>a.map((x,i)=>x-b[i]),add=(a,b)=>a.map((x,i)=>x+b[i]),sc=(a,s)=>a.map(x=>x*s),en=a=>a.reduce((s,r)=>s+dot(r,r),0),nm=(a,b)=>en(a.map((r,i)=>sub(r,b[i])))/Math.max(en(b),1e-12),eye=n=>mat(n,n,(i,j)=>+(i===j));
+function orth(n,k){let q=[];while(q.length<k){let u=mat(1,n,()=>nrm())[0];for(let w of q)u=sub(u,sc(w,dot(u,w)));let z=Math.sqrt(dot(u,u));if(z>1e-8)q.push(sc(u,1/z))}return tr(q)}
+function inv(a){let n=a.length,b=a.map((r,i)=>r.concat(eye(n)[i]));for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(b[j][i])>Math.abs(b[p][i]))p=j;[b[i],b[p]]=[b[p],b[i]];if(Math.abs(b[i][i])<1e-13)throw Error("singular");b[i]=sc(b[i],1/b[i][i]);for(let j=0;j<n;j++)if(j!==i)b[j]=sub(b[j],sc(b[i],b[j][i]))}return b.map(r=>r.slice(n))}
+function fit(x,y,l=.001){let t=tr(x),a=mm(t,x);a.forEach((r,i)=>r[i]+=l);return tr(mm(inv(a),mm(t,y)))}
+const ops=[[[0,1,0],[1,0,0],[0,0,1]],[[-1,0,0],[0,1,0],[0,0,1]],[[1,0,0],[0,0,1],[0,1,0]],[[1,0,0],[0,-1,0],[0,0,1]],[[1,0,0],[0,1,0],[0,0,-1]],[[0,1,0],[0,0,1],[1,0,0]]];
+const programs=Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>[i,j])).flat(),held=programs.filter(([i,j])=>(i+2*j)%4===0),train=programs.filter(p=>!held.some(q=>p.join()===q.join())),apply=(x,p)=>p.reduce((z,j)=>mv(ops[j],z),x),eq=(a,b)=>a.join()===b.join(),same=(a,b)=>dot(sub(a,b),sub(a,b))<1e-8,probes=n=>mat(n,3,()=>nrm());
+let rows=[],novel=[],boundary=[],rank=[];
+for(let s=0;s<5;s++){seed=3137+s;
+let td=Array.from({length:6},()=>[]);for(let p of train){let x=probes(24),h=x.map(v=>mv(ops[p[0]],v)),y=h.map(v=>mv(ops[p[1]],v));td[p[0]].push(...x.map((v,i)=>[v,h[i]]));td[p[1]].push(...h.map((v,i)=>[v,y[i]]))}
+let bank=td.map(r=>fit(r.map(x=>x[0]),r.map(x=>x[1]),.0001));
+for(let N of [8,16])for(let p of held){
+let x=probes(N),q=probes(32),zs=x.map(v=>[v,mv(ops[p[0]],v),apply(v,p)]),anchors=probes(12),edits=q.map(v=>({v,j:Math.floor(rnd()*3),delta:.7*nrm()})),width=s%2?7:11;
+let Q=Array.from({length:3},()=>orth(width,3)),noise=zs.map(()=>Array.from({length:3},()=>Array.from({length:width},()=>.025*nrm()))),anchorNoise=Array.from({length:3},()=>anchors.map(()=>Array.from({length:width},()=>.025*nrm())));
+let candidates=programs.filter(c=>x.every((v,i)=>same(apply(v,c),zs[i][2]))),ep=candidates[Math.floor(rnd()*candidates.length)];
+for(let mode of ["global","stage"]){let M=mode==="global"?[Q[0],Q[0],Q[0]]:Q;
+let h=zs.map((r,i)=>r.map((v,j)=>add(mv(M[j],v),noise[i][j]))),obs=M.map((A,j)=>anchors.map((v,i)=>add(mv(A,v),anchorNoise[j][i]))),W=obs.map(v=>fit(v,anchors,.01)),shared=fit(obs.flat(),[...anchors,...anchors,...anchors],.01);
+function rec(method,pred,F=null){let y=q.map(v=>apply(v,p)),yh=q.map(v=>F?mv(F[1],mv(F[0],v)):apply(v,pred)),ey=edits.map(({v,j,delta})=>{let a=mv(ops[p[0]],v);a[j]+=delta;return mv(ops[p[1]],a)}),eh=edits.map(({v,j,delta})=>{let a=F?mv(F[0],v):mv(ops[pred[0]],v);a[j]+=delta;return F?mv(F[1],a):mv(ops[pred[1]],a)});rows.push({s,N,mode,p:p.join(),method,program:pred?+eq(pred,p):null,function:yh.filter((v,i)=>same(v,y[i])).length/q.length,edit:eh.filter((v,i)=>same(v,ey[i])).length/q.length,nmse:nm(yh,y),edit_nmse:nm(eh,ey)})}
+rec("endpoint",ep);
+for(let [name,align] of [["shared",[shared,shared,shared]],["stage",W]]){let z=h.map(r=>r.map((v,i)=>mv(align[i],v))),A=[0,1].map(i=>fit(z.map(r=>r[i]),z.map(r=>r[i+1]),.01)),scores=[0,1].map(i=>bank.map(B=>nm(z.map(r=>mv(B,r[i])),z.map(r=>r[i+1])))),pred=scores.map(r=>r.indexOf(Math.min(...r)));rec(name,pred);rec(name+"_filter",candidates.reduce((a,b)=>scores[0][a[0]]+scores[1][a[1]]<=scores[0][b[0]]+scores[1][b[1]]?a:b));rec(name+"_continuous",null,A)}
+}
+}
+let A=[[.6,.3,0],[-.25,.8,.2],[.1,-.2,1.1]],P=ops[2],q=probes(128),Y=q.map(v=>mv(A,mv(P,v))),support=probes(32),Q=orth(9,3),R=orth(11,3),a=probes(12),W=fit(a.map(v=>mv(Q,v)),a,.001),V=fit(a.map(v=>mv(R,v)),a,.001);
+for(let N of [1,2,4,8,16,32]){let xs=support.slice(0,N),z=xs.map(v=>mv(P,v)),y=z.map(v=>mv(A,v)),errors=ops.map(B=>nm(z.map(v=>mv(B,v)),y)),best=errors.indexOf(Math.min(...errors)),F=fit(z.map(v=>mv(W,mv(Q,v))),y.map(v=>mv(V,mv(R,v))),.01),direct=fit(xs,y,.01);for(let [method,pred] of [["fixed_library",q.map(v=>mv(ops[best],mv(P,v)))],["continuous",q.map(v=>mv(F,mv(P,v)))],["direct",q.map(v=>mv(direct,v))]])novel.push({s,N,method,nmse:nm(pred,Y)})}
+for(let rep=0;rep<20;rep++){let p=Array.from({length:3},()=>Math.floor(rnd()*6)),dur=p.map(()=>2+Math.floor(rnd()*4)),xs=probes(16),Q=orth(8,3),traj=[xs],truth=[];for(let j=0;j<p.length;j++)for(let t=0;t<dur[j];t++){if(j>0&&t===0&&p[j]!==p[j-1])truth.push(traj.length-1);traj.push(traj.at(-1).map(v=>mv(ops[p[j]],v)))}let H=traj.map(r=>r.map(v=>add(mv(Q,v),Array.from({length:8},()=>.015*nrm())))),mats=[];for(let t=0;t<H.length-1;t++)mats.push(fit(H[t],H[t+1],.05));for(let threshold of [.2,.5,1]){let found=[];for(let t=1;t<mats.length;t++)if(Math.sqrt(en(mats[t].map((v,i)=>sub(v,mats[t-1][i]))))>threshold)found.push(t);boundary.push({s,rep,threshold,truth:truth.length,found:found.length,tp:found.filter(t=>truth.includes(t)).length,exact:+eq(found,truth)})}}
+let d=12,Z=()=>Array.from({length:d},()=>nrm()),U=orth(d,d),z=Array.from({length:256},Z),test=Array.from({length:256},Z),ha=z.map(v=>add(v,Array.from({length:d},()=>.1*nrm()))),hb=test.map(v=>add(v,Array.from({length:d},()=>.1*nrm()))),V2=fit(ha,z,.1);
+for(let [r,cond] of [[3,1],[6,1],[9,1],[12,1],[12,100]]){let C=U.slice(0,r).map((v,i)=>sc(v,Math.pow(cond,-i/Math.max(1,r-1)))),obs=v=>add(mv(C,v),Array.from({length:r},()=>.1*nrm())),x=z.map(obs),y=test.map(obs),W2=fit(x,z,.1);rank.push({s,r,cond,behavior:nm(y.map(v=>mv(W2,v)),test),internal:nm(hb.map(v=>mv(V2,v)),test)})}
+}
+return {protocol:{seeds:5,synthetic:true,train:train.length,held:held.length},rows,novel,boundary,rank}}
+console.log(JSON.stringify(run(),null,2));
