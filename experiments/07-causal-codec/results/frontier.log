@@ -1,0 +1,46 @@
+census/articulation_points/seed0             11.6s
+census/articulation_points/seed1              6.7s
+census/articulation_points/seed2             10.1s
+census/bellman_ford/seed0                     6.9s
+census/bellman_ford/seed1                     6.8s
+census/bellman_ford/seed2                     7.4s
+census/bfs/seed0                              7.6s
+census/bfs/seed1                              7.7s
+census/bfs/seed2                             10.0s
+census/bridges/seed0                          6.8s
+census/bridges/seed1                          6.8s
+census/bridges/seed2                          6.8s
+census/dag_shortest_paths/seed0               7.7s
+census/dag_shortest_paths/seed1              12.7s
+census/dag_shortest_paths/seed2               7.3s
+census/dfs/seed0                              7.5s
+census/dfs/seed1                              6.7s
+census/dfs/seed2                              6.7s
+census/dijkstra/seed0                         7.6s
+census/dijkstra/seed1                         6.8s
+census/dijkstra/seed2                         7.6s
+census/floyd_warshall/seed0                   8.1s
+census/floyd_warshall/seed1                  10.5s
+census/floyd_warshall/seed2                   7.8s
+census/mst_kruskal/seed0                      9.1s
+census/mst_kruskal/seed1                      7.6s
+census/mst_kruskal/seed2                      8.4s
+census/mst_prim/seed0                        10.1s
+census/mst_prim/seed1                        10.0s
+census/mst_prim/seed2                         6.0s
+census/strongly_connected_components/seed0    9.3s
+census/strongly_connected_components/seed1    6.0s
+census/strongly_connected_components/seed2    6.0s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/codec/atlas/codec/frontier.py", line 322, in <module>
+    graphs() if a.step == "graphs" else main_run(a)
+                                        ^^^^^^^^^^^
+  File "/workspace/codec/atlas/codec/frontier.py", line 297, in main_run
+    results[entry["name"]] = score_network(entry, data, args.device, args.edit_graphs)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/codec/atlas/codec/frontier.py", line 238, in score_network
+    exact &= eq[:, -1].flatten(1).all(-1)
+             ^^^^^^^^^^^^^^^^^^^^
+IndexError: Dimension out of range (expected to be in range of [-1, 0], but got 1)
