@@ -346,6 +346,7 @@ def main_indep(a):
     entries = [e for e in index if e["name"] in a.nets]
     out = OUT / f"executor-indep-{a.tag}.json"
     res = {"args": vars(a), "log": [], "rows": []}
+    blocks = {}
     for e in entries:
         tch = Teacher(e, flats[e["name"]], graphs, dev)
         t1 = perf_counter()
@@ -354,6 +355,8 @@ def main_indep(a):
         r = {"net": e["name"], "evidence": a.evidence, "steps": a.steps, "seconds": perf_counter() - t1,
              "graph_loops": a.steps * 16 * 22, **row(blk, tch, ctx, evals, e, dev)}
         res["rows"].append(r)
+        blocks[e["name"]] = {k: v.cpu() for k, v in blk.items()}
+        torch.save({"args": vars(a), "blocks": blocks}, out.with_suffix(".pt"))  # for atlas/codec/failure.py
         print(f"{e['name']:40s} agree {r['agree']:.4f} exact {r['exact']:.3f} exact32 {r['exact32']:.3f} traj {r['trajectory']:.3f} "
               f"trained-fam {r['trained_families']:.3f} heldout-fam {r['heldout_families']:.3f}", flush=True)
         out.write_text(json.dumps(res, indent=1))

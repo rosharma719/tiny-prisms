@@ -313,6 +313,11 @@ def students(a, test, flats, teachers_blk, ctxs, dev):
         return
     from atlas.codec.codec import Decoder, GROUPS, quantize_codes
     saved = torch.load(a.pt, map_location=dev)
+    if "blocks" in saved:  # executor.py indep: Stage 0 blocks (aligned coordinates)
+        for e in test:
+            if e["name"] in saved["blocks"]:
+                yield e["name"], {k: v.to(dev) for k, v in saved["blocks"][e["name"]].items()}
+        return
     if "executor" in saved:  # atlas/codec/executor.py shared: the executor with a fitted (or trained) code
         from atlas.codec.executor import Executor, qcode
         args = saved["args"]
@@ -361,6 +366,8 @@ def main():
     if a.pt:
         args = torch.load(a.pt, map_location="cpu")["args"]
         a.split, a.cond = args.get("split", "algo"), args.get("cond", "aligned")
+        if "nets" in args and "K" not in args:  # indep blocks: held-out algorithms, aligned
+            a.split, a.cond = "algo", "aligned"
         if "conditioning" in args or "K" in args and "arm" not in args:  # executor: aligned, all its networks
             a.split = "executor"
     dev = a.device
@@ -376,6 +383,8 @@ def main():
     if a.cond == "aligned":
         ref = flats[f"census/{sorted({e['task'] for e in train})[0]}/seed0"]
         flats = {n: align(ref, f)[0] for n, f in flats.items()}
+    if a.pt and "blocks" in torch.load(a.pt, map_location="cpu"):
+        test = [e for e in test if e["name"] in torch.load(a.pt, map_location="cpu")["blocks"]]
     if a.split == "executor":
         sv = torch.load(a.pt, map_location="cpu")
         have = set(sv["codes"]) | {n for n, f in sv.get("fitted", {}).items() if f"pretrained-{a.evidence}" in f}
