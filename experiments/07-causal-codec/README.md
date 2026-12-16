@@ -263,3 +263,24 @@ The accumulation summary prints the preregistered aggregate ("all") plus a panel
 - unstable under more computation (Floyd–Warshall).
 
 Functional importance should be measured as a distribution over horizons (e.g. 1–16 loops), not at one fixed horizon.
+
+## E. Program consolidation (decided 2026-12-16, during the C queue)
+
+Deferred, not cancelled. Code and finished artifacts are kept.
+- The conditioning comparison: inject and additive fits. The additive executor's pretraining had already finished, and its checkpoint is kept.
+- The K sweep, and the quantization sweep beyond what the main fits score.
+- The three-arm objective ablation, to be replaced by a four-arm factorial design.
+- GPTQ diagnostics move to CPU.
+
+**Privileged-access caveat for the factorial design.** In `causal_loss`, edited continuations start from the teacher's *edited internal state*, so any arm with causal supervision uses privileged state access even without a trajectory loss. Objective `b` (decisions only, no edits) is the only black-box arm in C. A genuinely black-box intervention arm needs input-level interventions (edited graphs), not state edits. Every arm also receives the teacher's input embedding and read-out heads.
+
+**Four decisive experiments, each with a decision rule:**
+
+| Experiment | Question | Decision rule |
+|---|---|---|
+| E1 reconstruction | Can an independently trained reasoner be reconstructed, counterfactuals included? | If independent executors cannot reliably reconstruct teachers, stop scaling shared executors. |
+| E2 internal access | Does observing computation buy capabilities behavioral learning cannot get as efficiently, out of span included? | If behavioral methods consistently match white-box ones, deprioritize internal extraction. If internal access improves novel-capability acquisition, concentrate resources there. |
+| E3 accumulation | Does exposure to more computations lower the marginal cost of an unfamiliar one, against matched random-executor and multitask baselines? | If population pretraining does not improve acquisition, reconsider the current foundation-model design. |
+| E4 blind operator discovery | Can an unfamiliar transformation be identified and executed without labels or boundaries? | If continuous operators cannot beat scratch learning, deprioritize operator reuse. If predictive alignment fails despite sufficient evidence, reconsider the shared-state architecture. |
+
+Scale along implementation, compositional and mechanism diversity separately, never as raw network count.
