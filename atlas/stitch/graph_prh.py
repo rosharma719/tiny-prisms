@@ -59,6 +59,7 @@ class GraphBlock(nn.Module):
             self.msg = nn.Linear(3 * width + 1, width)
         else:
             self.qkv = nn.Linear(width, 3 * width)
+            self.degree = nn.Linear(1, width)
 
     def forward(self, x, adj):
         h = self.norm(x)
@@ -71,6 +72,7 @@ class GraphBlock(nn.Module):
             update = self.msg(torch.cat((h, mean, mx, degree.log()), -1))
         else:
             b, n, d = h.shape
+            h = h + self.degree(degree.log())
             q, k, v = self.qkv(h).reshape(b, n, 3, 4, d // 4).permute(2, 0, 3, 1, 4).unbind(0)
             update = F.scaled_dot_product_attention(q, k, v, attn_mask=adj[:, None])
             update = update.transpose(1, 2).reshape(b, n, d)
@@ -272,6 +274,8 @@ def main():
     p.add_argument("--objectives", nargs="+", choices=["direct", "rollout", "jepa"],
                    default=["direct", "rollout", "jepa"])
     p.add_argument("--full-ops", action="store_true", help="both models train on all four operations")
+    p.add_argument("--swap", action="store_true", help="reverse the architecture-to-operation assignment")
+    p.add_argument("--reuse", action="store_true", help="reuse matching completed checkpoints")
     a = p.parse_args()
     if a.width % 4 or min(a.align + a.lengths + [a.batch, a.test, a.steps, a.sequences]) < 1:
         p.error("width divisible by four; positive sample counts and lengths required")
@@ -280,14 +284,25 @@ def main():
     torch.set_float32_matmul_precision("high")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    sets = (ALL, ALL) if a.full_ops else (A_OPS, B_OPS)
+    sets = (ALL, ALL) if a.full_ops else ((B_OPS, A_OPS) if a.swap else (A_OPS, B_OPS))
     for seed in a.seeds:
         for objective in a.objectives:
-            tag = f"{'full' if a.full_ops else 'split'}-{objective}-s{seed}"
+            tag = f"{'full' if a.full_ops else ('swapped' if a.swap else 'split')}-{objective}-s{seed}"
             nets = []
             for j, arch in enumerate(("gnn", "attention")):
                 path = out / f"{tag}-{arch}.pt"
-                nets.append(train(arch, sets[j], objective, a, seed * 2 + j, path))
+                if a.reuse and path.exists():
+                    ck = torch.load(path, map_location=a.device, weights_only=True)
+                    keys = ("steps", "batch", "width", "n", "degree", "lr")
+                    if any(ck["settings"][k] != getattr(a, k) for k in keys):
+                        raise ValueError(f"incompatible checkpoint: {path}")
+                    if (ck["arch"], tuple(ck["ops"]), ck["objective"], ck["seed"]) != (arch, sets[j], objective, seed * 2 + j):
+                        raise ValueError(f"incompatible checkpoint: {path}")
+                    net = Operator(a.width, arch).to(a.device)
+                    net.load_state_dict(ck["model"])
+                    nets.append(net.eval().requires_grad_(False))
+                else:
+                    nets.append(train(arch, sets[j], objective, a, seed * 2 + j, path))
             result = {"settings": vars(a), "operation_sets": sets, "seed": seed,
                       "objective": objective, "rows": eval_pair(nets, sets, a, seed)}
             target = out / f"{tag}.json"
