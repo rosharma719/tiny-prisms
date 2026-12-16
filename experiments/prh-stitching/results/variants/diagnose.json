@@ -1,0 +1,1658 @@
+[
+ {
+  "file": "v/mlp-jepa_multihorizon-main-s0.pt",
+  "arch": "mlp",
+  "objective": "jepa_multihorizon",
+  "sufficiency": {
+   "own_decoder": 1.0,
+   "linear_probe": 1.0,
+   "mlp_probe": 1.0
+  },
+  "per_k": [
+   {
+    "k": 1,
+    "compounded_err": 0.28072815822607033,
+    "one_step_err": 0.28072815822607033,
+    "cosine": 0.830581784248352,
+    "retrieval": 0.91015625,
+    "own_decoder": 0.73193359375,
+    "encoder_probe": 0.748291015625,
+    "predicted_probe": 0.77001953125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 2,
+    "compounded_err": 0.2848916084178539,
+    "one_step_err": 0.23440452481966342,
+    "cosine": 0.8280692100524902,
+    "retrieval": 0.7958984375,
+    "own_decoder": 0.589599609375,
+    "encoder_probe": 0.614013671875,
+    "predicted_probe": 0.6396484375,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 3,
+    "compounded_err": 0.28898982375824644,
+    "one_step_err": 0.20889759915993708,
+    "cosine": 0.8255959749221802,
+    "retrieval": 0.708984375,
+    "own_decoder": 0.489990234375,
+    "encoder_probe": 0.515625,
+    "predicted_probe": 0.550537109375,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 4,
+    "compounded_err": 0.2997871052476673,
+    "one_step_err": 0.19607581504551724,
+    "cosine": 0.8190798759460449,
+    "retrieval": 0.6494140625,
+    "own_decoder": 0.404296875,
+    "encoder_probe": 0.432861328125,
+    "predicted_probe": 0.468017578125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 5,
+    "compounded_err": 0.3127663715279355,
+    "one_step_err": 0.18069742722832574,
+    "cosine": 0.8112469911575317,
+    "retrieval": 0.5654296875,
+    "own_decoder": 0.34033203125,
+    "encoder_probe": 0.36376953125,
+    "predicted_probe": 0.413330078125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 6,
+    "compounded_err": 0.3289081700700724,
+    "one_step_err": 0.172767627335862,
+    "cosine": 0.801505446434021,
+    "retrieval": 0.51171875,
+    "own_decoder": 0.298583984375,
+    "encoder_probe": 0.318115234375,
+    "predicted_probe": 0.36669921875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 7,
+    "compounded_err": 0.3433811959281601,
+    "one_step_err": 0.16484427191584833,
+    "cosine": 0.7927711009979248,
+    "retrieval": 0.4521484375,
+    "own_decoder": 0.26611328125,
+    "encoder_probe": 0.28662109375,
+    "predicted_probe": 0.336669921875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 8,
+    "compounded_err": 0.3554887053336331,
+    "one_step_err": 0.15451746160674673,
+    "cosine": 0.7854642271995544,
+    "retrieval": 0.4443359375,
+    "own_decoder": 0.246337890625,
+    "encoder_probe": 0.26806640625,
+    "predicted_probe": 0.32470703125,
+    "own_decoder_on_true_encoding": 1.0
+   }
+  ],
+  "per_op": [
+   {
+    "op": 0,
+    "invertible": false,
+    "distinct_outputs": 0.576171875,
+    "err": 0.14599330110669123,
+    "retrieval": 0.9619140625,
+    "own_decoder": 0.841552734375,
+    "erank_pred": 40.61244781600384,
+    "erank_true": 71.32749355054379,
+    "erank_ratio": 0.5693799935255711
+   },
+   {
+    "op": 1,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.26544875849337024,
+    "retrieval": 1.0,
+    "own_decoder": 0.999755859375,
+    "erank_pred": 173.91905541053129,
+    "erank_true": 240.0748473034516,
+    "erank_ratio": 0.7244368052880599
+   },
+   {
+    "op": 2,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.27332123714907997,
+    "retrieval": 1.0,
+    "own_decoder": 1.0,
+    "erank_pred": 172.23125399252123,
+    "erank_true": 240.15032590657273,
+    "erank_ratio": 0.7171810129440569
+   },
+   {
+    "op": 3,
+    "invertible": false,
+    "distinct_outputs": 0.221435546875,
+    "err": 0.07972507485464628,
+    "retrieval": 0.958984375,
+    "own_decoder": 0.946044921875,
+    "erank_pred": 22.28627099084948,
+    "erank_true": 32.49581983158067,
+    "erank_ratio": 0.6858196256119945
+   },
+   {
+    "op": 4,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.32191962118156364,
+    "retrieval": 1.0,
+    "own_decoder": 0.999755859375,
+    "erank_pred": 157.92332797201345,
+    "erank_true": 239.92473795456075,
+    "erank_ratio": 0.658220279069024
+   },
+   {
+    "op": 5,
+    "invertible": false,
+    "distinct_outputs": 0.99365234375,
+    "err": 0.4242456954874668,
+    "retrieval": 0.4365234375,
+    "own_decoder": 0.03564453125,
+    "erank_pred": 96.0119082225896,
+    "erank_true": 206.51290363940655,
+    "erank_ratio": 0.4649196564987367
+   },
+   {
+    "op": 6,
+    "invertible": false,
+    "distinct_outputs": 0.99267578125,
+    "err": 0.47750301334642836,
+    "retrieval": 0.548828125,
+    "own_decoder": 0.0888671875,
+    "erank_pred": 96.20900264366095,
+    "erank_true": 201.24056508397294,
+    "erank_ratio": 0.47807956911428473
+   },
+   {
+    "op": 7,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.25745060027915184,
+    "retrieval": 1.0,
+    "own_decoder": 0.999755859375,
+    "erank_pred": 174.9857230665225,
+    "erank_true": 240.0222599257261,
+    "erank_ratio": 0.729039561250157
+   }
+  ],
+  "geometry": {
+   "encoder": {
+    "effective_rank": 239.87274310944892,
+    "top10pct_var": 0.14556142920176643,
+    "pairwise_over_norm": 1.096761947035405
+   },
+   "predicted_k8": {
+    "effective_rank": 53.77035333682764,
+    "top10pct_var": 0.711132167363516,
+    "pairwise_over_norm": 0.8689397861292474
+   },
+   "true_encoding_k8": {
+    "effective_rank": 92.3550749890875,
+    "top10pct_var": 0.5734944802810649,
+    "pairwise_over_norm": 1.058675832157338
+   }
+  }
+ },
+ {
+  "file": "v/mlp-jepa_nce-main-s0.pt",
+  "arch": "mlp",
+  "objective": "jepa_nce",
+  "sufficiency": {
+   "own_decoder": 1.0,
+   "linear_probe": 1.0,
+   "mlp_probe": 1.0
+  },
+  "per_k": [
+   {
+    "k": 1,
+    "compounded_err": 0.702386300086985,
+    "one_step_err": 0.702386300086985,
+    "cosine": 0.604277491569519,
+    "retrieval": 0.9921875,
+    "own_decoder": 0.75732421875,
+    "encoder_probe": 0.7890625,
+    "predicted_probe": 0.870361328125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 2,
+    "compounded_err": 0.7552516312065142,
+    "one_step_err": 0.6550255569969592,
+    "cosine": 0.5744937062263489,
+    "retrieval": 0.97265625,
+    "own_decoder": 0.62841796875,
+    "encoder_probe": 0.677978515625,
+    "predicted_probe": 0.777587890625,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 3,
+    "compounded_err": 0.7797325301628001,
+    "one_step_err": 0.6284998443749533,
+    "cosine": 0.5607013702392578,
+    "retrieval": 0.9267578125,
+    "own_decoder": 0.532958984375,
+    "encoder_probe": 0.600830078125,
+    "predicted_probe": 0.719970703125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 4,
+    "compounded_err": 0.7990159122642905,
+    "one_step_err": 0.6180912159553018,
+    "cosine": 0.5498372316360474,
+    "retrieval": 0.888671875,
+    "own_decoder": 0.462890625,
+    "encoder_probe": 0.52587890625,
+    "predicted_probe": 0.681640625,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 5,
+    "compounded_err": 0.8186172624676187,
+    "one_step_err": 0.5996955102332725,
+    "cosine": 0.5387939214706421,
+    "retrieval": 0.8330078125,
+    "own_decoder": 0.387939453125,
+    "encoder_probe": 0.461181640625,
+    "predicted_probe": 0.638671875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 6,
+    "compounded_err": 0.8471539871221596,
+    "one_step_err": 0.5937346266046254,
+    "cosine": 0.5227164030075073,
+    "retrieval": 0.7861328125,
+    "own_decoder": 0.33251953125,
+    "encoder_probe": 0.393798828125,
+    "predicted_probe": 0.604736328125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 7,
+    "compounded_err": 0.8736251622108109,
+    "one_step_err": 0.5818389379156569,
+    "cosine": 0.5078026652336121,
+    "retrieval": 0.716796875,
+    "own_decoder": 0.2822265625,
+    "encoder_probe": 0.356201171875,
+    "predicted_probe": 0.5693359375,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 8,
+    "compounded_err": 0.9028703987196216,
+    "one_step_err": 0.5749881562039592,
+    "cosine": 0.4913260340690613,
+    "retrieval": 0.681640625,
+    "own_decoder": 0.2392578125,
+    "encoder_probe": 0.3154296875,
+    "predicted_probe": 0.54052734375,
+    "own_decoder_on_true_encoding": 1.0
+   }
+  ],
+  "per_op": [
+   {
+    "op": 0,
+    "invertible": false,
+    "distinct_outputs": 0.576171875,
+    "err": 0.5815741849045609,
+    "retrieval": 1.0,
+    "own_decoder": 0.90673828125,
+    "erank_pred": 79.03485496892574,
+    "erank_true": 97.65985211725499,
+    "erank_ratio": 0.8092870637775778
+   },
+   {
+    "op": 1,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.6236435177142775,
+    "retrieval": 1.0,
+    "own_decoder": 0.99853515625,
+    "erank_pred": 188.12410313187033,
+    "erank_true": 230.87229298212642,
+    "erank_ratio": 0.8148405367396531
+   },
+   {
+    "op": 2,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.614593990016722,
+    "retrieval": 1.0,
+    "own_decoder": 0.999755859375,
+    "erank_pred": 190.90176851083024,
+    "erank_true": 230.9473065728117,
+    "erank_ratio": 0.8266031388014645
+   },
+   {
+    "op": 3,
+    "invertible": false,
+    "distinct_outputs": 0.221435546875,
+    "err": 0.628831883266192,
+    "retrieval": 0.9833984375,
+    "own_decoder": 0.7470703125,
+    "erank_pred": 37.911726781925374,
+    "erank_true": 31.594867760338715,
+    "erank_ratio": 1.1999330736087543
+   },
+   {
+    "op": 4,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.8124848315832304,
+    "retrieval": 1.0,
+    "own_decoder": 0.999755859375,
+    "erank_pred": 152.96486290676796,
+    "erank_true": 230.853058628063,
+    "erank_ratio": 0.6626070445668907
+   },
+   {
+    "op": 5,
+    "invertible": false,
+    "distinct_outputs": 0.99365234375,
+    "err": 0.9366095068177736,
+    "retrieval": 0.9482421875,
+    "own_decoder": 0.171142578125,
+    "erank_pred": 143.55134085662905,
+    "erank_true": 196.1396085984921,
+    "erank_ratio": 0.7318834879011412
+   },
+   {
+    "op": 6,
+    "invertible": false,
+    "distinct_outputs": 0.99267578125,
+    "err": 0.8602403502420494,
+    "retrieval": 0.9912109375,
+    "own_decoder": 0.288818359375,
+    "erank_pred": 79.52272903531455,
+    "erank_true": 128.05164900166974,
+    "erank_ratio": 0.6210207338624558
+   },
+   {
+    "op": 7,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.5709582503809164,
+    "retrieval": 1.0,
+    "own_decoder": 0.99951171875,
+    "erank_pred": 197.16502290102233,
+    "erank_true": 230.8337960828533,
+    "erank_ratio": 0.8541427912499163
+   }
+  ],
+  "geometry": {
+   "encoder": {
+    "effective_rank": 230.5880950413267,
+    "top10pct_var": 0.16022410753592312,
+    "pairwise_over_norm": 1.0623432881268824
+   },
+   "predicted_k8": {
+    "effective_rank": 95.70203452336567,
+    "top10pct_var": 0.5466550153730991,
+    "pairwise_over_norm": 1.397921765268675
+   },
+   "true_encoding_k8": {
+    "effective_rank": 82.65485723937896,
+    "top10pct_var": 0.6000208464928933,
+    "pairwise_over_norm": 1.0424164488828551
+   }
+  }
+ },
+ {
+  "file": "v/mlp-jepa_predvar-main-s0.pt",
+  "arch": "mlp",
+  "objective": "jepa_predvar",
+  "sufficiency": {
+   "own_decoder": 1.0,
+   "linear_probe": 1.0,
+   "mlp_probe": 1.0
+  },
+  "per_k": [
+   {
+    "k": 1,
+    "compounded_err": 0.3636900568701717,
+    "one_step_err": 0.3636900568701717,
+    "cosine": 0.7813330888748169,
+    "retrieval": 0.8994140625,
+    "own_decoder": 0.63525390625,
+    "encoder_probe": 0.682861328125,
+    "predicted_probe": 0.744140625,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 2,
+    "compounded_err": 0.3793817225140887,
+    "one_step_err": 0.3153973268659862,
+    "cosine": 0.7718985080718994,
+    "retrieval": 0.837890625,
+    "own_decoder": 0.43212890625,
+    "encoder_probe": 0.50537109375,
+    "predicted_probe": 0.63525390625,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 3,
+    "compounded_err": 0.3952670497004814,
+    "one_step_err": 0.2935156791993327,
+    "cosine": 0.7623475193977356,
+    "retrieval": 0.7841796875,
+    "own_decoder": 0.3095703125,
+    "encoder_probe": 0.385009765625,
+    "predicted_probe": 0.569580078125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 4,
+    "compounded_err": 0.41323908372463836,
+    "one_step_err": 0.28479996799900387,
+    "cosine": 0.7515419721603394,
+    "retrieval": 0.6875,
+    "own_decoder": 0.208984375,
+    "encoder_probe": 0.27978515625,
+    "predicted_probe": 0.514892578125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 5,
+    "compounded_err": 0.4368355059577567,
+    "one_step_err": 0.26995021208095105,
+    "cosine": 0.7373547554016113,
+    "retrieval": 0.6201171875,
+    "own_decoder": 0.1513671875,
+    "encoder_probe": 0.204833984375,
+    "predicted_probe": 0.455322265625,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 6,
+    "compounded_err": 0.46303919646172875,
+    "one_step_err": 0.26493025408671955,
+    "cosine": 0.7215998768806458,
+    "retrieval": 0.564453125,
+    "own_decoder": 0.1103515625,
+    "encoder_probe": 0.1435546875,
+    "predicted_probe": 0.416015625,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 7,
+    "compounded_err": 0.4879048527508068,
+    "one_step_err": 0.25664315598027043,
+    "cosine": 0.7066494822502136,
+    "retrieval": 0.5048828125,
+    "own_decoder": 0.07861328125,
+    "encoder_probe": 0.107666015625,
+    "predicted_probe": 0.389404296875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 8,
+    "compounded_err": 0.5114653383014847,
+    "one_step_err": 0.24822864374663062,
+    "cosine": 0.6924839019775391,
+    "retrieval": 0.4521484375,
+    "own_decoder": 0.05615234375,
+    "encoder_probe": 0.08154296875,
+    "predicted_probe": 0.363037109375,
+    "own_decoder_on_true_encoding": 1.0
+   }
+  ],
+  "per_op": [
+   {
+    "op": 0,
+    "invertible": false,
+    "distinct_outputs": 0.576171875,
+    "err": 0.20729046733152337,
+    "retrieval": 0.99609375,
+    "own_decoder": 0.741455078125,
+    "erank_pred": 80.51696461000641,
+    "erank_true": 79.3711327050283,
+    "erank_ratio": 1.014436380909876
+   },
+   {
+    "op": 1,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.32557791637826444,
+    "retrieval": 1.0,
+    "own_decoder": 0.9873046875,
+    "erank_pred": 204.90395645301885,
+    "erank_true": 240.05680860929579,
+    "erank_ratio": 0.8535644443499625
+   },
+   {
+    "op": 2,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.35541091440169736,
+    "retrieval": 0.9990234375,
+    "own_decoder": 0.987060546875,
+    "erank_pred": 193.77868214715113,
+    "erank_true": 240.0912831702641,
+    "erank_ratio": 0.8071041963224057
+   },
+   {
+    "op": 3,
+    "invertible": false,
+    "distinct_outputs": 0.221435546875,
+    "err": 0.2372348938544407,
+    "retrieval": 0.9296875,
+    "own_decoder": 0.2646484375,
+    "erank_pred": 68.19515567649816,
+    "erank_true": 29.203944521419572,
+    "erank_ratio": 2.3351350919900757
+   },
+   {
+    "op": 4,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.4184624929093208,
+    "retrieval": 1.0,
+    "own_decoder": 0.97900390625,
+    "erank_pred": 158.9447928934341,
+    "erank_true": 239.93881721563517,
+    "erank_ratio": 0.6624388447767874
+   },
+   {
+    "op": 5,
+    "invertible": false,
+    "distinct_outputs": 0.99365234375,
+    "err": 0.5477455258582522,
+    "retrieval": 0.3134765625,
+    "own_decoder": 0.037109375,
+    "erank_pred": 172.57036246975244,
+    "erank_true": 205.40637294411815,
+    "erank_ratio": 0.8401412283186612
+   },
+   {
+    "op": 6,
+    "invertible": false,
+    "distinct_outputs": 0.99267578125,
+    "err": 0.5187294058025698,
+    "retrieval": 0.5361328125,
+    "own_decoder": 0.123291015625,
+    "erank_pred": 175.45068154583683,
+    "erank_true": 191.8174826652917,
+    "erank_ratio": 0.9146751334026534
+   },
+   {
+    "op": 7,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.2943799192361477,
+    "retrieval": 0.9990234375,
+    "own_decoder": 0.978759765625,
+    "erank_pred": 214.52179051137213,
+    "erank_true": 239.99608952865782,
+    "erank_ratio": 0.8938553579463893
+   }
+  ],
+  "geometry": {
+   "encoder": {
+    "effective_rank": 239.81308389848706,
+    "top10pct_var": 0.1466765094181449,
+    "pairwise_over_norm": 1.0956281263535528
+   },
+   "predicted_k8": {
+    "effective_rank": 199.59082030483393,
+    "top10pct_var": 0.2700317612436063,
+    "pairwise_over_norm": 0.8493147534581438
+   },
+   "true_encoding_k8": {
+    "effective_rank": 83.35890559559833,
+    "top10pct_var": 0.5925116833584129,
+    "pairwise_over_norm": 1.0933551324043178
+   }
+  }
+ },
+ {
+  "file": "v/mlp-jepa_whiten-main-s0.pt",
+  "arch": "mlp",
+  "objective": "jepa_whiten",
+  "sufficiency": {
+   "own_decoder": 0.998779296875,
+   "linear_probe": 0.99609375,
+   "mlp_probe": 0.9951171875
+  },
+  "per_k": [
+   {
+    "k": 1,
+    "compounded_err": 0.8310066384064655,
+    "one_step_err": 0.8310066384064655,
+    "cosine": 0.5000104308128357,
+    "retrieval": 0.0869140625,
+    "own_decoder": 0.016357421875,
+    "encoder_probe": 0.000732421875,
+    "predicted_probe": 0.007568359375,
+    "own_decoder_on_true_encoding": 0.996337890625
+   },
+   {
+    "k": 2,
+    "compounded_err": 0.8616668433342018,
+    "one_step_err": 0.7765642754468121,
+    "cosine": 0.4815627634525299,
+    "retrieval": 0.048828125,
+    "own_decoder": 0.044189453125,
+    "encoder_probe": 0.035888671875,
+    "predicted_probe": 0.003662109375,
+    "own_decoder_on_true_encoding": 0.996826171875
+   },
+   {
+    "k": 3,
+    "compounded_err": 0.8858945007524056,
+    "one_step_err": 0.746660934052816,
+    "cosine": 0.4669862687587738,
+    "retrieval": 0.0283203125,
+    "own_decoder": 0.035400390625,
+    "encoder_probe": 0.0341796875,
+    "predicted_probe": 0.011962890625,
+    "own_decoder_on_true_encoding": 0.9970703125
+   },
+   {
+    "k": 4,
+    "compounded_err": 0.87955131069149,
+    "one_step_err": 0.7210972738052899,
+    "cosine": 0.47080281376838684,
+    "retrieval": 0.0400390625,
+    "own_decoder": 0.046142578125,
+    "encoder_probe": 0.0458984375,
+    "predicted_probe": 0.015625,
+    "own_decoder_on_true_encoding": 0.9951171875
+   },
+   {
+    "k": 5,
+    "compounded_err": 0.8728853639037515,
+    "one_step_err": 0.6821921105892539,
+    "cosine": 0.47481346130371094,
+    "retrieval": 0.046875,
+    "own_decoder": 0.05615234375,
+    "encoder_probe": 0.05615234375,
+    "predicted_probe": 0.021728515625,
+    "own_decoder_on_true_encoding": 0.992919921875
+   },
+   {
+    "k": 6,
+    "compounded_err": 0.8702866670166995,
+    "one_step_err": 0.658676885645251,
+    "cosine": 0.47637712955474854,
+    "retrieval": 0.0517578125,
+    "own_decoder": 0.056396484375,
+    "encoder_probe": 0.056396484375,
+    "predicted_probe": 0.02880859375,
+    "own_decoder_on_true_encoding": 0.99169921875
+   },
+   {
+    "k": 7,
+    "compounded_err": 0.87108652515432,
+    "one_step_err": 0.6358203499205987,
+    "cosine": 0.47589582204818726,
+    "retrieval": 0.05078125,
+    "own_decoder": 0.056640625,
+    "encoder_probe": 0.056640625,
+    "predicted_probe": 0.03076171875,
+    "own_decoder_on_true_encoding": 0.99560546875
+   },
+   {
+    "k": 8,
+    "compounded_err": 0.869622331040618,
+    "one_step_err": 0.62316834566869,
+    "cosine": 0.4767768979072571,
+    "retrieval": 0.05078125,
+    "own_decoder": 0.05615234375,
+    "encoder_probe": 0.05615234375,
+    "predicted_probe": 0.0341796875,
+    "own_decoder_on_true_encoding": 0.995849609375
+   }
+  ],
+  "per_op": [
+   {
+    "op": 0,
+    "invertible": false,
+    "distinct_outputs": 0.576171875,
+    "err": 0.815401578516171,
+    "retrieval": 0.080078125,
+    "own_decoder": 0.0,
+    "erank_pred": 35.01196209613644,
+    "erank_true": 110.27533576811076,
+    "erank_ratio": 0.3174958557347793
+   },
+   {
+    "op": 1,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.8653662615201267,
+    "retrieval": 0.1962890625,
+    "own_decoder": 0.0,
+    "erank_pred": 109.10024053784392,
+    "erank_true": 239.91996267592282,
+    "erank_ratio": 0.4547359849551722
+   },
+   {
+    "op": 2,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.8375751043411671,
+    "retrieval": 0.1572265625,
+    "own_decoder": 0.0,
+    "erank_pred": 60.511762265989695,
+    "erank_true": 240.03010984707683,
+    "erank_ratio": 0.2521007148000796
+   },
+   {
+    "op": 3,
+    "invertible": false,
+    "distinct_outputs": 0.221435546875,
+    "err": 0.6102484672027453,
+    "retrieval": 0.1279296875,
+    "own_decoder": 0.12646484375,
+    "erank_pred": 46.481694141708104,
+    "erank_true": 37.901732729617784,
+    "erank_ratio": 1.2263738566597413
+   },
+   {
+    "op": 4,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.9633106439383057,
+    "retrieval": 0.001953125,
+    "own_decoder": 0.0,
+    "erank_pred": 3.0769571999695335,
+    "erank_true": 240.0553957445369,
+    "erank_ratio": 0.012817696475541762
+   },
+   {
+    "op": 5,
+    "invertible": false,
+    "distinct_outputs": 0.99365234375,
+    "err": 0.9163223961269192,
+    "retrieval": 0.001953125,
+    "own_decoder": 0.000732421875,
+    "erank_pred": 49.39493311787398,
+    "erank_true": 205.43853140390334,
+    "erank_ratio": 0.24043655676627115
+   },
+   {
+    "op": 6,
+    "invertible": false,
+    "distinct_outputs": 0.99267578125,
+    "err": 0.9503590643819426,
+    "retrieval": 0.0068359375,
+    "own_decoder": 0.0,
+    "erank_pred": 4.677342518520211,
+    "erank_true": 165.45563937656874,
+    "erank_ratio": 0.028269465677593583
+   },
+   {
+    "op": 7,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.6711183748435997,
+    "retrieval": 0.62890625,
+    "own_decoder": 0.0,
+    "erank_pred": 147.6680188159033,
+    "erank_true": 240.06331428146743,
+    "erank_ratio": 0.6151211369295966
+   }
+  ],
+  "geometry": {
+   "encoder": {
+    "effective_rank": 240.0170160612359,
+    "top10pct_var": 0.14642433854655962,
+    "pairwise_over_norm": 1.0966839242147715
+   },
+   "predicted_k8": {
+    "effective_rank": 5.025247574528263,
+    "top10pct_var": 0.9994493583491735,
+    "pairwise_over_norm": 0.0660453105848381
+   },
+   "true_encoding_k8": {
+    "effective_rank": 96.4417460698577,
+    "top10pct_var": 0.5555153024743331,
+    "pairwise_over_norm": 1.054202154832733
+   }
+  }
+ },
+ {
+  "file": "v/transformer-jepa_multihorizon-main-s0.pt",
+  "arch": "transformer",
+  "objective": "jepa_multihorizon",
+  "sufficiency": {
+   "own_decoder": 1.0,
+   "linear_probe": 1.0,
+   "mlp_probe": 1.0
+  },
+  "per_k": [
+   {
+    "k": 1,
+    "compounded_err": 0.12453905306879988,
+    "one_step_err": 0.12453905306879988,
+    "cosine": 0.9268876314163208,
+    "retrieval": 0.9931640625,
+    "own_decoder": 0.970458984375,
+    "encoder_probe": 0.9765625,
+    "predicted_probe": 0.97705078125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 2,
+    "compounded_err": 0.16630680993249258,
+    "one_step_err": 0.11637626925392591,
+    "cosine": 0.9023672342300415,
+    "retrieval": 0.9541015625,
+    "own_decoder": 0.849365234375,
+    "encoder_probe": 0.861328125,
+    "predicted_probe": 0.887451171875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 3,
+    "compounded_err": 0.20029466590992853,
+    "one_step_err": 0.11497199290507235,
+    "cosine": 0.8824141621589661,
+    "retrieval": 0.88671875,
+    "own_decoder": 0.721435546875,
+    "encoder_probe": 0.733154296875,
+    "predicted_probe": 0.771728515625,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 4,
+    "compounded_err": 0.22836806003275362,
+    "one_step_err": 0.115420603921704,
+    "cosine": 0.8659332990646362,
+    "retrieval": 0.8232421875,
+    "own_decoder": 0.61865234375,
+    "encoder_probe": 0.636474609375,
+    "predicted_probe": 0.678955078125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 5,
+    "compounded_err": 0.25920170387916286,
+    "one_step_err": 0.11160532891203326,
+    "cosine": 0.8478319048881531,
+    "retrieval": 0.7744140625,
+    "own_decoder": 0.540771484375,
+    "encoder_probe": 0.558837890625,
+    "predicted_probe": 0.602294921875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 6,
+    "compounded_err": 0.2879546647524847,
+    "one_step_err": 0.10853406692259036,
+    "cosine": 0.8309520483016968,
+    "retrieval": 0.689453125,
+    "own_decoder": 0.481201171875,
+    "encoder_probe": 0.49267578125,
+    "predicted_probe": 0.536865234375,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 7,
+    "compounded_err": 0.3160294802975646,
+    "one_step_err": 0.10788577146169927,
+    "cosine": 0.8144703507423401,
+    "retrieval": 0.634765625,
+    "own_decoder": 0.437744140625,
+    "encoder_probe": 0.452392578125,
+    "predicted_probe": 0.49560546875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 8,
+    "compounded_err": 0.3415708898814026,
+    "one_step_err": 0.10828770398678483,
+    "cosine": 0.799475908279419,
+    "retrieval": 0.587890625,
+    "own_decoder": 0.412841796875,
+    "encoder_probe": 0.419921875,
+    "predicted_probe": 0.45947265625,
+    "own_decoder_on_true_encoding": 1.0
+   }
+  ],
+  "per_op": [
+   {
+    "op": 0,
+    "invertible": false,
+    "distinct_outputs": 0.576171875,
+    "err": 0.08771134772151089,
+    "retrieval": 0.9814453125,
+    "own_decoder": 0.869873046875,
+    "erank_pred": 72.46923910806245,
+    "erank_true": 85.14645393802924,
+    "erank_ratio": 0.8511128268572002
+   },
+   {
+    "op": 1,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.041855228270261106,
+    "retrieval": 1.0,
+    "own_decoder": 0.998291015625,
+    "erank_pred": 230.1297747510246,
+    "erank_true": 239.9120927948604,
+    "erank_ratio": 0.959225406565061
+   },
+   {
+    "op": 2,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.04282353728035219,
+    "retrieval": 1.0,
+    "own_decoder": 0.993408203125,
+    "erank_pred": 230.84441979234597,
+    "erank_true": 239.9289692083791,
+    "erank_ratio": 0.9621365046246535
+   },
+   {
+    "op": 3,
+    "invertible": false,
+    "distinct_outputs": 0.221435546875,
+    "err": 0.09788338169553339,
+    "retrieval": 0.9814453125,
+    "own_decoder": 0.971923828125,
+    "erank_pred": 32.998496294709824,
+    "erank_true": 37.904241537614155,
+    "erank_ratio": 0.870575295958999
+   },
+   {
+    "op": 4,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.07206877983083045,
+    "retrieval": 1.0,
+    "own_decoder": 0.999755859375,
+    "erank_pred": 225.66394029885655,
+    "erank_true": 240.04939547820334,
+    "erank_ratio": 0.9400729372773905
+   },
+   {
+    "op": 5,
+    "invertible": false,
+    "distinct_outputs": 0.99365234375,
+    "err": 0.24132589760277137,
+    "retrieval": 0.9697265625,
+    "own_decoder": 0.99462890625,
+    "erank_pred": 176.64690009792753,
+    "erank_true": 202.2728778093742,
+    "erank_ratio": 0.8733098673980548
+   },
+   {
+    "op": 6,
+    "invertible": false,
+    "distinct_outputs": 0.99267578125,
+    "err": 0.3678158273337469,
+    "retrieval": 0.943359375,
+    "own_decoder": 0.8955078125,
+    "erank_pred": 104.5038916855074,
+    "erank_true": 202.68249807554577,
+    "erank_ratio": 0.5156039257348984
+   },
+   {
+    "op": 7,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.042992934008441216,
+    "retrieval": 1.0,
+    "own_decoder": 0.99658203125,
+    "erank_pred": 230.0480560042975,
+    "erank_true": 239.92149829062788,
+    "erank_ratio": 0.9588471964510232
+   }
+  ],
+  "geometry": {
+   "encoder": {
+    "effective_rank": 239.64266983123198,
+    "top10pct_var": 0.14790080881788184,
+    "pairwise_over_norm": 1.0804448285086754
+   },
+   "predicted_k8": {
+    "effective_rank": 68.15923381856348,
+    "top10pct_var": 0.6459252870991837,
+    "pairwise_over_norm": 0.9340345801991633
+   },
+   "true_encoding_k8": {
+    "effective_rank": 83.0262538842443,
+    "top10pct_var": 0.5949292991043178,
+    "pairwise_over_norm": 1.053545020979914
+   }
+  }
+ },
+ {
+  "file": "v/transformer-jepa_nce-main-s0.pt",
+  "arch": "transformer",
+  "objective": "jepa_nce",
+  "sufficiency": {
+   "own_decoder": 1.0,
+   "linear_probe": 1.0,
+   "mlp_probe": 1.0
+  },
+  "per_k": [
+   {
+    "k": 1,
+    "compounded_err": 1.222199181857598,
+    "one_step_err": 1.222199181857598,
+    "cosine": 0.5710502862930298,
+    "retrieval": 0.9990234375,
+    "own_decoder": 0.82421875,
+    "encoder_probe": 0.998046875,
+    "predicted_probe": 0.998046875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 2,
+    "compounded_err": 1.3170390119793478,
+    "one_step_err": 1.2239154059709416,
+    "cosine": 0.537764847278595,
+    "retrieval": 1.0,
+    "own_decoder": 0.81298828125,
+    "encoder_probe": 0.9765625,
+    "predicted_probe": 0.984130859375,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 3,
+    "compounded_err": 1.3405264276095803,
+    "one_step_err": 1.2234639959770504,
+    "cosine": 0.5295215249061584,
+    "retrieval": 0.9951171875,
+    "own_decoder": 0.78759765625,
+    "encoder_probe": 0.937255859375,
+    "predicted_probe": 0.958740234375,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 4,
+    "compounded_err": 1.3664031064072537,
+    "one_step_err": 1.2333872885459214,
+    "cosine": 0.5204397439956665,
+    "retrieval": 0.9833984375,
+    "own_decoder": 0.758056640625,
+    "encoder_probe": 0.888427734375,
+    "predicted_probe": 0.93408203125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 5,
+    "compounded_err": 1.3921833213687607,
+    "one_step_err": 1.2351964949661332,
+    "cosine": 0.511391818523407,
+    "retrieval": 0.9619140625,
+    "own_decoder": 0.724853515625,
+    "encoder_probe": 0.83935546875,
+    "predicted_probe": 0.895263671875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 6,
+    "compounded_err": 1.4172136488855624,
+    "one_step_err": 1.237787092425432,
+    "cosine": 0.502606987953186,
+    "retrieval": 0.9326171875,
+    "own_decoder": 0.7001953125,
+    "encoder_probe": 0.797607421875,
+    "predicted_probe": 0.861083984375,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 7,
+    "compounded_err": 1.4461415059940896,
+    "one_step_err": 1.2407747540554297,
+    "cosine": 0.4924543499946594,
+    "retrieval": 0.9189453125,
+    "own_decoder": 0.6650390625,
+    "encoder_probe": 0.7470703125,
+    "predicted_probe": 0.81640625,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 8,
+    "compounded_err": 1.4695531771332477,
+    "one_step_err": 1.2426101993184016,
+    "cosine": 0.4842376708984375,
+    "retrieval": 0.888671875,
+    "own_decoder": 0.646484375,
+    "encoder_probe": 0.721435546875,
+    "predicted_probe": 0.78955078125,
+    "own_decoder_on_true_encoding": 1.0
+   }
+  ],
+  "per_op": [
+   {
+    "op": 0,
+    "invertible": false,
+    "distinct_outputs": 0.576171875,
+    "err": 1.2008546899681176,
+    "retrieval": 1.0,
+    "own_decoder": 0.841796875,
+    "erank_pred": 40.37926324560045,
+    "erank_true": 42.99500699298206,
+    "erank_ratio": 0.9391616857322858
+   },
+   {
+    "op": 1,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 1.1610122385095523,
+    "retrieval": 1.0,
+    "own_decoder": 0.83984375,
+    "erank_pred": 124.89680252512917,
+    "erank_true": 145.40747969562588,
+    "erank_ratio": 0.8589434517850755
+   },
+   {
+    "op": 2,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 1.1585226903152517,
+    "retrieval": 1.0,
+    "own_decoder": 0.847900390625,
+    "erank_pred": 125.00242131600395,
+    "erank_true": 145.39469079380848,
+    "erank_ratio": 0.8597454324743959
+   },
+   {
+    "op": 3,
+    "invertible": false,
+    "distinct_outputs": 0.221435546875,
+    "err": 1.2128066102183395,
+    "retrieval": 0.9921875,
+    "own_decoder": 0.90380859375,
+    "erank_pred": 22.82008506312376,
+    "erank_true": 23.397862681386076,
+    "erank_ratio": 0.9753063933176271
+   },
+   {
+    "op": 4,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 1.2327239298415802,
+    "retrieval": 1.0,
+    "own_decoder": 0.909912109375,
+    "erank_pred": 122.45665920373389,
+    "erank_true": 145.3711884816639,
+    "erank_ratio": 0.8423722780472399
+   },
+   {
+    "op": 5,
+    "invertible": false,
+    "distinct_outputs": 0.99365234375,
+    "err": 1.42019324355743,
+    "retrieval": 1.0,
+    "own_decoder": 0.96337890625,
+    "erank_pred": 100.8363317680577,
+    "erank_true": 127.68641725427821,
+    "erank_ratio": 0.7897185459221515
+   },
+   {
+    "op": 6,
+    "invertible": false,
+    "distinct_outputs": 0.99267578125,
+    "err": 1.2244424755405583,
+    "retrieval": 1.0,
+    "own_decoder": 0.4912109375,
+    "erank_pred": 80.85798290871261,
+    "erank_true": 94.56376709440492,
+    "erank_ratio": 0.855063047858388
+   },
+   {
+    "op": 7,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 1.1627525785819375,
+    "retrieval": 1.0,
+    "own_decoder": 0.84814453125,
+    "erank_pred": 124.67424158309119,
+    "erank_true": 145.38683549892122,
+    "erank_ratio": 0.8575345983372497
+   }
+  ],
+  "geometry": {
+   "encoder": {
+    "effective_rank": 145.12957943877902,
+    "top10pct_var": 0.25093117304843693,
+    "pairwise_over_norm": 0.8363795985003749
+   },
+   "predicted_k8": {
+    "effective_rank": 58.401041604398095,
+    "top10pct_var": 0.6797679336030558,
+    "pairwise_over_norm": 1.3850008863337704
+   },
+   "true_encoding_k8": {
+    "effective_rank": 57.96110421289398,
+    "top10pct_var": 0.6726893737968598,
+    "pairwise_over_norm": 0.8157412161518954
+   }
+  }
+ },
+ {
+  "file": "v/transformer-jepa_predvar-main-s0.pt",
+  "arch": "transformer",
+  "objective": "jepa_predvar",
+  "sufficiency": {
+   "own_decoder": 1.0,
+   "linear_probe": 1.0,
+   "mlp_probe": 1.0
+  },
+  "per_k": [
+   {
+    "k": 1,
+    "compounded_err": 0.5543064681756933,
+    "one_step_err": 0.5543064681756933,
+    "cosine": 0.6722749471664429,
+    "retrieval": 0.32421875,
+    "own_decoder": 0.19384765625,
+    "encoder_probe": 0.208740234375,
+    "predicted_probe": 0.20703125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 2,
+    "compounded_err": 0.5615424041474136,
+    "one_step_err": 0.4821666816879758,
+    "cosine": 0.6679966449737549,
+    "retrieval": 0.212890625,
+    "own_decoder": 0.072509765625,
+    "encoder_probe": 0.08935546875,
+    "predicted_probe": 0.138916015625,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 3,
+    "compounded_err": 0.5781206870444334,
+    "one_step_err": 0.4374366509053817,
+    "cosine": 0.658194899559021,
+    "retrieval": 0.1298828125,
+    "own_decoder": 0.0458984375,
+    "encoder_probe": 0.046630859375,
+    "predicted_probe": 0.116943359375,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 4,
+    "compounded_err": 0.5808782566248509,
+    "one_step_err": 0.3990312969478918,
+    "cosine": 0.6565645933151245,
+    "retrieval": 0.0908203125,
+    "own_decoder": 0.035400390625,
+    "encoder_probe": 0.025634765625,
+    "predicted_probe": 0.1162109375,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 5,
+    "compounded_err": 0.5895169207485814,
+    "one_step_err": 0.38284218189252767,
+    "cosine": 0.6514570713043213,
+    "retrieval": 0.0693359375,
+    "own_decoder": 0.03515625,
+    "encoder_probe": 0.02001953125,
+    "predicted_probe": 0.125732421875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 6,
+    "compounded_err": 0.6019290586921864,
+    "one_step_err": 0.3669226942945842,
+    "cosine": 0.6441185474395752,
+    "retrieval": 0.064453125,
+    "own_decoder": 0.03369140625,
+    "encoder_probe": 0.01611328125,
+    "predicted_probe": 0.13525390625,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 7,
+    "compounded_err": 0.6092031528215563,
+    "one_step_err": 0.3503957762095128,
+    "cosine": 0.6398178935050964,
+    "retrieval": 0.0673828125,
+    "own_decoder": 0.030029296875,
+    "encoder_probe": 0.0126953125,
+    "predicted_probe": 0.145751953125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 8,
+    "compounded_err": 0.6188487991320305,
+    "one_step_err": 0.3376856064203293,
+    "cosine": 0.6341149806976318,
+    "retrieval": 0.0498046875,
+    "own_decoder": 0.029052734375,
+    "encoder_probe": 0.010986328125,
+    "predicted_probe": 0.14892578125,
+    "own_decoder_on_true_encoding": 1.0
+   }
+  ],
+  "per_op": [
+   {
+    "op": 0,
+    "invertible": false,
+    "distinct_outputs": 0.576171875,
+    "err": 0.5333015365488613,
+    "retrieval": 0.2119140625,
+    "own_decoder": 0.00146484375,
+    "erank_pred": 170.18647369029958,
+    "erank_true": 96.8646263375284,
+    "erank_ratio": 1.7569517389896128
+   },
+   {
+    "op": 1,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.7198907940747892,
+    "retrieval": 0.0556640625,
+    "own_decoder": 0.000244140625,
+    "erank_pred": 210.9513803655394,
+    "erank_true": 240.03169998471068,
+    "erank_ratio": 0.8788480037385744
+   },
+   {
+    "op": 2,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.7435662926663146,
+    "retrieval": 0.013671875,
+    "own_decoder": 0.0,
+    "erank_pred": 217.91952038455022,
+    "erank_true": 240.03178353266807,
+    "erank_ratio": 0.9078777700907747
+   },
+   {
+    "op": 3,
+    "invertible": false,
+    "distinct_outputs": 0.221435546875,
+    "err": 0.25903839224811737,
+    "retrieval": 0.658203125,
+    "own_decoder": 0.466552734375,
+    "erank_pred": 93.42332699092923,
+    "erank_true": 45.73117757648564,
+    "erank_ratio": 2.0428804142355226
+   },
+   {
+    "op": 4,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.19398386237577428,
+    "retrieval": 1.0,
+    "own_decoder": 0.98583984375,
+    "erank_pred": 204.90593694578757,
+    "erank_true": 240.08180460099953,
+    "erank_ratio": 0.8534838251750398
+   },
+   {
+    "op": 5,
+    "invertible": false,
+    "distinct_outputs": 0.99365234375,
+    "err": 0.6843270887029472,
+    "retrieval": 0.052734375,
+    "own_decoder": 0.001953125,
+    "erank_pred": 215.87053401930248,
+    "erank_true": 206.29104883797694,
+    "erank_ratio": 1.0464367466998017
+   },
+   {
+    "op": 6,
+    "invertible": false,
+    "distinct_outputs": 0.99267578125,
+    "err": 0.5218268694321603,
+    "retrieval": 0.7626953125,
+    "own_decoder": 0.167724609375,
+    "erank_pred": 139.1257329394382,
+    "erank_true": 207.26629199209944,
+    "erank_ratio": 0.6712414816816493
+   },
+   {
+    "op": 7,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.7580992579876568,
+    "retrieval": 0.041015625,
+    "own_decoder": 0.0,
+    "erank_pred": 220.39726527858997,
+    "erank_true": 240.03962501856373,
+    "erank_ratio": 0.9181703448401293
+   }
+  ],
+  "geometry": {
+   "encoder": {
+    "effective_rank": 239.88006367456683,
+    "top10pct_var": 0.1467007604635632,
+    "pairwise_over_norm": 1.0866629681445108
+   },
+   "predicted_k8": {
+    "effective_rank": 172.95768238662805,
+    "top10pct_var": 0.3567712824933242,
+    "pairwise_over_norm": 0.6614163935744375
+   },
+   "true_encoding_k8": {
+    "effective_rank": 83.17691066183166,
+    "top10pct_var": 0.5802584754132382,
+    "pairwise_over_norm": 1.04445825223998
+   }
+  }
+ },
+ {
+  "file": "v/transformer-jepa_whiten-main-s0.pt",
+  "arch": "transformer",
+  "objective": "jepa_whiten",
+  "sufficiency": {
+   "own_decoder": 1.0,
+   "linear_probe": 1.0,
+   "mlp_probe": 1.0
+  },
+  "per_k": [
+   {
+    "k": 1,
+    "compounded_err": 0.5633226385516205,
+    "one_step_err": 0.5633226385516205,
+    "cosine": 0.9108397960662842,
+    "retrieval": 0.0068359375,
+    "own_decoder": 0.012451171875,
+    "encoder_probe": 0.014892578125,
+    "predicted_probe": 0.00439453125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 2,
+    "compounded_err": 0.6220188480346491,
+    "one_step_err": 0.547407846829662,
+    "cosine": 0.9015496373176575,
+    "retrieval": 0.0009765625,
+    "own_decoder": 0.02783203125,
+    "encoder_probe": 0.02783203125,
+    "predicted_probe": 0.00341796875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 3,
+    "compounded_err": 0.673861158265666,
+    "one_step_err": 0.5534268036982058,
+    "cosine": 0.8933441638946533,
+    "retrieval": 0.0009765625,
+    "own_decoder": 0.035400390625,
+    "encoder_probe": 0.035400390625,
+    "predicted_probe": 0.000732421875,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 4,
+    "compounded_err": 0.7130110450398153,
+    "one_step_err": 0.5621208525083247,
+    "cosine": 0.8871477246284485,
+    "retrieval": 0.001953125,
+    "own_decoder": 0.046142578125,
+    "encoder_probe": 0.046142578125,
+    "predicted_probe": 0.00048828125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 5,
+    "compounded_err": 0.7572877049426499,
+    "one_step_err": 0.5755925774907216,
+    "cosine": 0.8801398277282715,
+    "retrieval": 0.0009765625,
+    "own_decoder": 0.05615234375,
+    "encoder_probe": 0.05615234375,
+    "predicted_probe": 0.001953125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 6,
+    "compounded_err": 0.7928895690902701,
+    "one_step_err": 0.5842233124650302,
+    "cosine": 0.8745049238204956,
+    "retrieval": 0.0009765625,
+    "own_decoder": 0.056396484375,
+    "encoder_probe": 0.056396484375,
+    "predicted_probe": 0.001220703125,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 7,
+    "compounded_err": 0.8289401376861745,
+    "one_step_err": 0.5908659929949007,
+    "cosine": 0.8687989711761475,
+    "retrieval": 0.0009765625,
+    "own_decoder": 0.056640625,
+    "encoder_probe": 0.056640625,
+    "predicted_probe": 0.0,
+    "own_decoder_on_true_encoding": 1.0
+   },
+   {
+    "k": 8,
+    "compounded_err": 0.8612659697970879,
+    "one_step_err": 0.6014080526349336,
+    "cosine": 0.8636825680732727,
+    "retrieval": 0.0029296875,
+    "own_decoder": 0.05615234375,
+    "encoder_probe": 0.05615234375,
+    "predicted_probe": 0.000244140625,
+    "own_decoder_on_true_encoding": 1.0
+   }
+  ],
+  "per_op": [
+   {
+    "op": 0,
+    "invertible": false,
+    "distinct_outputs": 0.576171875,
+    "err": 0.49046818439738077,
+    "retrieval": 0.009765625,
+    "own_decoder": 0.0,
+    "erank_pred": 54.57464181397408,
+    "erank_true": 33.774763210968295,
+    "erank_ratio": 1.61584084166876
+   },
+   {
+    "op": 1,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.5395586258346247,
+    "retrieval": 0.0068359375,
+    "own_decoder": 0.0,
+    "erank_pred": 54.55772941762524,
+    "erank_true": 63.44482360975127,
+    "erank_ratio": 0.8599240460216189
+   },
+   {
+    "op": 2,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.5409590619798674,
+    "retrieval": 0.0029296875,
+    "own_decoder": 0.0,
+    "erank_pred": 54.5681363292347,
+    "erank_true": 63.50608728073342,
+    "erank_ratio": 0.8592583587776738
+   },
+   {
+    "op": 3,
+    "invertible": false,
+    "distinct_outputs": 0.221435546875,
+    "err": 0.5994306838713346,
+    "retrieval": 0.0205078125,
+    "own_decoder": 0.09375,
+    "erank_pred": 54.559457999827906,
+    "erank_true": 19.991713281696917,
+    "erank_ratio": 2.7291036656562553
+   },
+   {
+    "op": 4,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.5881703770143567,
+    "retrieval": 0.0,
+    "own_decoder": 0.0,
+    "erank_pred": 54.577154383246665,
+    "erank_true": 63.48552853369292,
+    "erank_ratio": 0.8596786644736143
+   },
+   {
+    "op": 5,
+    "invertible": false,
+    "distinct_outputs": 0.99365234375,
+    "err": 0.6170232687055197,
+    "retrieval": 0.0029296875,
+    "own_decoder": 0.000732421875,
+    "erank_pred": 54.55952277848986,
+    "erank_true": 58.29500944564415,
+    "erank_ratio": 0.9359209870162666
+   },
+   {
+    "op": 6,
+    "invertible": false,
+    "distinct_outputs": 0.99267578125,
+    "err": 0.5748998441020361,
+    "retrieval": 0.1005859375,
+    "own_decoder": 0.0,
+    "erank_pred": 54.51962870516054,
+    "erank_true": 57.44961069275816,
+    "erank_ratio": 0.948999097604556
+   },
+   {
+    "op": 7,
+    "invertible": true,
+    "distinct_outputs": 0.99951171875,
+    "err": 0.541734503479719,
+    "retrieval": 0.0068359375,
+    "own_decoder": 0.0,
+    "erank_pred": 54.54932006914567,
+    "erank_true": 63.46266913913202,
+    "erank_ratio": 0.8595497291416279
+   }
+  ],
+  "geometry": {
+   "encoder": {
+    "effective_rank": 63.31995517216683,
+    "top10pct_var": 0.47491760893855334,
+    "pairwise_over_norm": 0.5578860277975202
+   },
+   "predicted_k8": {
+    "effective_rank": 3.7325702560074197,
+    "top10pct_var": 0.9994305341961497,
+    "pairwise_over_norm": 0.0047097084987958405
+   },
+   "true_encoding_k8": {
+    "effective_rank": 31.436398024156983,
+    "top10pct_var": 0.8224114486879204,
+    "pairwise_over_norm": 0.6420603457932086
+   }
+  }
+ }
+]
