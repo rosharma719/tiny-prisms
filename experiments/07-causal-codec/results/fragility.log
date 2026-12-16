@@ -1,0 +1,85 @@
+census/articulation_points/seed0
+census/articulation_points/seed1
+census/articulation_points/seed2
+census/bellman_ford/seed0
+census/bellman_ford/seed1
+census/bellman_ford/seed2
+census/bfs/seed0
+census/bfs/seed1
+census/bfs/seed2
+census/bridges/seed0
+census/bridges/seed1
+census/bridges/seed2
+census/dag_shortest_paths/seed0
+census/dag_shortest_paths/seed1
+census/dag_shortest_paths/seed2
+census/dfs/seed0
+census/dfs/seed1
+census/dfs/seed2
+census/dijkstra/seed0
+census/dijkstra/seed1
+census/dijkstra/seed2
+census/floyd_warshall/seed0
+census/floyd_warshall/seed1
+census/floyd_warshall/seed2
+census/mst_kruskal/seed0
+census/mst_kruskal/seed1
+census/mst_kruskal/seed2
+census/mst_prim/seed0
+census/mst_prim/seed1
+census/mst_prim/seed2
+census/strongly_connected_components/seed0
+census/strongly_connected_components/seed1
+census/strongly_connected_components/seed2
+census/topological_sort/seed0
+census/topological_sort/seed1
+census/topological_sort/seed2
+
+teacher threshold pre-activations within e x median |x| of 0: 0.001: 4.66e-04, 0.01: 4.68e-03, 0.1: 4.73e-02
+
+int8: preserve 32/36, recomputed 0.991, graphs with >10x one-loop error jump 0.000
+  loop                  1       2       3       4       5       6       7       8
+  bit flips       3.9e-04 4.7e-04 5.1e-04 5.2e-04 5.3e-04 5.3e-04 5.5e-04 5.6e-04
+  count flips     5.8e-04 1.2e-03 1.3e-03 1.3e-03 1.4e-03 1.5e-03 1.5e-03 1.6e-03
+  state 1-R2      7.7e-05 1.3e-04 2.0e-04 2.4e-04 2.6e-04 2.6e-04 2.6e-04 2.5e-04
+  agree local      0.9960  0.9984  0.9994  0.9999  0.9999  1.0000  1.0000  1.0000
+  agree rollout    0.9960  0.9973  0.9981  0.9991  0.9995  0.9998  0.9998  0.9999
+  flip rate by teacher |margin|/median: 0-0.01: 1.06e-01, 0.01-0.1: 4.70e-05, 0.1-1: 0.00e+00, 1-1e+09: 0.00e+00
+
+gptq8: preserve 35/36, recomputed 0.991, graphs with >10x one-loop error jump 0.000
+  loop                  1       2       3       4       5       6       7       8
+  bit flips       1.1e-04 1.5e-04 1.4e-04 1.4e-04 1.4e-04 1.4e-04 1.4e-04 1.5e-04
+  count flips     2.1e-04 4.3e-04 4.1e-04 3.9e-04 4.1e-04 4.6e-04 4.7e-04 4.7e-04
+  state 1-R2      1.2e-05 3.7e-05 6.4e-05 8.5e-05 9.7e-05 1.0e-04 1.0e-04 9.8e-05
+  agree local      0.9983  0.9994  0.9998  0.9999  1.0000  1.0000  1.0000  1.0000
+  agree rollout    0.9983  0.9989  0.9992  0.9995  0.9997  0.9999  0.9999  1.0000
+  flip rate by teacher |margin|/median: 0-0.01: 2.85e-02, 0.01-0.1: 1.00e-07, 0.1-1: 0.00e+00, 1-1e+09: 0.00e+00
+
+gptq4: preserve 26/36, recomputed 0.959, graphs with >10x one-loop error jump 0.000
+  loop                  1       2       3       4       5       6       7       8
+  bit flips       1.9e-03 2.7e-03 2.7e-03 2.7e-03 2.5e-03 2.5e-03 2.6e-03 2.8e-03
+  count flips     3.5e-03 6.6e-03 7.6e-03 7.1e-03 7.0e-03 7.4e-03 8.3e-03 8.9e-03
+  state 1-R2      1.1e-03 2.0e-03 2.5e-03 2.6e-03 2.6e-03 2.6e-03 2.5e-03 2.5e-03
+  agree local      0.9775  0.9906  0.9969  0.9987  0.9995  0.9999  0.9999  0.9999
+  agree rollout    0.9775  0.9856  0.9940  0.9970  0.9984  0.9989  0.9991  0.9991
+  flip rate by teacher |margin|/median: 0-0.01: 3.12e-01, 0.01-0.1: 2.28e-02, 0.1-1: 1.05e-05, 1-1e+09: 0.00e+00
+
+GPTQ-4 with one matrix restored to full precision:
+  restore a              preserve 27/36  agree 0.9940  exact 0.953  recomputed 0.961
+  restore b              preserve 27/36  agree 0.9941  exact 0.955  recomputed 0.963
+  restore g              preserve 27/36  agree 0.9939  exact 0.955  recomputed 0.963
+  restore o              preserve 28/36  agree 0.9945  exact 0.953  recomputed 0.967
+  restore f1             preserve 29/36  agree 0.9949  exact 0.954  recomputed 0.965
+  restore f2             preserve 28/36  agree 0.9941  exact 0.952  recomputed 0.961
+GPTQ-4 applied to one matrix only:
+  only a                 preserve 31/36  agree 0.9981  exact 0.983  recomputed 0.986
+  only b                 preserve 31/36  agree 0.9979  exact 0.979  recomputed 0.986
+  only g                 preserve 33/36  agree 0.9987  exact 0.980  recomputed 0.988
+  only o                 preserve 29/36  agree 0.9967  exact 0.976  recomputed 0.975
+  only f1                preserve 28/36  agree 0.9963  exact 0.974  recomputed 0.980
+  only f2                preserve 31/36  agree 0.9978  exact 0.982  recomputed 0.984
+GPTQ-4 with 64 output columns of a and b protected (extra KiB):
+  threshold@16 (+24.0)   preserve 28/36  agree 0.9941  exact 0.949  recomputed 0.960
+  threshold@8 (+8.2)     preserve 28/36  agree 0.9940  exact 0.949  recomputed 0.960
+  witness@16 (+24.0)     preserve 27/36  agree 0.9941  exact 0.955  recomputed 0.963
+  witness@8 (+8.2)       preserve 27/36  agree 0.9941  exact 0.955  recomputed 0.963

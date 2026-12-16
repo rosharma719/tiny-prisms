@@ -1,0 +1,116 @@
+# Causal codec: compressing computation, not weights
+
+**Question.** Can a learned codec describe a census processor in fewer bits than conventional
+compressors need, at the same natural and counterfactual fidelity? The program (Experiments A-D)
+follows the codec proposal of 2026-12-16; this file records what has run.
+
+## 0. Qualification of the torch port (all 36 graph processors)
+
+`atlas/codec/qualify.py`. Every arm executes teachers through the torch port of the census block
+(`atlas.census.simulator.embed/census_loop`, `atlas.census.dynamics.readout`), which had been
+qualified only on BFS seed 0. On the dynamics-pilot probes (16 support + 16 query graphs per
+network, native states stored in float16) all 36 networks agree with native JAX execution on
+**100% of decisions at every loop**; rollout error (1 - R^2) is at most 1.5e-7, the float16
+storage floor. Each processor block has 146,424 parameters. Result: `results/qualify.json`.
+
+## A. Conventional compression frontier
+
+`atlas/codec/frontier.py`, run on the RTX 4090 (about 8 s per network). Only the processor block
+is compressed; matrices (145,408 entries) are compressed, vectors stored at 16 bits in every method.
+Each teacher is scored against its uncompressed self on its own task's CLRS sampler: 128 graphs at
+16 nodes and 32 at 32 nodes; edits on the teacher's state after loop 1/2/3 on the 128 16-node
+graphs, the compressed block continuing from the same edited state. Recomputed decisions are
+loop-8 decisions the edit changes that also differ from what the edited state reads.
+
+Gates: preservation = >= 99% decision agreement and >= 95% exact executions (16 nodes); causal =
+>= 90% recomputed agreement in every family with >= 50 recomputed decisions (34 of 36 networks
+have such a family; the other two count as no evidence, not failure).
+
+| Method | KiB | x | agree 16 | exact 16 | exact 32 | shift@1 | delete@1 | negate@1 | preserve | causal | both |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| fp32 | 572.0 | 1.0 | 1.0000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 36 | 34/34 | 34 |
+| fp16 | 286.0 | 2.0 | 1.0000 | 1.000 | 0.983 | 1.000 | 0.999 | 0.999 | 36 | 34/34 | 34 |
+| INT8 | 145.8 | 3.9 | 0.9987 | 0.990 | 0.920 | 0.993 | 0.986 | 0.992 | 32 | 30/34 | 26 |
+| INT4 | 74.8 | 7.6 | 0.9825 | 0.900 | 0.748 | 0.887 | 0.911 | 0.913 | 14 | 6/34 | 2 |
+| INT3 | 57.1 | 10.0 | 0.8675 | 0.602 | 0.426 | 0.653 | 0.841 | 0.752 | 6 | 2/34 | 1 |
+| INT2 | 39.3 | 14.5 | 0.4945 | 0.114 | 0.033 | 0.387 | 0.314 | 0.458 | 1 | 0/34 | 0 |
+| GPTQ 8 | 145.8 | 3.9 | 0.9994 | 0.995 | 0.932 | 0.997 | 0.988 | 0.983 | 35 | 30/34 | 29 |
+| GPTQ 4 | 74.8 | 7.6 | 0.9937 | 0.950 | 0.828 | 0.961 | 0.944 | 0.955 | 26 | 16/34 | 13 |
+| GPTQ 3 | 57.1 | 10.0 | 0.9866 | 0.926 | 0.760 | 0.925 | 0.907 | 0.887 | 15 | 6/34 | 4 |
+| GPTQ 2 | 39.3 | 14.5 | 0.8981 | 0.609 | 0.398 | 0.691 | 0.706 | 0.617 | 8 | 0/34 | 0 |
+| Wanda 50% | 161.7 | 3.5 | 0.9739 | 0.882 | 0.639 | 0.908 | 0.893 | 0.810 | 11 | 1/34 | 1 |
+| magnitude 50% | 161.7 | 3.5 | 0.9049 | 0.658 | 0.454 | 0.705 | 0.900 | 0.833 | 7 | 2/34 | 1 |
+| Wanda 70% | 104.4 | 5.5 | 0.7902 | 0.384 | 0.219 | 0.794 | 0.814 | 0.679 | 4 | 0/34 | 0 |
+| SVD r64 | 240.0 | 2.4 | 0.9725 | 0.894 | 0.783 | 0.801 | 0.923 | 0.849 | 15 | 9/34 | 5 |
+| SVD r32 | 121.0 | 4.7 | 0.9362 | 0.832 | 0.693 | 0.641 | 0.712 | 0.759 | 12 | 1/34 | 1 |
+| SVD r8 | 31.7 | 18.0 | 0.5698 | 0.256 | 0.199 | 0.357 | 0.473 | 0.559 | 3 | 0/34 | 0 |
+
+Edit columns pool recomputed decisions over all 36 networks. Full table, all ten edit families and
+per-network rows: `results/frontier-v2.json` (GPTQ added; `frontier.json` is the first run, identical
+on the shared methods).
+
+**Reading.** These processors are fragile under conventional compression. Only fp16 keeps every
+network's computation. Round-to-nearest INT8 keeps 26 of 36 on both gates; GPTQ, which compensates
+each rounding error through the input Hessian, keeps 29 at 8 bits and 13 at 4 bits (round-to-nearest
+INT4: 2). Pruning at 50% and rank-64 SVD keep almost none. Size generalization degrades first (INT8 exact executions at 32
+nodes: 92%). A likely cause is the block's hard (straight-through) count bits, which flip under small
+weight perturbations. So the frontier a learned codec must beat is GPTQ: about 146 KiB per network for
+29/36 on both gates, 75 KiB for 13/36, and fp16 (286 KiB) for all. The proposal's 2 KiB payload is
+about 37-70x below where any conventional method keeps most networks' computation.
+
+**Not yet included:** quantized SVD factors, mixed precision allocated by sensitivity, released
+Theta, and direct distillation into a smaller processor.
+
+## A2. Where conventional compression breaks (fragility localization)
+
+`atlas/codec/fragility.py`, all 36 networks. The block's discrete decisions are 64 threshold bits per
+node pair and direction (signs of the first 64 outputs of a and b) and integer count comparisons
+built from them; only the threshold bits can flip under small weight error.
+
+- **Flips happen only at near-threshold bits.** 0.47% of the teacher's threshold pre-activations lie
+  within 1% of the median |pre-activation|. Under GPTQ-4, 31% of those flip, 2.3% of those within
+  1-10%, and essentially none beyond (1e-5).
+- **The error is not located in the threshold weights.** Keeping the 64 threshold output columns of
+  a and b at fp16 under GPTQ-4 keeps 28/36 networks on the preservation gate, against 27 for an
+  equal-storage control protecting the witness columns and 26 for plain GPTQ-4. Restoring any single
+  matrix to full precision keeps 27-29/36; quantizing any single matrix alone already loses 3-8
+  networks (o and f1 most). Small errors anywhere move the residual state; the near-threshold bits
+  convert that into discrete flips.
+- **The failure is gradual, not discontinuous.** No graph's rollout state error jumps more than 10x
+  within one loop. Disagreement is largest at loop 1 (GPTQ-4 teacher-forced agreement 97.8%) and is
+  mostly corrected by loop 8 (99.99%); rollouts compound it only mildly (99.4% vs 99.7% at loop 3).
+
+Consequence for the codec: a weight loss cannot target fidelity. The objective must see the
+near-threshold pre-activations and the early-loop decisions, which the causal distortion's state and
+decision terms do.
+
+## B1. Canonicalization and linear baselines
+
+Raw output: `results/linear.json`, `results/linear.log` (`atlas/codec/linear.py`).
+
+Setup:
+- **Algo split.** 3 folds. Each fold holds out 4 algorithms (12 networks), so all 36 networks are tested once.
+- **Seed split.** Within the training algorithms, 16 networks train and 8 are held out per fold (24 tested).
+- **Aligned.** Git Re-Basin weight matching to a reference chosen from the training partition only, using the verified symmetries: residual, MLP, count pairs, witness. Alignment leaves every decision unchanged.
+- Marginal KiB is the per-network code. Amortized KiB adds the shared part (mean plus bases) divided by 36.
+
+Results ("preserve" is the number of held-out networks that pass the preservation gate):
+
+| split | method | cond | marg KiB | amort KiB | preserve | agree | recomputed |
+|---|---|---|---|---|---|---|---|
+| algo | mean | raw / aligned | 0 | 7.9 | 0/36 / 0/36 | 0.44 / 0.38 | 0.14 / 0.17 |
+| algo | pca16 | raw / aligned | 0.03 | 135 | 0/36 / 0/36 | 0.47 / 0.39 | 0.22 / 0.19 |
+| algo | gptq4 | raw / aligned | 74.8 | 74.8 | 26/36 / 25/36 | 0.994 | 0.96 |
+| algo | res-gptq4 | raw / aligned | 74.8 | 82.8 | 26/36 / 26/36 | 0.994 | 0.96 |
+| algo | gptq3 | raw / aligned | 57.1 | 57.1 | 15/36 / 15/36 | 0.987 | 0.92 |
+| algo | res-gptq3 | raw / aligned | 57.1 | 65.0 | 15/36 / 16/36 | 0.987 | 0.92 |
+| seed | gptq4 | raw / aligned | 74.8 | 74.8 | 18/24 / 20/24 | 0.994 | 0.96 |
+| seed | res-gptq4 | raw / aligned | 74.8 | 82.8 | 18/24 / 20/24 | 0.994 | 0.95–0.96 |
+| seed | gptq3 | raw / aligned | 57.1 | 57.1 | 8/24 / 10/24 | 0.987 | 0.88–0.93 |
+
+Reading:
+- **Alignment moves networks only slightly closer.** Relative distance to the reference drops from 1.341 to 1.218. Networks of the same algorithm with different seeds stay about as far apart as networks of different algorithms.
+- **Shared linear structure carries no usable function.** The population mean and PCA with up to n−1 components fail every network, at chance-level decision agreement (0.38–0.47). This holds with and without alignment.
+- **Quantizing the residual from the shared mean is no better than quantizing the weights directly** (26 vs 26 networks at 4 bits).
+- **Alignment helps only within an algorithm.** On the seed split it adds 2 networks at 4 and 3 bits. On the algo split it does nothing.
+- A codec that beats GPTQ therefore has to get its advantage from something other than a linear weight prior. The behavioral and causal arms in B2 test whether it can.
