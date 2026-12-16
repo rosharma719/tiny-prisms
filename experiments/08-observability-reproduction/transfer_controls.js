@@ -92,10 +92,11 @@ let X=support.map(r=>[...mv(W,r.h),...phi(r.input)]),Y=support.map(r=>mv(W,r.nex
 let frozenB=donorOp.map(r=>r.slice(k)),Xs=X.map(r=>r.slice(0,k)),res=Y.map((y,i)=>sub(y,mv(frozenB,X[i].slice(k))));
 let frozenA=fit(Xs,res,.03),freezeInput=frozenA.map((r,i)=>r.concat(frozenB[i]));
 let models=[["local",fit(X,Y,.03)],["local_strong",fit(X,Y,1)],["donor_prior",fit(X,Y,1,donorOp)],["frozen_input",freezeInput],["frozen_all",donorOp]];
+const editSpecs=testTapes.map(()=>({j:Math.floor(rnd()*k),delta:.8*normal()}));
 for(let [method,F] of models){
 let ordinary=[],truth=[],edited=[],editTruth=[];
-for(let tape of testTapes){let h=Array(recipient.width).fill(0);for(let i=0;i<4;i++)h=recipient.advance(h,tape[i]);let z=mv(W,h);
-let raw=recipient.dec(h);raw[Math.floor(rnd()*k)]+=.8*normal();let eh=recipient.enc(raw),ez=mv(W,eh);
+for(let ti=0;ti<testTapes.length;ti++){let tape=testTapes[ti],h=Array(recipient.width).fill(0);for(let i=0;i<4;i++)h=recipient.advance(h,tape[i]);let z=mv(W,h);
+let raw=recipient.dec(h);raw[editSpecs[ti].j]+=editSpecs[ti].delta;let eh=recipient.enc(raw),ez=mv(W,eh);
 for(let i=4;i<tape.length;i++){let input=tape[i];h=recipient.advance(h,input);z=mv(F,[...z,...phi(input)]);ordinary.push(mv(read,z));truth.push(recipient.out(h));eh=recipient.advance(eh,input);ez=mv(F,[...ez,...phi(input)]);edited.push(mv(read,ez));editTruth.push(recipient.out(eh))}
 }
 transfer.push({s,regime,method,ordinary:nm(ordinary,truth),intervention:nm(edited,editTruth)});

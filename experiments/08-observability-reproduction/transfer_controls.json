@@ -837,73 +837,73 @@
       "s": 0,
       "regime": "cross_width_gated",
       "method": "recipient_pca",
-      "nmse": 0.13664406174141103
+      "nmse": 0.13137994048620505
     },
     {
       "s": 0,
       "regime": "cross_width_gated",
       "method": "donor_pca",
-      "nmse": 0.1650194776552317
+      "nmse": 0.16398922800325524
     },
     {
       "s": 0,
       "regime": "cross_width_gated",
       "method": "donor_functional",
-      "nmse": 0.00030351202062566305
+      "nmse": 0.00029903193133057603
     },
     {
       "s": 0,
       "regime": "cross_width_gated",
       "method": "recipient_functional",
-      "nmse": 0.00023879912409369234
+      "nmse": 0.00023357044300144968
     },
     {
       "s": 0,
       "regime": "related",
       "method": "recipient_pca",
-      "nmse": 0.3109725528940209
+      "nmse": 0.31232434835932504
     },
     {
       "s": 0,
       "regime": "related",
       "method": "donor_pca",
-      "nmse": 0.43286994244732024
+      "nmse": 0.436734202822293
     },
     {
       "s": 0,
       "regime": "related",
       "method": "donor_functional",
-      "nmse": 0.11915483650649294
+      "nmse": 0.11185658435201755
     },
     {
       "s": 0,
       "regime": "related",
       "method": "recipient_functional",
-      "nmse": 0.00016918187189417382
+      "nmse": 0.0002353485414280123
     },
     {
       "s": 0,
       "regime": "different",
       "method": "recipient_pca",
-      "nmse": 0.057488318894934415
+      "nmse": 0.3862084583195901
     },
     {
       "s": 0,
       "regime": "different",
       "method": "donor_pca",
-      "nmse": 0.27858035125463254
+      "nmse": 0.4895924775308253
     },
     {
       "s": 0,
       "regime": "different",
       "method": "donor_functional",
-      "nmse": 0.22924994177678792
+      "nmse": 0.35002948678972323
     },
     {
       "s": 0,
       "regime": "different",
       "method": "recipient_functional",
-      "nmse": 7.787899252343857e-7
+      "nmse": 0.0000013973591233263472
     },
     {
       "s": 1,
@@ -933,73 +933,73 @@
       "s": 1,
       "regime": "cross_width_gated",
       "method": "recipient_pca",
-      "nmse": 0.24520593312893096
+      "nmse": 0.2893434957956024
     },
     {
       "s": 1,
       "regime": "cross_width_gated",
       "method": "donor_pca",
-      "nmse": 0.2605970866043708
+      "nmse": 0.23234076835998435
     },
     {
       "s": 1,
       "regime": "cross_width_gated",
       "method": "donor_functional",
-      "nmse": 0.000022409753346266356
+      "nmse": 0.000019886002247894764
     },
     {
       "s": 1,
       "regime": "cross_width_gated",
       "method": "recipient_functional",
-      "nmse": 0.000017321859681101275
+      "nmse": 0.00001592624386280687
     },
     {
       "s": 1,
       "regime": "related",
       "method": "recipient_pca",
-      "nmse": 0.19723590600838659
+      "nmse": 0.16651192761775244
     },
     {
       "s": 1,
       "regime": "related",
       "method": "donor_pca",
-      "nmse": 0.6659576998137082
+      "nmse": 0.6243486760768104
     },
     {
       "s": 1,
       "regime": "related",
       "method": "donor_functional",
-      "nmse": 0.26230699270671165
+      "nmse": 0.1784640973366088
     },
     {
       "s": 1,
       "regime": "related",
       "method": "recipient_functional",
-      "nmse": 0.00000884737116434297
+      "nmse": 0.000008183083666163596
     },
     {
       "s": 1,
       "regime": "different",
       "method": "recipient_pca",
-      "nmse": 0.11632476921344934
+      "nmse": 0.09613766040708549
     },
     {
       "s": 1,
       "regime": "different",
       "method": "donor_pca",
-      "nmse": 0.18695987853766882
+      "nmse": 0.2448355503787991
     },
     {
       "s": 1,
       "regime": "different",
       "method": "donor_functional",
-      "nmse": 0.15060788714105702
+      "nmse": 0.15133129205375592
     },
     {
       "s": 1,
       "regime": "different",
       "method": "recipient_functional",
-      "nmse": 0.000006457485035005951
+      "nmse": 0.0000021412552487940964
     },
     {
       "s": 2,
@@ -1029,73 +1029,73 @@
       "s": 2,
       "regime": "cross_width_gated",
       "method": "recipient_pca",
-      "nmse": 0.18152389785300865
+      "nmse": 0.19860900493591743
     },
     {
       "s": 2,
       "regime": "cross_width_gated",
       "method": "donor_pca",
-      "nmse": 0.17407232901451555
+      "nmse": 0.18153865814776973
     },
     {
       "s": 2,
       "regime": "cross_width_gated",
       "method": "donor_functional",
-      "nmse": 0.00007788412370980892
+      "nmse": 0.000078005851912529
     },
     {
       "s": 2,
       "regime": "cross_width_gated",
       "method": "recipient_functional",
-      "nmse": 0.00006650090453472759
+      "nmse": 0.00006613616550459253
     },
     {
       "s": 2,
       "regime": "related",
       "method": "recipient_pca",
-      "nmse": 0.12261121155989764
+      "nmse": 0.2304175616717967
     },
     {
       "s": 2,
       "regime": "related",
       "method": "donor_pca",
-      "nmse": 0.6037216976136086
+      "nmse": 0.4878283685216232
     },
     {
       "s": 2,
       "regime": "related",
       "method": "donor_functional",
-      "nmse": 0.3630952154782952
+      "nmse": 0.11170522315431149
     },
     {
       "s": 2,
       "regime": "related",
       "method": "recipient_functional",
-      "nmse": 0.0000054252581783029795
+      "nmse": 0.000011795033176976447
     },
     {
       "s": 2,
       "regime": "different",
       "method": "recipient_pca",
-      "nmse": 0.03763547943654929
+      "nmse": 0.1985916673040742
     },
     {
       "s": 2,
       "regime": "different",
       "method": "donor_pca",
-      "nmse": 0.4989749351856543
+      "nmse": 0.20774695284032574
     },
     {
       "s": 2,
       "regime": "different",
       "method": "donor_functional",
-      "nmse": 0.2605782213850382
+      "nmse": 0.2454940869639114
     },
     {
       "s": 2,
       "regime": "different",
       "method": "recipient_functional",
-      "nmse": 0.000007139383920905999
+      "nmse": 0.0000038483757065929875
     },
     {
       "s": 3,
@@ -1125,73 +1125,73 @@
       "s": 3,
       "regime": "cross_width_gated",
       "method": "recipient_pca",
-      "nmse": 0.1960309620701631
+      "nmse": 0.19566422351694654
     },
     {
       "s": 3,
       "regime": "cross_width_gated",
       "method": "donor_pca",
-      "nmse": 0.20316726357300036
+      "nmse": 0.16787536214022153
     },
     {
       "s": 3,
       "regime": "cross_width_gated",
       "method": "donor_functional",
-      "nmse": 0.00015333105508950608
+      "nmse": 0.00015631799139083973
     },
     {
       "s": 3,
       "regime": "cross_width_gated",
       "method": "recipient_functional",
-      "nmse": 0.00012959174670378387
+      "nmse": 0.00013250970660794544
     },
     {
       "s": 3,
       "regime": "related",
       "method": "recipient_pca",
-      "nmse": 0.09027509989742949
+      "nmse": 0.09615175876370656
     },
     {
       "s": 3,
       "regime": "related",
       "method": "donor_pca",
-      "nmse": 0.536722527922744
+      "nmse": 0.5059572616139807
     },
     {
       "s": 3,
       "regime": "related",
       "method": "donor_functional",
-      "nmse": 0.2265668357529735
+      "nmse": 0.16764216155563724
     },
     {
       "s": 3,
       "regime": "related",
       "method": "recipient_functional",
-      "nmse": 0.00006091365799802837
+      "nmse": 0.000050476762517174737
     },
     {
       "s": 3,
       "regime": "different",
       "method": "recipient_pca",
-      "nmse": 0.05659110417721364
+      "nmse": 0.16746736520726996
     },
     {
       "s": 3,
       "regime": "different",
       "method": "donor_pca",
-      "nmse": 0.23220606880187072
+      "nmse": 0.1626006586718158
     },
     {
       "s": 3,
       "regime": "different",
       "method": "donor_functional",
-      "nmse": 0.1373254510776171
+      "nmse": 0.39984612553758797
     },
     {
       "s": 3,
       "regime": "different",
       "method": "recipient_functional",
-      "nmse": 0.000001407990410720543
+      "nmse": 0.000007263820480974702
     },
     {
       "s": 4,
@@ -1221,73 +1221,73 @@
       "s": 4,
       "regime": "cross_width_gated",
       "method": "recipient_pca",
-      "nmse": 0.1771855444521449
+      "nmse": 0.1677327781194516
     },
     {
       "s": 4,
       "regime": "cross_width_gated",
       "method": "donor_pca",
-      "nmse": 0.17235902962722877
+      "nmse": 0.17219525603380437
     },
     {
       "s": 4,
       "regime": "cross_width_gated",
       "method": "donor_functional",
-      "nmse": 0.00005603116989076214
+      "nmse": 0.00005538686821207778
     },
     {
       "s": 4,
       "regime": "cross_width_gated",
       "method": "recipient_functional",
-      "nmse": 0.00004849854974344793
+      "nmse": 0.000048474399919079586
     },
     {
       "s": 4,
       "regime": "related",
       "method": "recipient_pca",
-      "nmse": 0.1818436669805987
+      "nmse": 0.18136182152028912
     },
     {
       "s": 4,
       "regime": "related",
       "method": "donor_pca",
-      "nmse": 0.4993199531163832
+      "nmse": 0.4228528853393879
     },
     {
       "s": 4,
       "regime": "related",
       "method": "donor_functional",
-      "nmse": 0.12347359510540605
+      "nmse": 0.08042847386082905
     },
     {
       "s": 4,
       "regime": "related",
       "method": "recipient_functional",
-      "nmse": 0.000025760703205381373
+      "nmse": 0.000013976693134851434
     },
     {
       "s": 4,
       "regime": "different",
       "method": "recipient_pca",
-      "nmse": 0.08924802456244567
+      "nmse": 0.05840561420193987
     },
     {
       "s": 4,
       "regime": "different",
       "method": "donor_pca",
-      "nmse": 0.2756192863445908
+      "nmse": 0.15675716943171833
     },
     {
       "s": 4,
       "regime": "different",
       "method": "donor_functional",
-      "nmse": 0.0973294578345974
+      "nmse": 0.2963018913893457
     },
     {
       "s": 4,
       "regime": "different",
       "method": "recipient_functional",
-      "nmse": 6.45298201780954e-7
+      "nmse": 0.0000026642602410473925
     }
   ],
   "transfer": [
@@ -1303,133 +1303,133 @@
       "regime": "same",
       "method": "local_strong",
       "ordinary": 0.03328217589419946,
-      "intervention": 0.043032753778040646
+      "intervention": 0.07514326372273081
     },
     {
       "s": 0,
       "regime": "same",
       "method": "donor_prior",
       "ordinary": 0.0000076346947710066,
-      "intervention": 0.00011265217266538515
+      "intervention": 0.00008381283318767513
     },
     {
       "s": 0,
       "regime": "same",
       "method": "frozen_input",
       "ordinary": 0.0004952979206948334,
-      "intervention": 0.002368088331664907
+      "intervention": 0.00376016740776629
     },
     {
       "s": 0,
       "regime": "same",
       "method": "frozen_all",
       "ordinary": 0.000006630278142537248,
-      "intervention": 0.00008189257395322366
+      "intervention": 0.0000894152730345794
     },
     {
       "s": 0,
       "regime": "cross_width_gated",
       "method": "local",
-      "ordinary": 0.001241693390716741,
-      "intervention": 0.004726425814985605
+      "ordinary": 0.0012778582959749412,
+      "intervention": 0.0026731843087560215
     },
     {
       "s": 0,
       "regime": "cross_width_gated",
       "method": "local_strong",
-      "ordinary": 0.03327188753169677,
-      "intervention": 0.0475586935865433
+      "ordinary": 0.03328160370056235,
+      "intervention": 0.04668654007485571
     },
     {
       "s": 0,
       "regime": "cross_width_gated",
       "method": "donor_prior",
-      "ordinary": 0.000007209244538743257,
-      "intervention": 0.0001788572079374604
+      "ordinary": 0.000008299885144187104,
+      "intervention": 0.00005887293464442689
     },
     {
       "s": 0,
       "regime": "cross_width_gated",
       "method": "frozen_input",
-      "ordinary": 0.000512756213841342,
-      "intervention": 0.0032302917453551263
+      "ordinary": 0.0005169739060416528,
+      "intervention": 0.001597761109792374
     },
     {
       "s": 0,
       "regime": "cross_width_gated",
       "method": "frozen_all",
-      "ordinary": 0.0000066811450763299895,
-      "intervention": 0.00012910292038338346
+      "ordinary": 0.0000066757027425410875,
+      "intervention": 0.000058405407635782985
     },
     {
       "s": 0,
       "regime": "related",
       "method": "local",
-      "ordinary": 0.00656613176368536,
-      "intervention": 0.023185864701578476
+      "ordinary": 0.0034573474289197694,
+      "intervention": 0.018154215344951378
     },
     {
       "s": 0,
       "regime": "related",
       "method": "local_strong",
-      "ordinary": 0.058543444132381835,
-      "intervention": 0.09836018785903414
+      "ordinary": 0.06155953327451878,
+      "intervention": 0.11535449557705804
     },
     {
       "s": 0,
       "regime": "related",
       "method": "donor_prior",
-      "ordinary": 0.012011841475404175,
-      "intervention": 0.045491602476568034
+      "ordinary": 0.011383454178362102,
+      "intervention": 0.029758385187016647
     },
     {
       "s": 0,
       "regime": "related",
       "method": "frozen_input",
-      "ordinary": 0.0036508019175749973,
-      "intervention": 0.020890790582960377
+      "ordinary": 0.0019882687903591953,
+      "intervention": 0.013665449512421258
     },
     {
       "s": 0,
       "regime": "related",
       "method": "frozen_all",
-      "ordinary": 0.17341287292354074,
-      "intervention": 0.19567271601922379
+      "ordinary": 0.19046573842535877,
+      "intervention": 0.21229293672122207
     },
     {
       "s": 0,
       "regime": "different",
       "method": "local",
-      "ordinary": 0.0002263540695803677,
-      "intervention": 0.00023138068714994173
+      "ordinary": 0.0008287063235748977,
+      "intervention": 0.0008318531783304027
     },
     {
       "s": 0,
       "regime": "different",
       "method": "local_strong",
-      "ordinary": 0.00918589669853452,
-      "intervention": 0.009282506126038047
+      "ordinary": 0.05736128250722989,
+      "intervention": 0.057315342592762095
     },
     {
       "s": 0,
       "regime": "different",
       "method": "donor_prior",
-      "ordinary": 0.012478744764192055,
-      "intervention": 0.012705365195294535
+      "ordinary": 0.058856251418955945,
+      "intervention": 0.05858205974873525
     },
     {
       "s": 0,
       "regime": "different",
       "method": "frozen_input",
-      "ordinary": 1.3413355462289673,
-      "intervention": 1.409355749814242
+      "ordinary": 1.5053948471480176,
+      "intervention": 1.5120616576154515
     },
     {
       "s": 0,
       "regime": "different",
       "method": "frozen_all",
-      "ordinary": 0.9754144521990293,
-      "intervention": 0.9716054393927837
+      "ordinary": 0.9955388630531281,
+      "intervention": 0.9902910684484874
     },
     {
       "s": 1,
@@ -1443,133 +1443,133 @@
       "regime": "same",
       "method": "local_strong",
       "ordinary": 0.04096485858806074,
-      "intervention": 0.04163077534298456
+      "intervention": 0.04508424221087676
     },
     {
       "s": 1,
       "regime": "same",
       "method": "donor_prior",
       "ordinary": 0.0000013679109278591781,
-      "intervention": 0.000001930672936797811
+      "intervention": 0.0000017602479704718135
     },
     {
       "s": 1,
       "regime": "same",
       "method": "frozen_input",
       "ordinary": 0.0001025307564700001,
-      "intervention": 0.00013731471956882763
+      "intervention": 0.0001249282615902889
     },
     {
       "s": 1,
       "regime": "same",
       "method": "frozen_all",
       "ordinary": 0.0000010094585406527987,
-      "intervention": 0.000002160923634876239
+      "intervention": 0.0000014769926192104022
     },
     {
       "s": 1,
       "regime": "cross_width_gated",
       "method": "local",
-      "ordinary": 0.0005636683520437817,
-      "intervention": 0.0006364143624530687
+      "ordinary": 0.0005485044374117933,
+      "intervention": 0.0007100884999628166
     },
     {
       "s": 1,
       "regime": "cross_width_gated",
       "method": "local_strong",
-      "ordinary": 0.041036860860409564,
-      "intervention": 0.045196895817287294
+      "ordinary": 0.04099180793908319,
+      "intervention": 0.04752520366053366
     },
     {
       "s": 1,
       "regime": "cross_width_gated",
       "method": "donor_prior",
-      "ordinary": 0.000002073277863143726,
-      "intervention": 0.000005016851770180562
+      "ordinary": 0.0000012036891624630774,
+      "intervention": 0.0000020190887469357854
     },
     {
       "s": 1,
       "regime": "cross_width_gated",
       "method": "frozen_input",
-      "ordinary": 0.00011120127151409077,
-      "intervention": 0.00016688641766880881
+      "ordinary": 0.00009998513887153557,
+      "intervention": 0.0001384186639666164
     },
     {
       "s": 1,
       "regime": "cross_width_gated",
       "method": "frozen_all",
-      "ordinary": 0.0000011012758138223135,
-      "intervention": 0.0000018327427369174157
+      "ordinary": 0.0000010103839316829023,
+      "intervention": 0.0000019287359184115254
     },
     {
       "s": 1,
       "regime": "related",
       "method": "local",
-      "ordinary": 0.000607732811353379,
-      "intervention": 0.0008206698122936091
+      "ordinary": 0.0008572024987762356,
+      "intervention": 0.001628323469472784
     },
     {
       "s": 1,
       "regime": "related",
       "method": "local_strong",
-      "ordinary": 0.07996109481173562,
-      "intervention": 0.09552450771805987
+      "ordinary": 0.07507253243407648,
+      "intervention": 0.08950337602684995
     },
     {
       "s": 1,
       "regime": "related",
       "method": "donor_prior",
-      "ordinary": 0.009066874250290265,
-      "intervention": 0.01035957062114585
+      "ordinary": 0.009618209502078277,
+      "intervention": 0.013481015135613016
     },
     {
       "s": 1,
       "regime": "related",
       "method": "frozen_input",
-      "ordinary": 0.00022619877411577126,
-      "intervention": 0.00032341437142139153
+      "ordinary": 0.00031503441982728996,
+      "intervention": 0.0005281466020035669
     },
     {
       "s": 1,
       "regime": "related",
       "method": "frozen_all",
-      "ordinary": 0.3408057007222578,
-      "intervention": 0.33081449995632056
+      "ordinary": 0.28783974602956985,
+      "intervention": 0.28949538582278983
     },
     {
       "s": 1,
       "regime": "different",
       "method": "local",
-      "ordinary": 0.00013245099067545518,
-      "intervention": 0.0001457755683951349
+      "ordinary": 0.00020355915885161922,
+      "intervention": 0.0002062359594734554
     },
     {
       "s": 1,
       "regime": "different",
       "method": "local_strong",
-      "ordinary": 0.012157186457733766,
-      "intervention": 0.012450710388471177
+      "ordinary": 0.018997982147336074,
+      "intervention": 0.019233447279227378
     },
     {
       "s": 1,
       "regime": "different",
       "method": "donor_prior",
-      "ordinary": 0.015116366703894255,
-      "intervention": 0.01638499809915265
+      "ordinary": 0.024088965087139314,
+      "intervention": 0.025442915111721174
     },
     {
       "s": 1,
       "regime": "different",
       "method": "frozen_input",
-      "ordinary": 34.201386072951934,
-      "intervention": 37.97987599724133
+      "ordinary": 3.5229533076689874,
+      "intervention": 3.811236043440774
     },
     {
       "s": 1,
       "regime": "different",
       "method": "frozen_all",
-      "ordinary": 1.272634087405369,
-      "intervention": 1.2674617173809362
+      "ordinary": 1.9054016423538032,
+      "intervention": 1.895360645895674
     },
     {
       "s": 2,
@@ -1583,133 +1583,133 @@
       "regime": "same",
       "method": "local_strong",
       "ordinary": 0.03147362029790443,
-      "intervention": 0.038076104671406485
+      "intervention": 0.03920039110488443
     },
     {
       "s": 2,
       "regime": "same",
       "method": "donor_prior",
       "ordinary": 0.0000037650297212871853,
-      "intervention": 0.00003290309217248977
+      "intervention": 0.00002632659434678156
     },
     {
       "s": 2,
       "regime": "same",
       "method": "frozen_input",
       "ordinary": 0.0002275799178317249,
-      "intervention": 0.0016146153101461946
+      "intervention": 0.0011419496972034512
     },
     {
       "s": 2,
       "regime": "same",
       "method": "frozen_all",
       "ordinary": 0.000003593428497653204,
-      "intervention": 0.000027315777987604476
+      "intervention": 0.00002824098066284788
     },
     {
       "s": 2,
       "regime": "cross_width_gated",
       "method": "local",
-      "ordinary": 0.00100363901655621,
-      "intervention": 0.0024447135524247295
+      "ordinary": 0.0009754916898457448,
+      "intervention": 0.0021406041839922
     },
     {
       "s": 2,
       "regime": "cross_width_gated",
       "method": "local_strong",
-      "ordinary": 0.031483617797175345,
-      "intervention": 0.03645340510667442
+      "ordinary": 0.031492527381917323,
+      "intervention": 0.040602994696746726
     },
     {
       "s": 2,
       "regime": "cross_width_gated",
       "method": "donor_prior",
-      "ordinary": 0.000005215254735553781,
-      "intervention": 0.000024920668706021907
+      "ordinary": 0.000004323752136087756,
+      "intervention": 0.000029585014989497757
     },
     {
       "s": 2,
       "regime": "cross_width_gated",
       "method": "frozen_input",
-      "ordinary": 0.0002283751245843119,
-      "intervention": 0.0011827341656987808
+      "ordinary": 0.0002190851744396449,
+      "intervention": 0.0011106268854182858
     },
     {
       "s": 2,
       "regime": "cross_width_gated",
       "method": "frozen_all",
-      "ordinary": 0.0000036944221915996492,
-      "intervention": 0.000048801414850373396
+      "ordinary": 0.0000036389839017777246,
+      "intervention": 0.00003083601647883445
     },
     {
       "s": 2,
       "regime": "related",
       "method": "local",
-      "ordinary": 0.0008936962704757046,
-      "intervention": 0.0012438987975226814
+      "ordinary": 0.0014526482024195084,
+      "intervention": 0.0017999977664050768
     },
     {
       "s": 2,
       "regime": "related",
       "method": "local_strong",
-      "ordinary": 0.06241262403868901,
-      "intervention": 0.07344656914410526
+      "ordinary": 0.059384776308207855,
+      "intervention": 0.06990654509130596
     },
     {
       "s": 2,
       "regime": "related",
       "method": "donor_prior",
-      "ordinary": 0.00926307971878966,
-      "intervention": 0.013487764302415415
+      "ordinary": 0.0069039133454106985,
+      "intervention": 0.009803281736725759
     },
     {
       "s": 2,
       "regime": "related",
       "method": "frozen_input",
-      "ordinary": 0.00024093227265796686,
-      "intervention": 0.0003718493762685168
+      "ordinary": 0.00027083134230459723,
+      "intervention": 0.0004511913449488709
     },
     {
       "s": 2,
       "regime": "related",
       "method": "frozen_all",
-      "ordinary": 0.34920476477971923,
-      "intervention": 0.3608579459190122
+      "ordinary": 0.177246053875327,
+      "intervention": 0.19209655727806338
     },
     {
       "s": 2,
       "regime": "different",
       "method": "local",
-      "ordinary": 0.001068505517495307,
-      "intervention": 0.0011956201422595166
+      "ordinary": 0.0010642931225226416,
+      "intervention": 0.001064563777352984
     },
     {
       "s": 2,
       "regime": "different",
       "method": "local_strong",
-      "ordinary": 0.029428268867088683,
-      "intervention": 0.035768819411795924
+      "ordinary": 0.033893884629291465,
+      "intervention": 0.03387081391893173
     },
     {
       "s": 2,
       "regime": "different",
       "method": "donor_prior",
-      "ordinary": 0.025410870392583378,
-      "intervention": 0.02760215611265919
+      "ordinary": 0.034463985835839414,
+      "intervention": 0.0344996701176968
     },
     {
       "s": 2,
       "regime": "different",
       "method": "frozen_input",
-      "ordinary": 9.279797191815907,
-      "intervention": 10.372919234441284
+      "ordinary": 5.779872099232199,
+      "intervention": 6.617962798724821
     },
     {
       "s": 2,
       "regime": "different",
       "method": "frozen_all",
-      "ordinary": 1.617285491753543,
-      "intervention": 1.6339866950159154
+      "ordinary": 1.621876202976183,
+      "intervention": 1.6240802404120411
     },
     {
       "s": 3,
@@ -1723,133 +1723,133 @@
       "regime": "same",
       "method": "local_strong",
       "ordinary": 0.019509839623004593,
-      "intervention": 0.024859303429298624
+      "intervention": 0.025859265621118645
     },
     {
       "s": 3,
       "regime": "same",
       "method": "donor_prior",
       "ordinary": 0.000003088484200780652,
-      "intervention": 0.000021791010244956544
+      "intervention": 0.00002356122201247533
     },
     {
       "s": 3,
       "regime": "same",
       "method": "frozen_input",
       "ordinary": 0.0002093553379912813,
-      "intervention": 0.0012654318154239868
+      "intervention": 0.0012816737044540963
     },
     {
       "s": 3,
       "regime": "same",
       "method": "frozen_all",
       "ordinary": 0.0000023840428021499723,
-      "intervention": 0.000024552197650045403
+      "intervention": 0.000023675721622684005
     },
     {
       "s": 3,
       "regime": "cross_width_gated",
       "method": "local",
-      "ordinary": 0.00049248880104725,
-      "intervention": 0.0012380151562605577
+      "ordinary": 0.0004821029996573428,
+      "intervention": 0.001451303721413767
     },
     {
       "s": 3,
       "regime": "cross_width_gated",
       "method": "local_strong",
-      "ordinary": 0.019533517119785865,
-      "intervention": 0.02661088524613746
+      "ordinary": 0.01954057103904331,
+      "intervention": 0.024232550942302256
     },
     {
       "s": 3,
       "regime": "cross_width_gated",
       "method": "donor_prior",
-      "ordinary": 0.000003137365885360593,
-      "intervention": 0.00002569586652170509
+      "ordinary": 0.00000370949695774136,
+      "intervention": 0.00002075568669677271
     },
     {
       "s": 3,
       "regime": "cross_width_gated",
       "method": "frozen_input",
-      "ordinary": 0.000202301743887143,
-      "intervention": 0.000875568646859081
+      "ordinary": 0.00020076766153481128,
+      "intervention": 0.0010504580595910185
     },
     {
       "s": 3,
       "regime": "cross_width_gated",
       "method": "frozen_all",
-      "ordinary": 0.0000023619435250744597,
-      "intervention": 0.000010347210752496988
+      "ordinary": 0.0000024117483524310095,
+      "intervention": 0.000021449505564887007
     },
     {
       "s": 3,
       "regime": "related",
       "method": "local",
-      "ordinary": 0.0015658403069855993,
-      "intervention": 0.0026441484380593907
+      "ordinary": 0.0020551258172723068,
+      "intervention": 0.004173480623061592
     },
     {
       "s": 3,
       "regime": "related",
       "method": "local_strong",
-      "ordinary": 0.04051467405131885,
-      "intervention": 0.05257771901689729
+      "ordinary": 0.04071048025768889,
+      "intervention": 0.049784397608412384
     },
     {
       "s": 3,
       "regime": "related",
       "method": "donor_prior",
-      "ordinary": 0.006399723278817223,
-      "intervention": 0.00835683122724258
+      "ordinary": 0.007296500872720968,
+      "intervention": 0.010732562677556703
     },
     {
       "s": 3,
       "regime": "related",
       "method": "frozen_input",
-      "ordinary": 0.0006463159064880911,
-      "intervention": 0.003194593038824967
+      "ordinary": 0.0010037302708859003,
+      "intervention": 0.0024371400078657146
     },
     {
       "s": 3,
       "regime": "related",
       "method": "frozen_all",
-      "ordinary": 0.3533025342490032,
-      "intervention": 0.3555785373199187
+      "ordinary": 0.299779827261007,
+      "intervention": 0.3016485078975387
     },
     {
       "s": 3,
       "regime": "different",
       "method": "local",
-      "ordinary": 0.00036319257584164615,
-      "intervention": 0.0003839684795266174
+      "ordinary": 0.00039471948805076335,
+      "intervention": 0.00042051241178240847
     },
     {
       "s": 3,
       "regime": "different",
       "method": "local_strong",
-      "ordinary": 0.01517425631524851,
-      "intervention": 0.015689630395953898
+      "ordinary": 0.0262467266797429,
+      "intervention": 0.02765186740851383
     },
     {
       "s": 3,
       "regime": "different",
       "method": "donor_prior",
-      "ordinary": 0.01826881154721374,
-      "intervention": 0.018370331658034846
+      "ordinary": 0.024586886771039554,
+      "intervention": 0.024747713972165977
     },
     {
       "s": 3,
       "regime": "different",
       "method": "frozen_input",
-      "ordinary": 1.2467917200250116,
-      "intervention": 1.2921986467527
+      "ordinary": 15.112175972396491,
+      "intervention": 19.47056132106594
     },
     {
       "s": 3,
       "regime": "different",
       "method": "frozen_all",
-      "ordinary": 1.195960516638269,
-      "intervention": 1.1954524087052543
+      "ordinary": 1.2483401521985205,
+      "intervention": 1.251018452730042
     },
     {
       "s": 4,
@@ -1863,133 +1863,133 @@
       "regime": "same",
       "method": "local_strong",
       "ordinary": 0.020608433277409847,
-      "intervention": 0.025447006022056927
+      "intervention": 0.023121846348352428
     },
     {
       "s": 4,
       "regime": "same",
       "method": "donor_prior",
       "ordinary": 0.0000017844947697504475,
-      "intervention": 0.000007578810741902889
+      "intervention": 0.0000040024721451707376
     },
     {
       "s": 4,
       "regime": "same",
       "method": "frozen_input",
       "ordinary": 0.0001419551948703333,
-      "intervention": 0.0003833604083994626
+      "intervention": 0.0002622448311789557
     },
     {
       "s": 4,
       "regime": "same",
       "method": "frozen_all",
       "ordinary": 0.000001832731388422721,
-      "intervention": 0.000005261680694309049
+      "intervention": 0.000004507386554224114
     },
     {
       "s": 4,
       "regime": "cross_width_gated",
       "method": "local",
-      "ordinary": 0.0005870492333425301,
-      "intervention": 0.0008147988532045785
+      "ordinary": 0.0005756397989570836,
+      "intervention": 0.0008944394002288287
     },
     {
       "s": 4,
       "regime": "cross_width_gated",
       "method": "local_strong",
-      "ordinary": 0.020624752949720507,
-      "intervention": 0.024312041612010466
+      "ordinary": 0.020619981368283514,
+      "intervention": 0.02593550625756784
     },
     {
       "s": 4,
       "regime": "cross_width_gated",
       "method": "donor_prior",
-      "ordinary": 0.000001922760509218796,
-      "intervention": 0.000005649943302763441
+      "ordinary": 0.000002224744989696995,
+      "intervention": 0.000006879311507664181
     },
     {
       "s": 4,
       "regime": "cross_width_gated",
       "method": "frozen_input",
-      "ordinary": 0.00014687401702538123,
-      "intervention": 0.000594256110414495
+      "ordinary": 0.00014284227091547155,
+      "intervention": 0.00040748280144860504
     },
     {
       "s": 4,
       "regime": "cross_width_gated",
       "method": "frozen_all",
-      "ordinary": 0.0000018049979237852572,
-      "intervention": 0.0000068115967025009135
+      "ordinary": 0.0000018235463585430157,
+      "intervention": 0.000006619936740140563
     },
     {
       "s": 4,
       "regime": "related",
       "method": "local",
-      "ordinary": 0.001008770608120507,
-      "intervention": 0.002326987972890439
+      "ordinary": 0.0007110771371261396,
+      "intervention": 0.0010773743490194068
     },
     {
       "s": 4,
       "regime": "related",
       "method": "local_strong",
-      "ordinary": 0.03554970618357366,
-      "intervention": 0.04764752301758681
+      "ordinary": 0.03471419572926046,
+      "intervention": 0.04360546351970012
     },
     {
       "s": 4,
       "regime": "related",
       "method": "donor_prior",
-      "ordinary": 0.004619905404554176,
-      "intervention": 0.006640295487992393
+      "ordinary": 0.004383304112028611,
+      "intervention": 0.006436644755329012
     },
     {
       "s": 4,
       "regime": "related",
       "method": "frozen_input",
-      "ordinary": 0.00034886466145608245,
-      "intervention": 0.001276543153272754
+      "ordinary": 0.0002231219610704661,
+      "intervention": 0.0004454852858079788
     },
     {
       "s": 4,
       "regime": "related",
       "method": "frozen_all",
-      "ordinary": 0.22896048773530822,
-      "intervention": 0.2247373638094453
+      "ordinary": 0.16377716989455088,
+      "intervention": 0.17170364955110162
     },
     {
       "s": 4,
       "regime": "different",
       "method": "local",
-      "ordinary": 0.00025533723493304026,
-      "intervention": 0.00025406622850403037
+      "ordinary": 0.0007377439436672788,
+      "intervention": 0.0007485712638850501
     },
     {
       "s": 4,
       "regime": "different",
       "method": "local_strong",
-      "ordinary": 0.01157213064938692,
-      "intervention": 0.011649673287508105
+      "ordinary": 0.02304224344494293,
+      "intervention": 0.024009796464665577
     },
     {
       "s": 4,
       "regime": "different",
       "method": "donor_prior",
-      "ordinary": 0.017411236442584417,
-      "intervention": 0.017835664269568945
+      "ordinary": 0.01815465995689085,
+      "intervention": 0.018270479879844773
     },
     {
       "s": 4,
       "regime": "different",
       "method": "frozen_input",
-      "ordinary": 1.1250927205305594,
-      "intervention": 1.104004644508773
+      "ordinary": 1.5616853977411609,
+      "intervention": 1.5595942395300628
     },
     {
       "s": 4,
       "regime": "different",
       "method": "frozen_all",
-      "ordinary": 1.2197037907208015,
-      "intervention": 1.210283528094133
+      "ordinary": 1.3210538124016777,
+      "intervention": 1.3087292966421744
     }
   ],
   "similarity": [
@@ -2001,17 +2001,17 @@
     {
       "s": 0,
       "regime": "cross_width_gated",
-      "cka": 0.8716451618573574
+      "cka": 0.8975283000216681
     },
     {
       "s": 0,
       "regime": "related",
-      "cka": 0.8255215492332997
+      "cka": 0.8863163051194197
     },
     {
       "s": 0,
       "regime": "different",
-      "cka": 0.8332433668217152
+      "cka": 0.8631533468353079
     },
     {
       "s": 1,
@@ -2021,17 +2021,17 @@
     {
       "s": 1,
       "regime": "cross_width_gated",
-      "cka": 0.9663708751070577
+      "cka": 0.8944581297188403
     },
     {
       "s": 1,
       "regime": "related",
-      "cka": 0.930170406036218
+      "cka": 0.8862458902358858
     },
     {
       "s": 1,
       "regime": "different",
-      "cka": 0.9247572903490818
+      "cka": 0.9124922609582237
     },
     {
       "s": 2,
@@ -2041,17 +2041,17 @@
     {
       "s": 2,
       "regime": "cross_width_gated",
-      "cka": 0.939261365500781
+      "cka": 0.9289677819666156
     },
     {
       "s": 2,
       "regime": "related",
-      "cka": 0.9429934492223163
+      "cka": 0.9241063478978483
     },
     {
       "s": 2,
       "regime": "different",
-      "cka": 0.9180073813671491
+      "cka": 0.9527707062655841
     },
     {
       "s": 3,
@@ -2061,17 +2061,17 @@
     {
       "s": 3,
       "regime": "cross_width_gated",
-      "cka": 0.9206131937914473
+      "cka": 0.9404938672878674
     },
     {
       "s": 3,
       "regime": "related",
-      "cka": 0.9527769960325663
+      "cka": 0.8561037677536365
     },
     {
       "s": 3,
       "regime": "different",
-      "cka": 0.8794619702430091
+      "cka": 0.9548553197236301
     },
     {
       "s": 4,
@@ -2081,17 +2081,17 @@
     {
       "s": 4,
       "regime": "cross_width_gated",
-      "cka": 0.9319744110888252
+      "cka": 0.9499509821156417
     },
     {
       "s": 4,
       "regime": "related",
-      "cka": 0.9564683658465364
+      "cka": 0.9673241542358573
     },
     {
       "s": 4,
       "regime": "different",
-      "cka": 0.907373160733018
+      "cka": 0.9078262909461574
     }
   ]
 }
