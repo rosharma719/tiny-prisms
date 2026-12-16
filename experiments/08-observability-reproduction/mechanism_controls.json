@@ -1,0 +1,1459 @@
+{
+  "categorical": [
+    {
+      "s": 0,
+      "method": "pca",
+      "cka": 0.7208296158686022,
+      "behavior": 0.5091666666666667,
+      "trajectory": 0.02
+    },
+    {
+      "s": 0,
+      "method": "current_output_plus_pca",
+      "cka": 0.6402042614067948,
+      "behavior": 0.5383333333333333,
+      "trajectory": 0.01
+    },
+    {
+      "s": 0,
+      "method": "future_output",
+      "cka": 0.050422366417344024,
+      "behavior": 1,
+      "trajectory": 1
+    },
+    {
+      "s": 1,
+      "method": "pca",
+      "cka": 0.7010466736403391,
+      "behavior": 0.5016666666666667,
+      "trajectory": 0.01
+    },
+    {
+      "s": 1,
+      "method": "current_output_plus_pca",
+      "cka": 0.6269478200146634,
+      "behavior": 0.5258333333333334,
+      "trajectory": 0.01
+    },
+    {
+      "s": 1,
+      "method": "future_output",
+      "cka": 0.04398821975362504,
+      "behavior": 1,
+      "trajectory": 1
+    },
+    {
+      "s": 2,
+      "method": "pca",
+      "cka": 0.7168634711907893,
+      "behavior": 0.48083333333333333,
+      "trajectory": 0.01
+    },
+    {
+      "s": 2,
+      "method": "current_output_plus_pca",
+      "cka": 0.6402906520344972,
+      "behavior": 0.5358333333333334,
+      "trajectory": 0.015
+    },
+    {
+      "s": 2,
+      "method": "future_output",
+      "cka": 0.046051499788662326,
+      "behavior": 1,
+      "trajectory": 1
+    }
+  ],
+  "ambiguity": [
+    {
+      "s": 0,
+      "sign": -1,
+      "passive_train": 9.40843414006297e-17,
+      "passive_edit": 0.6110295583335301,
+      "intervention_edit": 6.658656332243643e-17
+    },
+    {
+      "s": 0,
+      "sign": 1,
+      "passive_train": 9.40843414006297e-17,
+      "passive_edit": 0.6951684585380371,
+      "intervention_edit": 7.984349746843948e-17
+    },
+    {
+      "s": 1,
+      "sign": -1,
+      "passive_train": 7.810425322724606e-17,
+      "passive_edit": 0.6835530476526327,
+      "intervention_edit": 6.055667821575123e-17
+    },
+    {
+      "s": 1,
+      "sign": 1,
+      "passive_train": 7.810425322724606e-17,
+      "passive_edit": 0.6498301455707574,
+      "intervention_edit": 5.720494615767642e-17
+    },
+    {
+      "s": 2,
+      "sign": -1,
+      "passive_train": 1.2794823093456646e-16,
+      "passive_edit": 0.6936588345476112,
+      "intervention_edit": 1.012454352004585e-16
+    },
+    {
+      "s": 2,
+      "sign": 1,
+      "passive_train": 1.2794823093456646e-16,
+      "passive_edit": 0.6478989275113844,
+      "intervention_edit": 7.260233890093188e-17
+    }
+  ],
+  "horizon": [
+    {
+      "s": 0,
+      "gain": 0.8,
+      "steps": 1,
+      "nmse": 0.00003906250000000111
+    },
+    {
+      "s": 0,
+      "gain": 0.8,
+      "steps": 6,
+      "nmse": 0.0014509123401028046
+    },
+    {
+      "s": 0,
+      "gain": 0.8,
+      "steps": 24,
+      "nmse": 0.026015115108320448
+    },
+    {
+      "s": 0,
+      "gain": 0.8,
+      "steps": 64,
+      "nmse": 0.2400694306675899
+    },
+    {
+      "s": 0,
+      "gain": 0.98,
+      "steps": 1,
+      "nmse": 0.000026030820491461384
+    },
+    {
+      "s": 0,
+      "gain": 0.98,
+      "steps": 6,
+      "nmse": 0.0009613331918472705
+    },
+    {
+      "s": 0,
+      "gain": 0.98,
+      "steps": 24,
+      "nmse": 0.01687651552026364
+    },
+    {
+      "s": 0,
+      "gain": 0.98,
+      "steps": 64,
+      "nmse": 0.14822532936143257
+    },
+    {
+      "s": 0,
+      "gain": 1.02,
+      "steps": 1,
+      "nmse": 0.000024029219530949463
+    },
+    {
+      "s": 0,
+      "gain": 1.02,
+      "steps": 6,
+      "nmse": 0.000886524868783649
+    },
+    {
+      "s": 0,
+      "gain": 1.02,
+      "steps": 24,
+      "nmse": 0.01550617393927366
+    },
+    {
+      "s": 0,
+      "gain": 1.02,
+      "steps": 64,
+      "nmse": 0.13503092620349194
+    },
+    {
+      "s": 0,
+      "gain": 1.1,
+      "steps": 1,
+      "nmse": 0.00002066115702479214
+    },
+    {
+      "s": 0,
+      "gain": 1.1,
+      "steps": 6,
+      "nmse": 0.0007609062583577832
+    },
+    {
+      "s": 0,
+      "gain": 1.1,
+      "steps": 24,
+      "nmse": 0.013222261028702892
+    },
+    {
+      "s": 0,
+      "gain": 1.1,
+      "steps": 64,
+      "nmse": 0.11340833743176452
+    },
+    {
+      "s": 1,
+      "gain": 0.8,
+      "steps": 1,
+      "nmse": 0.00003906250000000111
+    },
+    {
+      "s": 1,
+      "gain": 0.8,
+      "steps": 6,
+      "nmse": 0.0014509123401028046
+    },
+    {
+      "s": 1,
+      "gain": 0.8,
+      "steps": 24,
+      "nmse": 0.026015115108320448
+    },
+    {
+      "s": 1,
+      "gain": 0.8,
+      "steps": 64,
+      "nmse": 0.2400694306675899
+    },
+    {
+      "s": 1,
+      "gain": 0.98,
+      "steps": 1,
+      "nmse": 0.000026030820491461384
+    },
+    {
+      "s": 1,
+      "gain": 0.98,
+      "steps": 6,
+      "nmse": 0.0009613331918472705
+    },
+    {
+      "s": 1,
+      "gain": 0.98,
+      "steps": 24,
+      "nmse": 0.01687651552026364
+    },
+    {
+      "s": 1,
+      "gain": 0.98,
+      "steps": 64,
+      "nmse": 0.14822532936143257
+    },
+    {
+      "s": 1,
+      "gain": 1.02,
+      "steps": 1,
+      "nmse": 0.000024029219530949463
+    },
+    {
+      "s": 1,
+      "gain": 1.02,
+      "steps": 6,
+      "nmse": 0.000886524868783649
+    },
+    {
+      "s": 1,
+      "gain": 1.02,
+      "steps": 24,
+      "nmse": 0.01550617393927366
+    },
+    {
+      "s": 1,
+      "gain": 1.02,
+      "steps": 64,
+      "nmse": 0.13503092620349194
+    },
+    {
+      "s": 1,
+      "gain": 1.1,
+      "steps": 1,
+      "nmse": 0.00002066115702479214
+    },
+    {
+      "s": 1,
+      "gain": 1.1,
+      "steps": 6,
+      "nmse": 0.0007609062583577832
+    },
+    {
+      "s": 1,
+      "gain": 1.1,
+      "steps": 24,
+      "nmse": 0.013222261028702892
+    },
+    {
+      "s": 1,
+      "gain": 1.1,
+      "steps": 64,
+      "nmse": 0.11340833743176452
+    },
+    {
+      "s": 2,
+      "gain": 0.8,
+      "steps": 1,
+      "nmse": 0.00003906250000000111
+    },
+    {
+      "s": 2,
+      "gain": 0.8,
+      "steps": 6,
+      "nmse": 0.0014509123401028046
+    },
+    {
+      "s": 2,
+      "gain": 0.8,
+      "steps": 24,
+      "nmse": 0.026015115108320448
+    },
+    {
+      "s": 2,
+      "gain": 0.8,
+      "steps": 64,
+      "nmse": 0.2400694306675899
+    },
+    {
+      "s": 2,
+      "gain": 0.98,
+      "steps": 1,
+      "nmse": 0.000026030820491461384
+    },
+    {
+      "s": 2,
+      "gain": 0.98,
+      "steps": 6,
+      "nmse": 0.0009613331918472705
+    },
+    {
+      "s": 2,
+      "gain": 0.98,
+      "steps": 24,
+      "nmse": 0.01687651552026364
+    },
+    {
+      "s": 2,
+      "gain": 0.98,
+      "steps": 64,
+      "nmse": 0.14822532936143257
+    },
+    {
+      "s": 2,
+      "gain": 1.02,
+      "steps": 1,
+      "nmse": 0.000024029219530949463
+    },
+    {
+      "s": 2,
+      "gain": 1.02,
+      "steps": 6,
+      "nmse": 0.000886524868783649
+    },
+    {
+      "s": 2,
+      "gain": 1.02,
+      "steps": 24,
+      "nmse": 0.01550617393927366
+    },
+    {
+      "s": 2,
+      "gain": 1.02,
+      "steps": 64,
+      "nmse": 0.13503092620349194
+    },
+    {
+      "s": 2,
+      "gain": 1.1,
+      "steps": 1,
+      "nmse": 0.00002066115702479214
+    },
+    {
+      "s": 2,
+      "gain": 1.1,
+      "steps": 6,
+      "nmse": 0.0007609062583577832
+    },
+    {
+      "s": 2,
+      "gain": 1.1,
+      "steps": 24,
+      "nmse": 0.013222261028702892
+    },
+    {
+      "s": 2,
+      "gain": 1.1,
+      "steps": 64,
+      "nmse": 0.11340833743176452
+    }
+  ],
+  "geometry": [
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 2.72996824299111
+    },
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 2.469309560203336e-14
+    },
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 3.5009015389109117
+    },
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.27157042457328184
+    },
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 6.176671273830204e-14
+    },
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 2.191200588931083e-17
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.13887622763638038
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 6.324712742925306e-14
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 1.178181736602123
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.1492752024382619
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 7.644705568470362e-14
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 1.336357873626887
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 1.50452821184443
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 4.5372376557757587e-13
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 2.5295033705209673
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 1.3536317279223118
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 2.7334415811985472e-14
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 2.2365492212594766
+    },
+    {
+      "s": 0,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.3394749860773893
+    },
+    {
+      "s": 0,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 8.709062057989675e-14
+    },
+    {
+      "s": 0,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 1.2042422023572392
+    },
+    {
+      "s": 0,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 1.2203994592936085e-13
+    },
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.06786445291141965
+    },
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 7.663094110580009e-13
+    },
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 6.451913320951141e-16
+    },
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.07236840550416938
+    },
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 1.818782849017048e-12
+    },
+    {
+      "s": 0,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 6.941994041429157e-16
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.001535341545598353
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 2.7245938080729637e-12
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 6.774601450060742e-16
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.0012404010570543492
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 3.128167728320503e-12
+    },
+    {
+      "s": 0,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 7.43076851613864e-16
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.039241850726772
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 9.772656942401063e-12
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 7.375023285579284e-16
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.03513745902443673
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 4.685324995294526e-13
+    },
+    {
+      "s": 0,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 6.674232319478913e-16
+    },
+    {
+      "s": 0,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.13970899836783063
+    },
+    {
+      "s": 0,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "local",
+      "nmse": 5.6878252065910786e-12
+    },
+    {
+      "s": 0,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.12745651839863725
+    },
+    {
+      "s": 0,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "local",
+      "nmse": 9.333933667123591e-12
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.83519291890306
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 2.918094903656836e-14
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 1.584040248408794
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.8980165073392468
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 6.85719831898174e-14
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 1.5286899112556052
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 1.0894205838819095
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 5.2764624967986176e-14
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 1.625133876779622
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.8266257729215406
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 6.771277270610602e-14
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 1.2816208618829708
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.8666708605691905
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 9.629740187555669e-14
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 1.307624719330364
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.7548083370965779
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 1.8949495638698013e-14
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 1.122106085548093
+    },
+    {
+      "s": 1,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.6181640197143982
+    },
+    {
+      "s": 1,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 6.172909509170512e-14
+    },
+    {
+      "s": 1,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.7166585591644405
+    },
+    {
+      "s": 1,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 4.445484897957161e-13
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.054157722882348554
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 1.2132315963707568e-12
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 4.841750784052415e-16
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.05472611261084785
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 1.4335156126598476e-12
+    },
+    {
+      "s": 1,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 4.869372779468387e-16
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.0011150555186010044
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 1.4830672138510073e-12
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 7.429512786583238e-16
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.0008772112481270381
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 1.101036622000827e-12
+    },
+    {
+      "s": 1,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 5.455508534952116e-16
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.04528585399061833
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 3.0885199154704126e-12
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 1.012109679298378e-15
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.03941289092917383
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 3.2586313307035263e-13
+    },
+    {
+      "s": 1,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 9.084128081390604e-16
+    },
+    {
+      "s": 1,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.13524812065074737
+    },
+    {
+      "s": 1,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "local",
+      "nmse": 3.685498005813955e-12
+    },
+    {
+      "s": 1,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.11970520064338457
+    },
+    {
+      "s": 1,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "local",
+      "nmse": 1.1776181840824491e-12
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 1.6387337621669023
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 2.6814966831087345e-14
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 0.3031730234760666
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 1.6972391759187058
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 4.2358497126234836e-14
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 0.30995076908686203
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 1.2641032675772774
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 2.6130043302355548e-14
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 1.1951694691176713
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.3674125011232529
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 5.408415082672111e-14
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 0.3914018134667241
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.33023798550942995
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 4.3958238335182674e-14
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 2.3048309591227226e-17
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.34543002767443065
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 2.0174404015450472e-13
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "raw",
+      "model": "family",
+      "nmse": 2.449890838110939e-17
+    },
+    {
+      "s": 2,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.9979616884822723
+    },
+    {
+      "s": 2,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 3.3754439836572896e-13
+    },
+    {
+      "s": 2,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "global",
+      "nmse": 0.4230062566372531
+    },
+    {
+      "s": 2,
+      "family": 3,
+      "heldout": true,
+      "basis": "raw",
+      "model": "local",
+      "nmse": 1.8307683324574037e-14
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.0633803105771645
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 9.392454389952035e-13
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 5.606066729116098e-16
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.06541107413038262
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 1.4625543331332987e-12
+    },
+    {
+      "s": 2,
+      "family": 0,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 5.806548194347202e-16
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.0015665170383169337
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 2.979076310173691e-13
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 5.858836261102149e-16
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.0014992888252584901
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 1.5819578418102583e-12
+    },
+    {
+      "s": 2,
+      "family": 1,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 5.504422658611092e-16
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.027335774602432913
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 6.354118123237104e-13
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 4.56187857260701e-16
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.03217276927445375
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "local",
+      "nmse": 1.3308365119319038e-12
+    },
+    {
+      "s": 2,
+      "family": 2,
+      "heldout": false,
+      "basis": "W",
+      "model": "family",
+      "nmse": 5.53139145662485e-16
+    },
+    {
+      "s": 2,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.13570866919024974
+    },
+    {
+      "s": 2,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "local",
+      "nmse": 2.914783932829528e-11
+    },
+    {
+      "s": 2,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "global",
+      "nmse": 0.09913212107541551
+    },
+    {
+      "s": 2,
+      "family": 3,
+      "heldout": true,
+      "basis": "W",
+      "model": "local",
+      "nmse": 6.020157499076984e-13
+    }
+  ]
+}
