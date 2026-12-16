@@ -148,11 +148,11 @@ class Net(nn.Module):
 
     def encode(self, x):
         h = self.tok(x) + self.pos
-        return self.enc(h, self.zero.expand(len(x), -1))
+        return F.layer_norm(self.enc(h, self.zero.expand(len(x), -1)), (D,))  # latents live on the normalized sphere
 
     def transition(self, h, op):
         op = torch.as_tensor(op, device=h.device).expand(len(h)) if not torch.is_tensor(op) or op.dim() == 0 else op
-        return self.step(h, self.op(op))
+        return F.layer_norm(self.step(h, self.op(op)), (D,))
 
     def decode(self, h):
         return self.read(self.dec(h, self.zero.expand(len(h), -1)))
@@ -172,7 +172,7 @@ def train(args):
     dev = args.device
     ops = torch.tensor(OPSETS[args.ops], device=dev)
     net = Net(args.arch).to(dev)
-    target = copy.deepcopy(net).requires_grad_(False) if args.objective in ("jepa", "contrastive") else None
+    target = copy.deepcopy(net).requires_grad_(False) if args.objective.startswith("jepa") or args.objective == "contrastive" else None
     opt = torch.optim.AdamW(net.parameters(), args.lr, weight_decay=0.01)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, args.lr, total_steps=args.steps, pct_start=0.05)
     g = torch.Generator(device=dev).manual_seed(args.seed)
@@ -180,21 +180,45 @@ def train(args):
     t0 = perf_counter()
     for step in range(args.steps):
         x = torch.randint(0, V, (args.batch, K), device=dev, generator=g)
-        k = 1 if args.objective == "direct" else int(torch.randint(1, 5, (1,), generator=g, device=dev))
+        k = 1 if args.objective == "direct" else int(torch.randint(1, args.kmax + 1, (1,), generator=g, device=dev))
         seq = ops[torch.randint(0, len(ops), (args.batch, k), device=dev, generator=g)]
         h = net.encode(x)
-        loss = F.cross_entropy(net.decode(h).flatten(0, 1), x.flatten()) if args.objective in ("direct", "rollout") else 0
+        loss = F.cross_entropy(net.decode(h).flatten(0, 1), x.flatten()) if args.objective in ("direct", "rollout", "hybrid") else 0
         y = x
+        pred_loss = 0
         for t in range(k):
             y = batched_apply(y, seq[:, t])
             h = net.transition(h, seq[:, t])
-            if args.objective in ("direct", "rollout"):
+            if args.objective in ("direct", "rollout", "hybrid"):
                 loss = loss + F.cross_entropy(net.decode(h).flatten(0, 1), y.flatten())
-        if args.objective in ("jepa", "contrastive"):
+            if args.objective == "hybrid":  # latent consistency: the transition must land where the encoder puts o(x)
+                loss = loss + F.mse_loss(h, net.encode(y).detach())
+            if args.objective == "jepa_multihorizon":  # one change: predict every intermediate state
+                with torch.no_grad():
+                    tgt_t = target.encode(y)
+                pred_loss = pred_loss + F.mse_loss(h, tgt_t) / k
+        if args.objective.startswith("jepa") or args.objective == "contrastive":
             with torch.no_grad():
                 tgt = target.encode(y)
+            reg = vc(net.encode(x))
             if args.objective == "jepa":
-                loss = F.mse_loss(h, tgt) + vc(net.encode(x))
+                loss = F.mse_loss(h, tgt) + reg
+            elif args.objective == "jepa_predvar":  # one change: also regularize predicted latents
+                loss = F.mse_loss(h, tgt) + reg + vc(h)
+            elif args.objective == "jepa_whiten":  # one change: compare in the target's whitened basis
+                with torch.no_grad():
+                    t = tgt.flatten(1)
+                    mu = t.mean(0)
+                    c = (t - mu).T @ (t - mu) / (len(t) - 1)
+                    ev, U = torch.linalg.eigh(c)
+                    W = U @ torch.diag((ev.clamp_min(0) + 1e-3).rsqrt()) @ U.T
+                loss = F.mse_loss((h.flatten(1) - mu) @ W, (t - mu) @ W) + reg
+            elif args.objective == "jepa_nce":  # one change: InfoNCE with in-batch negatives replaces MSE
+                a = F.normalize(h.flatten(1), dim=-1)
+                b = F.normalize(tgt.flatten(1), dim=-1)
+                loss = F.cross_entropy(a @ b.T / 0.1, torch.arange(len(a), device=dev)) + reg
+            elif args.objective == "jepa_multihorizon":
+                loss = pred_loss + reg
             else:
                 a = F.normalize(h.flatten(1), dim=-1)
                 b = F.normalize(tgt.flatten(1), dim=-1)
@@ -241,11 +265,14 @@ def quick_eval(net, opset, dev, n=2048):
     rec = (net.decode(net.encode(x)).argmax(-1) == x).all(-1).float().mean().item()
     out = {"autoencode": rec}
     for k in (1, 4, 8):
-        seq = [ops[int(i)] for i in torch.randint(0, len(ops), (k,), generator=g, device=dev)]
-        h = net.encode(x)
-        for o in seq:
-            h = net.transition(h, o)
-        out[f"own_k{k}"] = (net.decode(h).argmax(-1) == compose(x, seq)).all(-1).float().mean().item()
+        accs = []
+        for _ in range(8):
+            seq = [ops[int(i)] for i in torch.randint(0, len(ops), (k,), generator=g, device=dev)]
+            h = net.encode(x)
+            for o in seq:
+                h = net.transition(h, o)
+            accs.append((net.decode(h).argmax(-1) == compose(x, seq)).all(-1).float().mean().item())
+        out[f"own_k{k}"] = float(np.mean(accs))
     net.train()
     return out
 
@@ -385,12 +412,15 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("train")
     t.add_argument("--arch", choices=["mlp", "transformer", "gnn", "gru"], required=True)
-    t.add_argument("--objective", choices=["direct", "rollout", "jepa", "contrastive"], required=True)
+    t.add_argument("--objective", required=True,
+                   choices=["direct", "rollout", "jepa", "contrastive", "hybrid",
+                            "jepa_predvar", "jepa_whiten", "jepa_nce", "jepa_multihorizon"])
     t.add_argument("--ops", choices=list(OPSETS), default="main")
     t.add_argument("--seed", type=int, default=0)
     t.add_argument("--steps", type=int, default=20000)
     t.add_argument("--batch", type=int, default=512)
-    t.add_argument("--lr", type=float, default=1e-3)
+    t.add_argument("--lr", type=float, default=3e-4)
+    t.add_argument("--kmax", type=int, default=8)
     t.add_argument("--device", default="cuda")
     t.add_argument("--out", required=True)
     e = sub.add_parser("evaluate")
