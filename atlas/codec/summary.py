@@ -82,8 +82,42 @@ def describe(rows, label):
     return out
 
 
+def teacher_class(net, size="16", sizes=None):
+    """From measured teacher dynamics (results of atlas/codec/teacher_sizes.py), never from algorithm names:
+    qualified = correct (exact >= 0.95 at the loop-8 read-out) and settled (>= 0.95 unchanged loops 8->16);
+    unsettled = correct but not settled; unqualified = incorrect, incomplete or unstable."""
+    if sizes is None or net not in sizes:
+        return "unknown"
+    v = sizes[net][size]
+    correct, settled = v["per_loop"][7]["exact"] >= 0.95, v["settled_by_8"] >= 0.95
+    return "qualified" if correct and settled else ("unsettled" if correct else "unqualified")
+
+
+def load_sizes():
+    for f in (OUT / "teacher-sizes.json", Path("experiments/07-causal-codec/results/teacher-sizes.json")):
+        if f.exists():
+            return json.loads(f.read_text())
+    return None
+
+
 def accumulation():
+    sizes = load_sizes()
     rows = [r for r in load_rows("executor-fit-*.json") if r["set"] == "held_algo"]
+    print("\n=== 1. Accumulation, by teacher class at 16 nodes (preregistered aggregate = 'all') ===")
+    classes = {}
+    for r in rows:
+        classes.setdefault(teacher_class(r["net"], "16", sizes), set()).add(r["net"])
+    print({k: sorted(v) for k, v in classes.items()})
+    out = {"all": accumulation_panel(rows)}
+    for c in ("qualified", "unsettled", "unqualified"):
+        sub = [r for r in rows if teacher_class(r["net"], "16", sizes) == c]
+        if sub and len(sub) < len(rows):
+            print(f"\n##### panel: {c} teachers #####")
+            out[c] = accumulation_panel(sub)
+    return out
+
+
+def accumulation_panel(rows):
     groups = defaultdict(list)
     for r in rows:
         a = r["_args"]
@@ -94,7 +128,7 @@ def accumulation():
             groups[(f"pretrained fam{fam}", a.get("order", 1) if fam != 8 else "-")].append(r)
         elif r["fit"] in ("untrained", "scratch", "finetune") and a.get("families") in (None, 8) and r.get("bits") in (16, None):
             groups[(r["fit"], "-")].append(r)
-    print("\n=== 1. Accumulation: acquisition of the held-out algorithms (film, K=128, btc) ===")
+    print("\n=== Accumulation: acquisition of the held-out algorithms (film, K=128, btc) ===")
     print("auc = mean of the curve over fit steps 0..300; reach = share of networks reaching the threshold;"
           " loops = graph-loops to reach it (among those that do)")
     order = sorted(groups, key=lambda k: (k[0].startswith("pretrained"), k[0], str(k[1])))
@@ -136,9 +170,10 @@ def accumulation():
 
 def stage0():
     rows = load_rows("executor-indep-*.json")
-    print("\n=== Stage 0: independent blocks, 512 graphs ===")
+    sizes = load_sizes()
+    print("\n=== Stage 0: independent blocks, 512 graphs (teacher class at 16 / 32 nodes) ===")
     for r in rows:
-        print(f"{r['net']:32s} steps {r['steps']:5d} exact {r['exact']:.3f} exact32 {r['exact32']:.3f} agree {r['agree']:.4f} "
+        print(f"{r['net']:32s} [{teacher_class(r['net'], '16', sizes)}/{teacher_class(r['net'], '32', sizes)}] steps {r['steps']:5d} exact {r['exact']:.3f} exact32 {r['exact32']:.3f} agree {r['agree']:.4f} "
               f"traj {r['trajectory']:.3f} trained-interv {r['trained_families']:.3f} heldout-interv {r['heldout_families']:.3f}")
     return rows
 
