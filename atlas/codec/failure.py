@@ -135,6 +135,58 @@ def first_divergence(dec, ref, outputs, B):
             "mean_loop_if_diverged": first[first > 0].float().mean().item() if (first > 0).any() else None}
 
 
+def disagree(dec, ref, outputs, B):
+    """[B, LOOPS] bool: any decision differs from the teacher's at that loop."""
+    d = torch.zeros(B, Fr.LOOPS, dtype=torch.bool, device=next(iter(ref.values())).device)
+    for n, _ in outputs:
+        d |= (dec[n] != ref[n]).reshape(B, Fr.LOOPS, -1).any(-1)
+    return d
+
+
+def recovery(dec, ref, outputs, B):
+    """Error recovery: of executions that disagree at loop l, the share that agree again at some later loop, and
+    at the final loop. Local divergences that heal are recoverable; ones that persist to loop 8 are not."""
+    d = disagree(dec, ref, outputs, B)
+    out = []
+    for l in range(Fr.LOOPS - 1):
+        hit = d[:, l]
+        if hit.any():
+            later = ~d[hit, l + 1:]
+            out.append({"loop": l + 1, "diverged": int(hit.sum()), "agree_again": later.any(1).float().mean().item(),
+                        "agree_at_end": later[:, -1].float().mean().item()})
+    return out
+
+
+@torch.no_grad()
+def stability(sb, tb, head, outputs, x):
+    """Dynamical stability: relative state discrepancy ||s - s*|| / ||s*|| per loop, autonomous rollouts of the
+    reconstruction against the teacher (grows = unstable, shrinks = self-correcting)."""
+    _, ss = Fr.run(sb, head, outputs, x)
+    _, ts = Fr.run(tb, head, outputs, x)
+    return [((s - t).flatten(1).norm(dim=1) / t.flatten(1).norm(dim=1).clamp_min(1e-8)).mean().item() for s, t in zip(ss[1:], ts[1:])]
+
+
+@torch.no_grad()
+def profile(tb, head, outputs, x, states, scales=(0.01, 0.1, 0.5), starts=(1, 2, 4)):
+    """Temporal profile of the teacher's sensitivity: Gaussian state perturbations of relative size delta at loop t,
+    and D(k) = share of decisions at loop t+k that differ from the unperturbed run, for every k up to loop 8.
+    Transient sensitivity decays in k; persistent sensitivity does not."""
+    gen = torch.Generator(device="cpu").manual_seed(0)
+    ref, _ = Fr.run(tb, head, outputs, x)
+    out = {}
+    for t in starts:
+        z = states[t]
+        for sc in scales:
+            noise = torch.randn(z.shape, generator=gen).to(z.device) * sc * z.std()
+            got, _ = Fr.run(tb, head, outputs, x, z=z + noise, loops=Fr.LOOPS - t)
+            D = []
+            for k in range(Fr.LOOPS - t):
+                diff = sum(int((got[n][:, k] != ref[n][:, t + k]).sum()) for n, _ in outputs)
+                D.append(diff / sum(ref[n][:, t + k].numel() for n, _ in outputs))
+            out[f"t{t}-d{sc}"] = D
+    return out
+
+
 def side_bits(fixed, positions):
     """log2 C(positions, k) per execution: bits to name which decisions the oracle corrected."""
     k = fixed.double()
@@ -153,6 +205,9 @@ def diagnose(sb, ctx):
     dec, _ = rollout(sb, head, outputs, x)
     per_loop, wrong, n_dec = compare(dec, ref, outputs)
     out["first_divergence"] = first_divergence(dec, ref, outputs, len(m))
+    out["recovery"] = recovery(dec, ref, outputs, len(m))
+    out["stability"] = stability(sb, tb, head, outputs, x)
+    out["profile"] = profile(tb, head, outputs, x, states)
     p = 1 - wrong.float().mean().item() / n_dec
     out["structure"] = {"per_loop_agree": per_loop, "final_agree": p, "decisions_per_execution": n_dec,
                         "exact": (wrong == 0).float().mean().item(), "exact_if_independent": p ** n_dec,
@@ -427,6 +482,13 @@ def report(rows):
     print(f"exact {mean([r['structure']['exact'] for r in R]):.3f}   if independent {mean([r['structure']['exact_if_independent'] for r in R]):.3f}"
           f"   final agree {mean([r['structure']['final_agree'] for r in R]):.4f}"
           f"   wrong per failed execution {mean([r['structure']['wrong_per_failed_execution'] for r in R]):.2f}")
+    print("recovery after divergence at loop l (agree again later | agree at loop 8): " + " ".join(
+        f"L{l}:{mean([x['agree_again'] for r in R for x in r['recovery'] if x['loop'] == l]):.2f}|"
+        f"{mean([x['agree_at_end'] for r in R for x in r['recovery'] if x['loop'] == l]):.2f}" for l in range(1, Fr.LOOPS)))
+    print("state discrepancy by loop " + " ".join(f"{mean([r['stability'][l] for r in R]):.3f}" for l in range(Fr.LOOPS)))
+    for key in R[0]["profile"]:
+        print(f"teacher perturbation profile {key:10s} D(k) " + " ".join(f"{mean([r['profile'][key][k] for r in R]):.3f}"
+                                                                  for k in range(len(R[0]['profile'][key]))))
     for label, key in (("autonomous", None), ("forced", "forced")):
         h = [sum(x) for x in zip(*[(r[key]["first_divergence"] if key else r["first_divergence"])["histogram"] for r in R])]
         print(f"first divergent loop ({label}): never {h[0]}  " + " ".join(f"L{l}:{h[l]}" for l in range(1, len(h))))
