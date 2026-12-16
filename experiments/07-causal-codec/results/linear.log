@@ -1,0 +1,56 @@
+fold 0 raw     algo: 24 train, 12 test
+fold 0 raw     seed: 16 train, 8 test
+fold 0 aligned algo: 24 train, 12 test
+fold 0 aligned seed: 16 train, 8 test
+fold 1 raw     algo: 24 train, 12 test
+fold 1 raw     seed: 16 train, 8 test
+fold 1 aligned algo: 24 train, 12 test
+fold 1 aligned seed: 16 train, 8 test
+fold 2 raw     algo: 24 train, 12 test
+fold 2 raw     seed: 16 train, 8 test
+fold 2 aligned algo: 24 train, 12 test
+fold 2 aligned seed: 16 train, 8 test
+
+alignment: relative distance to reference 1.341 -> 1.218
+
+split method     cond     marg KiB   amort  preserve  agree   exact  recomputed
+algo  gptq2      aligned     39.34    39.3    7/36   0.9154 0.626  0.756
+algo  gptq2      raw         39.34    39.3    8/36   0.8981 0.609  0.700
+algo  gptq3      aligned     57.09    57.1   15/36   0.9870 0.926  0.924
+algo  gptq3      raw         57.09    57.1   15/36   0.9866 0.926  0.917
+algo  gptq4      aligned     74.84    74.8   25/36   0.9934 0.961  0.962
+algo  gptq4      raw         74.84    74.8   26/36   0.9937 0.950  0.959
+algo  mean       aligned      0.00     7.9    0/36   0.3828 0.020  0.174
+algo  mean       raw          0.00     7.9    0/36   0.4370 0.051  0.136
+algo  pca16      aligned      0.03   135.1    0/36   0.3928 0.013  0.194
+algo  pca16      raw          0.03   135.1    0/36   0.4702 0.052  0.215
+algo  pca23      aligned      0.04   190.7    0/36   0.3990 0.008  0.200
+algo  pca23      raw          0.04   190.7    0/36   0.4637 0.049  0.221
+algo  pca4       aligned      0.01    39.7    0/36   0.3817 0.011  0.186
+algo  pca4       raw          0.01    39.7    0/36   0.4221 0.044  0.186
+algo  res-gptq2  aligned     39.34    47.3    8/36   0.9182 0.630  0.767
+algo  res-gptq2  raw         39.34    47.3    6/36   0.9061 0.666  0.723
+algo  res-gptq3  aligned     57.09    65.0   16/36   0.9869 0.933  0.927
+algo  res-gptq3  raw         57.09    65.0   15/36   0.9861 0.920  0.912
+algo  res-gptq4  aligned     74.84    82.8   26/36   0.9942 0.960  0.963
+algo  res-gptq4  raw         74.84    82.8   26/36   0.9938 0.958  0.956
+seed  gptq2      aligned     39.34    39.3    4/24   0.9141 0.652  0.712
+seed  gptq2      raw         39.34    39.3    4/24   0.9144 0.594  0.637
+seed  gptq3      aligned     57.09    57.1   10/24   0.9871 0.943  0.933
+seed  gptq3      raw         57.09    57.1    8/24   0.9870 0.919  0.883
+seed  gptq4      aligned     74.84    74.8   20/24   0.9939 0.963  0.966
+seed  gptq4      raw         74.84    74.8   18/24   0.9938 0.936  0.957
+seed  mean       aligned      0.00     7.9    0/24   0.3944 0.014  0.178
+seed  mean       raw          0.00     7.9    0/24   0.3979 0.058  0.085
+seed  pca15      aligned      0.03   127.1    0/24   0.3896 0.038  0.196
+seed  pca15      raw          0.03   127.1    0/24   0.3760 0.050  0.092
+seed  pca16      aligned      0.03   135.1    0/24   0.3895 0.038  0.196
+seed  pca16      raw          0.03   135.1    0/24   0.3759 0.051  0.092
+seed  pca4       aligned      0.01    39.7    0/24   0.3693 0.029  0.187
+seed  pca4       raw          0.01    39.7    0/24   0.3941 0.051  0.085
+seed  res-gptq2  aligned     39.34    47.3    5/24   0.9221 0.629  0.715
+seed  res-gptq2  raw         39.34    47.3    3/24   0.8718 0.646  0.589
+seed  res-gptq3  aligned     57.09    65.0    9/24   0.9874 0.935  0.910
+seed  res-gptq3  raw         57.09    65.0   10/24   0.9837 0.894  0.866
+seed  res-gptq4  aligned     74.84    82.8   20/24   0.9942 0.969  0.962
+seed  res-gptq4  raw         74.84    82.8   18/24   0.9935 0.945  0.951

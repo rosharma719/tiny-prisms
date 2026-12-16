@@ -83,3 +83,34 @@ built from them; only the threshold bits can flip under small weight error.
 Consequence for the codec: a weight loss cannot target fidelity. The objective must see the
 near-threshold pre-activations and the early-loop decisions, which the causal distortion's state and
 decision terms do.
+
+## B1. Canonicalization and linear baselines
+
+Raw output: `results/linear.json`, `results/linear.log` (`atlas/codec/linear.py`).
+
+Setup:
+- **Algo split.** 3 folds. Each fold holds out 4 algorithms (12 networks), so all 36 networks are tested once.
+- **Seed split.** Within the training algorithms, 16 networks train and 8 are held out per fold (24 tested).
+- **Aligned.** Git Re-Basin weight matching to a reference chosen from the training partition only, using the verified symmetries: residual, MLP, count pairs, witness. Alignment leaves every decision unchanged.
+- Marginal KiB is the per-network code. Amortized KiB adds the shared part (mean plus bases) divided by 36.
+
+Results ("preserve" is the number of held-out networks that pass the preservation gate):
+
+| split | method | cond | marg KiB | amort KiB | preserve | agree | recomputed |
+|---|---|---|---|---|---|---|---|
+| algo | mean | raw / aligned | 0 | 7.9 | 0/36 / 0/36 | 0.44 / 0.38 | 0.14 / 0.17 |
+| algo | pca16 | raw / aligned | 0.03 | 135 | 0/36 / 0/36 | 0.47 / 0.39 | 0.22 / 0.19 |
+| algo | gptq4 | raw / aligned | 74.8 | 74.8 | 26/36 / 25/36 | 0.994 | 0.96 |
+| algo | res-gptq4 | raw / aligned | 74.8 | 82.8 | 26/36 / 26/36 | 0.994 | 0.96 |
+| algo | gptq3 | raw / aligned | 57.1 | 57.1 | 15/36 / 15/36 | 0.987 | 0.92 |
+| algo | res-gptq3 | raw / aligned | 57.1 | 65.0 | 15/36 / 16/36 | 0.987 | 0.92 |
+| seed | gptq4 | raw / aligned | 74.8 | 74.8 | 18/24 / 20/24 | 0.994 | 0.96 |
+| seed | res-gptq4 | raw / aligned | 74.8 | 82.8 | 18/24 / 20/24 | 0.994 | 0.95–0.96 |
+| seed | gptq3 | raw / aligned | 57.1 | 57.1 | 8/24 / 10/24 | 0.987 | 0.88–0.93 |
+
+Reading:
+- **Alignment moves networks only slightly closer.** Relative distance to the reference drops from 1.341 to 1.218. Networks of the same algorithm with different seeds stay about as far apart as networks of different algorithms.
+- **Shared linear structure carries no usable function.** The population mean and PCA with up to n−1 components fail every network, at chance-level decision agreement (0.38–0.47). This holds with and without alignment.
+- **Quantizing the residual from the shared mean is no better than quantizing the weights directly** (26 vs 26 networks at 4 bits).
+- **Alignment helps only within an algorithm.** On the seed split it adds 2 networks at 4 and 3 bits. On the algo split it does nothing.
+- A codec that beats GPTQ therefore has to get its advantage from something other than a linear weight prior. The behavioral and causal arms in B2 test whether it can.
