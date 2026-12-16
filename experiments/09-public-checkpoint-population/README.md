@@ -30,3 +30,18 @@ Pin repository/revision, hashes, license, lineage, architecture, tokenizer/datas
 4. Population accumulation with nested independent lineages, fixed total observations and matched compute. Compare scratch, conventional transfer, native compression and context inference. Separate unseen checkpoint, unseen lineage, unseen architecture, unseen mechanism. Only scale if oracle and acquisition gates pass.
 
 No GPU queue edits, no public model download or new pretrained foundation model claimed in this commit.
+
+
+## Source-label-matched controls (subsequent CPU run)
+
+Re-executed original script and reproduced every reported aggregate exactly. Added real_views_source_matched.py and real_views_source_matched_summary.json. Same split, networks, task, calibration and seeds; no additional classifier training beyond reproducing the original run. Pool 200 source auxiliary labels with the nested target support for direct pixel and target-feature ridge, or use a pixel prior followed by target refinement. Direct pixel methods do not need the 300 paired unlabeled calibration observations.
+
+| Target labels | Aligned transfer | Pooled target features | Pooled pixels | Pixels source-only |
+|---:|---:|---:|---:|---:|
+| 4 | .546517 | .397701 | .144673 | .146090 |
+| 8 | .741845 | .397405 | .143361 | .146090 |
+| 16 | .576173 | .397343 | .139458 | .146090 |
+| 32 | .513190 | .397041 | .137190 | .146090 |
+| 64 | .450207 | .394566 | .131897 | .146090 |
+
+The earlier aligned-transfer result survives shuffled-correspondence controls, but fails against straightforward use of the same source task labels. This is evidence of transferable readouts, not evidence of superior acquisition or an effective population prior. These targets are directly accessible image statistics; the result is not a universal negative for abstract computational alignment. Keep matched source-label pooling and direct-input baselines in future experiments. No causal or rollout experiment is implied.
