@@ -72,7 +72,7 @@ def unvec(v, like):
 
 
 @torch.no_grad()
-def context_from(entry, flat, data, device):
+def context_from(entry, flat, data, device, split="eval16"):
     """fragility.context for an arbitrary (possibly aligned) flat parameter dict."""
     from atlas.census.dynamics import decide, readout
     head, blk = to_torch(flat, device)
@@ -80,19 +80,21 @@ def context_from(entry, flat, data, device):
     xs = {s: {k: torch.from_numpy(data[f"{entry['task']}/{s}/{k}"]).to(device) for k in Fr.KEYS}
           for s in ("calib16", "eval16")}
     norms, hess = Fr.activation_norms(blk, head, xs["calib16"])
-    ref, states = Fr.run(blk, head, outputs, xs["eval16"])
+    if split != "eval16":
+        xs[split] = {k: torch.from_numpy(data[f"{entry['task']}/{split}/{k}"]).to(device) for k in Fr.KEYS}
+    ref, states = Fr.run(blk, head, outputs, xs[split])
     net = type("N", (), {"head": head})()
     edits = {}
     for fam in Fr.FAMILIES:
         kind, at = fam.split("@")[0], int(fam.split("@")[1])
         start = Fr.edit(states[at], np.random.default_rng(1000 + at + 17 * len(kind)), kind)
-        want, _ = Fr.run(blk, head, outputs, xs["eval16"], z=start, loops=Fr.LOOPS - at)
+        want, _ = Fr.run(blk, head, outputs, xs[split], z=start, loops=Fr.LOOPS - at)
         rec = {}
         for n, k in outputs:
             w = want[n][:, -1]
             rec[n] = (w != ref[n][:, -1]) & (w != decide(readout(net, start, k, n), k))
         edits[fam] = (start, at, {n: v[:, -1] for n, v in want.items()}, rec)
-    return {"blk": blk, "head": head, "outputs": outputs, "x": xs["eval16"], "xe": xs["eval16"], "ref": ref,
+    return {"blk": blk, "head": head, "outputs": outputs, "x": xs[split], "xe": xs[split], "ref": ref,
             "edits": edits, "hess": hess}
 
 

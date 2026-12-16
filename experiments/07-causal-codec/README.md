@@ -207,3 +207,59 @@ Reading:
 - **Raw beats aligned for both white-box arms.** Re-Basin alignment does not make the additive basis easier to use.
 - **The 98.6% agreement / 0.8% exact figure was one network** (W, mst_kruskal seed 2, evidence 16). On average, W's agreement is 0.52.
 - **Reconstruction itself is feasible; the shared additive decoder is not.** A block trained from scratch on the same evidence and loss beats every codec arm (exact 0.62, interventions 0.59 on the 4 seed-0 networks). This motivates section C.
+
+## D. Next iteration (planned after the frozen queue; diagnosis before any new architecture)
+
+Interpreting C: a negative accumulation curve counts against this combination of representation, executor and acquisition procedure. It cannot show that computational population learning itself fails. The Reconstruction gate is still unresolved.
+
+1. **Where does DFS reconstruction break?** Run on the saved Stage 0 DFS block (`executor-indep-dfs-save.pt`) with `atlas/codec/failure.py`, at 16 and 32 nodes (`--size eval32`):
+   - teacher-forced vs autonomous execution, and the first divergent loop for each;
+   - single-component oracles, the all-continuous oracle and the everything-replaced oracle;
+   - margin-conditioned bit corrections;
+   - interventions at loops 1–3.
+
+   Teacher correctness against ground truth by size and loop count comes from `atlas/codec/teacher_sizes.py`, so teacher agreement and algorithmic correctness are reported separately.
+2. **Is the teachers' functional geometry compressible?** Finite-horizon sensitivity G_H = Σ_k J_kᵀJ_k for H = 1, 2, 4, 8. Because the processors have thresholds, supplement it with finite perturbations and measured decision flips. Compare equal-rank PCA, observability, balanced and random subspaces. The quantity that matters is autonomous execution fidelity versus retained dimension.
+3. **Does functional geometry transfer?** In this order: unseen graphs, function-preserving permutations, seeds of the same algorithm, other algorithms, then other architectures. Use linear alignment and ridge first.
+4. **Can direct identification beat neural reconstruction?** Fit the transition with regularized linear regression, low-rank nonlinear regression, paired hidden-state fitting, derivative-constrained fitting and intervention-constrained fitting.
+
+## D0. Teacher correctness by graph size (ground truth, native JAX)
+
+`results/teacher-sizes.json` (`atlas/codec/teacher_sizes.py`). It uses the same evaluation graph seeds as every agreement metric: 16 and 32 nodes, plus 64 nodes (32 graphs). The table gives the share of graphs where every output is right at the census read-out (loop 8) and at loop 16. "Settled" is the share of graphs whose decisions do not change between loops 8 and 16.
+
+| teacher (3 seeds) | 16 nodes, L8 | 32 nodes, L8 / L16 / settled | 64 nodes, L8 / L16 |
+|---|---|---|---|
+| bfs, articulation_points, topological_sort | 1.00 | 0.97–1.00 / 1.00 / ~1.0 | 0.97–1.00 |
+| bridges | 1.00 | 1.00 / 0.97–1.00 / 0.56–0.84 | 1.00 (settled 0–0.22) |
+| bellman_ford, dijkstra, dag_shortest_paths, mst_kruskal, mst_prim | 0.97–1.00 | 0.94–1.00 / similar / 0.97–1.00 | 0.62–0.94 |
+| strongly_connected_components | 1.00 | 0.81–0.91 / similar / ~1.0 | 0.28–0.41 |
+| **dfs** | **1.00** | **0.12–0.22 / 0.78–0.84 / 0.16–0.22** | **0.00 / 0.00** |
+| **floyd_warshall** | **0.79–0.88 (L16: 0.57–0.66)** | 0.34–0.47 / 0.00–0.03 | 0.00 |
+
+Reading:
+- **DFS's 32-node "collapse" belongs to the teacher's read-out, not the reconstruction.** At 32 nodes the DFS teacher has not finished by loop 8. Its exact accuracy by loop is 0, 0, 0, 0, 0, 0.06, 0.09, 0.19, 0.34, 0.44, 0.59, 0.75, 0.78, 0.84, 0.81, 0.81. So Stage 0's 0.03 agreement at 32 nodes compares the reconstruction with a mid-computation, mostly wrong teacher state. That is a transient, hard to reproduce exactly, and not a measure of whether the algorithm was recovered. DFS needs size-dependent loop counts; upstream's shared-block rule reads DFS after n loops. Its 16-node Stage 0 result (0.945 exact) stands.
+- **Floyd–Warshall teachers are not stable even at 16 nodes.** They are correct 0.79–0.88 at loop 8 and get worse with more loops (0.57–0.66 at loop 16). This matches the shared executor's 0.00 exact on Floyd–Warshall training networks: an unsettled read-out is hard to share. Treat it as a reconstruction-difficult teacher, not a compression failure.
+- **bridges is correct but never settles** at larger sizes. Its decisions keep changing after loop 8 while staying right, so agreement metrics will undercount reconstructions there.
+- For the remaining algorithms, 32-node agreement is a fair proxy, and 64 nodes is past most teachers' range.
+- **Consequence for Stage 0 and every 32-node agreement number:** report agreement only where the teacher itself is correct and settled, or compare against ground truth directly.
+
+**Evaluation axes from here on.** Report these separately:
+- teacher correctness (ground truth, `results/teacher-sizes.json`);
+- teacher agreement (every metric above);
+- recipient correctness (reconstruction vs ground truth, using `results/targets.npz` for eval16/32/64);
+- convergence fidelity (whether settling and its timing are preserved).
+
+**Teacher classes** are computed from measured dynamics, never from algorithm names. At the evaluation size, *qualified* means correct (≥0.95 exact at loop 8) and settled (≥0.95 unchanged from loop 8 to 16); *unsettled* means correct but not settled; *unqualified* means incorrect, incomplete or unstable.
+- At 16 nodes: 31 qualified, 2 unsettled (bridges seeds 1 and 2), 3 unqualified (Floyd–Warshall).
+- At 32 nodes: 23 qualified.
+- All 12 held-out-algorithm networks are qualified at 16 nodes.
+
+The accumulation summary prints the preregistered aggregate ("all") plus a panel per class.
+
+**Temporal regimes to recover from observed dynamics, never as labels:**
+- convergent (most teachers);
+- problem-dependent horizon (DFS);
+- correct without settling (bridges);
+- unstable under more computation (Floyd–Warshall).
+
+Functional importance should be measured as a distribution over horizons (e.g. 1–16 loops), not at one fixed horizon.
