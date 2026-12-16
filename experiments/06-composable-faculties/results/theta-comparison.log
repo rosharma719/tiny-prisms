@@ -1,0 +1,212 @@
+theta_stored 0.0
+theta_random_stored 0.0
+theta_canonical 0.0
+theta_random_canonical 0.028
+raw_canonical 0.028
+spectra 0.861
+activations_cka_loop0 0.639
+activations_cka_loop1 0.833
+activations_cka_loop4 0.861
+activations_cka_loop8 0.861
+cka 51s
+  step 0 loss 1.6497
+  step 100 loss 0.9191
+  step 200 loss 0.8887
+  step 300 loss 0.8978
+  step 400 loss 0.8449
+  step 500 loss 0.8536
+  step 599 loss 0.8542
+seed seed 0 jepa fold 0: 0.750 (1001s)
+  step 0 loss 1.6501
+  step 100 loss 0.8837
+  step 200 loss 0.8814
+  step 300 loss 0.8838
+  step 400 loss 0.8437
+  step 500 loss 0.8538
+  step 599 loss 0.8568
+seed seed 0 jepa fold 1: 0.750 (974s)
+  step 0 loss 1.6499
+  step 100 loss 0.8951
+  step 200 loss 0.8730
+  step 300 loss 0.8853
+  step 400 loss 0.8504
+  step 500 loss 0.8613
+  step 599 loss 0.8534
+seed seed 0 jepa fold 2: 0.750 (857s)
+jepa_seed_seed0 0.75
+seed seed 0 untrained fold 0: 0.750 (9s)
+seed seed 0 untrained fold 1: 0.833 (9s)
+seed seed 0 untrained fold 2: 0.667 (9s)
+untrained_seed_seed0 0.75
+  step 0 loss 1.7577
+  step 100 loss 0.9092
+  step 200 loss 0.9073
+  step 300 loss 0.8781
+  step 400 loss 0.8761
+  step 500 loss 0.8749
+  step 599 loss 0.9115
+seed seed 1 jepa fold 0: 0.500 (870s)
+  step 0 loss 1.7576
+  step 100 loss 0.8875
+  step 200 loss 0.9299
+  step 300 loss 0.8798
+  step 400 loss 0.8608
+  step 500 loss 0.8650
+  step 599 loss 0.8691
+seed seed 1 jepa fold 1: 0.667 (845s)
+  step 0 loss 1.7562
+  step 100 loss 0.8814
+  step 200 loss 0.8767
+  step 300 loss 0.8622
+  step 400 loss 0.8420
+  step 500 loss 0.8494
+  step 599 loss 0.8529
+seed seed 1 jepa fold 2: 0.750 (867s)
+jepa_seed_seed1 0.639
+seed seed 1 untrained fold 0: 0.500 (9s)
+seed seed 1 untrained fold 1: 0.417 (9s)
+seed seed 1 untrained fold 2: 0.833 (9s)
+untrained_seed_seed1 0.583
+  step 0 loss 1.7214
+  step 100 loss 0.9044
+  step 200 loss 0.9383
+  step 300 loss 0.8786
+  step 400 loss 0.8719
+  step 500 loss 0.8581
+  step 599 loss 0.8760
+seed seed 2 jepa fold 0: 0.583 (879s)
+  step 0 loss 1.7214
+  step 100 loss 0.9244
+  step 200 loss 0.9082
+  step 300 loss 0.8760
+  step 400 loss 0.8601
+  step 500 loss 0.8593
+  step 599 loss 0.8686
+seed seed 2 jepa fold 1: 0.833 (909s)
+  step 0 loss 1.7219
+  step 100 loss 0.9001
+  step 200 loss 0.9038
+  step 300 loss 0.8665
+  step 400 loss 0.8687
+  step 500 loss 0.8612
+  step 599 loss 0.8853
+seed seed 2 jepa fold 2: 0.583 (951s)
+jepa_seed_seed2 0.667
+seed seed 2 untrained fold 0: 0.667 (9s)
+seed seed 2 untrained fold 1: 0.333 (10s)
+seed seed 2 untrained fold 2: 0.667 (9s)
+untrained_seed_seed2 0.556
+  step 0 loss 1.6175
+  step 100 loss 0.9032
+  step 200 loss 0.8764
+  step 300 loss 0.8907
+  step 400 loss 0.8715
+  step 500 loss 0.8645
+  step 599 loss 0.8689
+algorithm seed 0 jepa fold 0: 1.000 (814s)
+  step 0 loss 1.6172
+  step 100 loss 0.9066
+  step 200 loss 0.8941
+  step 300 loss 0.8870
+  step 400 loss 0.8662
+  step 500 loss 0.8607
+  step 599 loss 0.8618
+algorithm seed 0 jepa fold 1: 0.556 (813s)
+  step 0 loss 1.6184
+  step 100 loss 0.8885
+  step 200 loss 0.8961
+  step 300 loss 0.8800
+  step 400 loss 0.8655
+  step 500 loss 0.8617
+  step 599 loss 0.8693
+algorithm seed 0 jepa fold 2: 0.667 (816s)
+  step 0 loss 1.6181
+  step 100 loss 0.9271
+  step 200 loss 0.8986
+  step 300 loss 0.8879
+  step 400 loss 0.8589
+  step 500 loss 0.8680
+  step 599 loss 0.8570
+algorithm seed 0 jepa fold 3: 0.889 (820s)
+jepa_algorithm_seed0 0.778
+algorithm seed 0 untrained fold 0: 0.889 (9s)
+algorithm seed 0 untrained fold 1: 0.556 (8s)
+algorithm seed 0 untrained fold 2: 0.778 (8s)
+algorithm seed 0 untrained fold 3: 0.778 (8s)
+untrained_algorithm_seed0 0.75
+  step 0 loss 1.6517
+  step 100 loss 0.9335
+  step 200 loss 0.8989
+  step 300 loss 0.8925
+  step 400 loss 0.8748
+  step 500 loss 0.8756
+  step 599 loss 0.8638
+algorithm seed 1 jepa fold 0: 0.889 (827s)
+  step 0 loss 1.6503
+  step 100 loss 0.9735
+  step 200 loss 0.9487
+  step 300 loss 0.8673
+  step 400 loss 0.9099
+  step 500 loss 0.8676
+  step 599 loss 0.8683
+algorithm seed 1 jepa fold 1: 0.667 (827s)
+  step 0 loss 1.6510
+  step 100 loss 0.9382
+  step 200 loss 0.8919
+  step 300 loss 0.8709
+  step 400 loss 0.9024
+  step 500 loss 0.8715
+  step 599 loss 0.8684
+algorithm seed 1 jepa fold 2: 0.667 (836s)
+  step 0 loss 1.6520
+  step 100 loss 0.9381
+  step 200 loss 0.9084
+  step 300 loss 0.8871
+  step 400 loss 0.9018
+  step 500 loss 0.8596
+  step 599 loss 0.8900
+algorithm seed 1 jepa fold 3: 0.889 (834s)
+jepa_algorithm_seed1 0.778
+algorithm seed 1 untrained fold 0: 0.889 (10s)
+algorithm seed 1 untrained fold 1: 0.444 (8s)
+algorithm seed 1 untrained fold 2: 0.333 (9s)
+algorithm seed 1 untrained fold 3: 0.667 (8s)
+untrained_algorithm_seed1 0.583
+  step 0 loss 1.6727
+  step 100 loss 0.9131
+  step 200 loss 0.9643
+  step 300 loss 0.9051
+  step 400 loss 0.8683
+  step 500 loss 0.8955
+  step 599 loss 0.8582
+algorithm seed 2 jepa fold 0: 0.889 (820s)
+  step 0 loss 1.6695
+  step 100 loss 0.8828
+  step 200 loss 0.8847
+  step 300 loss 0.8677
+  step 400 loss 0.8354
+  step 500 loss 0.8508
+  step 599 loss 0.8342
+algorithm seed 2 jepa fold 1: 0.667 (869s)
+  step 0 loss 1.6674
+  step 100 loss 0.8782
+  step 200 loss 0.9295
+  step 300 loss 0.8658
+  step 400 loss 0.8468
+  step 500 loss 0.8642
+  step 599 loss 0.8375
+algorithm seed 2 jepa fold 2: 0.556 (1428s)
+  step 0 loss 1.6674
+  step 100 loss 0.8760
+  step 200 loss 0.9233
+  step 300 loss 0.8717
+  step 400 loss 0.8477
+  step 500 loss 0.8518
+  step 599 loss 0.8389
+algorithm seed 2 jepa fold 3: 0.889 (1499s)
+jepa_algorithm_seed2 0.75
+algorithm seed 2 untrained fold 0: 0.889 (16s)
+algorithm seed 2 untrained fold 1: 0.222 (14s)
+algorithm seed 2 untrained fold 2: 0.444 (14s)
+algorithm seed 2 untrained fold 3: 0.667 (16s)
+untrained_algorithm_seed2 0.556
