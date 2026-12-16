@@ -37,20 +37,27 @@ OUT = Path("runs/codec")
 TAUS = (0.0, 0.001, 0.01, 0.1, 1.0, math.inf)
 
 
-def loop(b, z, m, bt=None, tau=0.0, flip=None):
+def loop(b, z, m, bt=None, tau=0.0, flip=None, xor=None):
     """census_loop (forward only). bt, tau: replace bits with |pre-activation| < tau by the teacher's.
-    flip: (rows, which, c, i, j) single bits to invert. Returns the state and corrections per row."""
+    flip: (rows, which, c, i, j) single bits to invert; xor: bool mask [B, 2, h, N, N] of bits to invert.
+    Returns the state, corrections per row and (with bt) bits differing from the teacher's per row."""
     t = norm(z)
     xa, xc = lin(t, b["a"], b["ba"]), lin(t, b["b"], b["bb"])
     h = b["th_t"].shape[0]
     A, C = (xa[:, :h] > 0).float(), (xc[:, :h] > 0).float()
     fixed = torch.zeros(len(z), device=z.device)
-    if bt is not None and tau > 0:
+    differ = torch.zeros(len(z), device=z.device)
+    if bt is not None:
         TA = (lin(t, bt["a"], bt["ba"])[:, :h] > 0).float()
         TC = (lin(t, bt["b"], bt["bb"])[:, :h] > 0).float()
+        differ = (A != TA).flatten(1).sum(1) + (C != TC).flatten(1).sum(1)
+    if bt is not None and tau > 0:
         ma, mc = xa[:, :h].abs() < tau, xc[:, :h].abs() < tau
         fixed = ((A != TA) & ma).flatten(1).sum(1) + ((C != TC) & mc).flatten(1).sum(1)
         A, C = torch.where(ma, TA, A), torch.where(mc, TC, C)
+    if xor is not None:
+        A = torch.where(xor[:, 0], 1 - A, A)
+        C = torch.where(xor[:, 1], 1 - C, C)
     if flip is not None:
         rows, which, c, i, j = flip
         for X, w in ((A, 0), (C, 1)):
@@ -69,7 +76,7 @@ def loop(b, z, m, bt=None, tau=0.0, flip=None):
         best.append(v.masked_fill(m[:, None, None, :, None] == 0, math.inf).amin(3))
     y = torch.cat([counts, torch.exp(-torch.cat(best, 1))], 1)
     z = z + torch.sigmoid(lin(t, b["g"], b["bg"])) * lin(y, b["o"], b["bo"])
-    return z + lin(gelu(lin(norm(z), b["f1"], b["bf1"])), b["f2"], b["bf2"]), fixed
+    return z + lin(gelu(lin(norm(z), b["f1"], b["bf1"])), b["f2"], b["bf2"]), fixed, differ
 
 
 def decisions(head, outputs, z):
@@ -78,14 +85,18 @@ def decisions(head, outputs, z):
     return {n: decide(readout(net, z, k, n), k) for n, k in outputs}
 
 
-def rollout(b, head, outputs, x, z=None, loops=Fr.LOOPS, bt=None, tau=0.0, flip_at=None, flip=None):
+def rollout(b, head, outputs, x, z=None, loops=Fr.LOOPS, bt=None, tau=0.0, flip_at=None, flip=None, xors=None,
+            differ=None):
+    """xors: {loop: bool mask}; differ: a list collecting, per loop, the bits differing from bt's."""
     from atlas.census.simulator import embed
     z = embed(head, x) if z is None else z
     dec = {n: [] for n, _ in outputs}
     fixed = torch.zeros(len(z), device=z.device)
     for l in range(loops):
-        z, f = loop(b, z, x["m"], bt, tau, flip if l == flip_at else None)
+        z, f, d = loop(b, z, x["m"], bt, tau, flip if l == flip_at else None, (xors or {}).get(l))
         fixed += f
+        if differ is not None:
+            differ.append(d)
         for n, d in decisions(head, outputs, z).items():
             dec[n].append(d)
     return {n: torch.stack(v, 1) for n, v in dec.items()}, fixed
@@ -131,7 +142,7 @@ def diagnose(sb, ctx):
 
     forced = {n: [] for n, _ in outputs}
     for l in range(Fr.LOOPS):
-        z, _ = loop(sb, states[l], m)
+        z, _, _ = loop(sb, states[l], m)
         for n, d in decisions(head, outputs, z).items():
             forced[n].append(d)
     forced = {n: torch.stack(v, 1) for n, v in forced.items()}
@@ -178,6 +189,8 @@ def diagnose(sb, ctx):
         out["propagation"]["nearest"].append({"loop": l + 1, "changed": (w > 0).float().mean().item(),
                                               "wrong_per_execution": w.float().mean().item()})
 
+    out["importance"] = importance(sb, ctx, states)
+
     from atlas.codec.codec import HELDOUT_FAMILIES, TRAIN_FAMILIES
     out["causal"] = {}
     for label, tau in (("plain", 0.0), ("oracle_bits", math.inf)):
@@ -191,12 +204,79 @@ def diagnose(sb, ctx):
     return out
 
 
+GROUPS_K = (1, 2, 4, 8, 16, 32)
+
+
+def masks(B, h, N, k, mode, gen, dev, loop_of=None, counts=None):
+    """Bool masks {loop: [B, 2, h, N, N]} with k flipped threshold bits per execution.
+    dispersed: uniform over loops, matrices, channels, positions; clustered: k consecutive positions of
+    one channel at one loop; loop: dispersed within loop `loop_of`; node: one node's row at one loop,
+    random channels; channel: one channel at one loop, random positions; matched: counts[l][b] bits
+    at loop l of execution b, dispersed within that loop."""
+    L, per = Fr.LOOPS, 2 * h * N * N
+    out = {l: torch.zeros(B, 2, h, N, N, dtype=torch.bool) for l in range(L)}
+    r = lambda hi, n=None: torch.randint(hi, (n,) if n else (1,), generator=gen)
+    for b in range(B):
+        if mode == "matched":
+            for l in range(L):
+                c = int(counts[l][b])
+                if c:
+                    out[l][b].view(-1)[torch.randperm(per, generator=gen)[:c]] = True
+            continue
+        l0 = int(r(L)) if loop_of is None else loop_of
+        if mode == "dispersed":
+            flat = torch.randperm(L * per, generator=gen)[:k]
+            for f in flat.tolist():
+                out[f // per][b].view(-1)[f % per] = True
+        elif mode == "loop":
+            out[l0][b].view(-1)[torch.randperm(per, generator=gen)[:k]] = True
+        elif mode == "clustered":
+            w, c = int(r(2)), int(r(h))
+            start = int(r(N * N - k + 1))
+            out[l0][b, w, c].view(-1)[start:start + k] = True
+        elif mode == "node":
+            i = int(r(N))
+            for _ in range(k):
+                out[l0][b, int(r(2)), int(r(h)), i, int(r(N))] = True
+        elif mode == "channel":
+            w, c = int(r(2)), int(r(h))
+            out[l0][b, w, c].view(-1)[torch.randperm(N * N, generator=gen)[:k]] = True
+    return {l: v.to(dev) for l, v in out.items()}
+
+
+@torch.no_grad()
+def importance(sb, ctx, states):
+    """Causal importance of threshold-bit errors in the teacher: exact executions after k flipped bits,
+    by arrangement; and random errors matched in count, per loop and execution, to the reconstruction's."""
+    head, outputs, x, ref, tb = ctx["head"], ctx["outputs"], ctx["x"], ctx["ref"], ctx["blk"]
+    B, N, h, dev = len(x["m"]), x["m"].shape[-1], tb["th_t"].shape[0], x["m"].device
+    gen = torch.Generator().manual_seed(0)
+
+    def exact(xors):
+        d, _ = rollout(tb, head, outputs, x, xors=xors)
+        _, w, _ = compare(d, ref, outputs)
+        return (w == 0).float().mean().item()
+
+    res = {mode: {k: exact(masks(B, h, N, k, mode, gen, dev)) for k in GROUPS_K} for mode in ("dispersed", "clustered")}
+    res["by_loop_k8"] = [exact(masks(B, h, N, 8, "loop", gen, dev, loop_of=l)) for l in range(Fr.LOOPS)]
+    res["node_k8"] = exact(masks(B, h, N, 8, "node", gen, dev))
+    res["channel_k8"] = exact(masks(B, h, N, 8, "channel", gen, dev))
+    differ = []
+    d, _ = rollout(sb, head, outputs, x, bt=tb, differ=differ)
+    _, w, _ = compare(d, ref, outputs)
+    counts = [v.cpu() for v in differ]
+    res["reconstruction"] = {"exact": (w == 0).float().mean().item(),
+                             "differing_bits_per_loop": [float(v.float().mean()) for v in counts]}
+    res["matched_random"] = exact(masks(B, h, N, 0, "matched", gen, dev, counts=counts))
+    return res
+
+
 def check_loop(ctx):
     """The re-implemented loop must match census_loop exactly."""
     from atlas.census.simulator import census_loop, embed
     z = embed(ctx["head"], ctx["x"])
     a = census_loop(ctx["blk"], z, ctx["x"]["m"])
-    b, _ = loop(ctx["blk"], z, ctx["x"]["m"])
+    b, _, _ = loop(ctx["blk"], z, ctx["x"]["m"])
     assert (a - b).abs().max().item() < 1e-5, (a - b).abs().max().item()
 
 
@@ -209,6 +289,19 @@ def students(a, test, flats, teachers_blk, ctxs, dev):
         return
     from atlas.codec.codec import Decoder, GROUPS, quantize_codes
     saved = torch.load(a.pt, map_location=dev)
+    if "executor" in saved:  # atlas/codec/executor.py shared: the executor with a fitted (or trained) code
+        from atlas.codec.executor import Executor, qcode
+        args = saved["args"]
+        ex = Executor(args["K"], seed=args["seed"], conditioning=args.get("conditioning", "film")).to(dev)
+        ex.load_state_dict(saved["executor"])
+        for e in test:
+            name = e["name"]
+            z = saved["codes"].get(name)
+            if z is None:
+                z = saved.get("fitted", {}).get(name, {}).get(f"pretrained-{a.evidence}")
+            if z is not None:
+                yield name, {k: v.detach() for k, v in ex(qcode(z.to(dev), a.bits)).items()}
+        return
     for e in test:
         name = e["name"]
         if name not in saved["nets"]:
@@ -237,21 +330,32 @@ def main():
     p.add_argument("--cond", default="raw")
     p.add_argument("--evidence", type=int, default=128)
     p.add_argument("--bits", type=int, default=16)
+    p.add_argument("--which", choices=["all", "train", "held"], default="held", help="executor: which networks")
     p.add_argument("--limit", type=int, default=None, help="at most this many test networks")
     p.add_argument("--device", default="cuda")
     a = p.parse_args()
     if a.pt:
         args = torch.load(a.pt, map_location="cpu")["args"]
-        a.split, a.cond = args["split"], args["cond"]
+        a.split, a.cond = args.get("split", "algo"), args.get("cond", "aligned")
+        if "conditioning" in args or "K" in args and "arm" not in args:  # executor: aligned, all its networks
+            a.split = "executor"
     dev = a.device
     evals = np.load(OUT / "frontier-graphs.npz")
     index = json.loads((Fr.TRAJ / "index.json").read_text())
     flats = {e["name"]: {k: np.asarray(v, np.float32) for k, v in load_file(Fr.ZOO / e["name"] / "model.safetensors").items()}
              for e in index}
-    train, test = split_networks(index, a.split)
+    if a.split == "executor":
+        train, test = split_networks(index, "algo")
+        test = test + train  # trained codes (seeds 0, 1), fitted codes (seed 2 and held-out algorithms)
+    else:
+        train, test = split_networks(index, a.split)
     if a.cond == "aligned":
         ref = flats[f"census/{sorted({e['task'] for e in train})[0]}/seed0"]
         flats = {n: align(ref, f)[0] for n, f in flats.items()}
+    if a.split == "executor":
+        sv = torch.load(a.pt, map_location="cpu")
+        have = set(sv["codes"]) | {n for n, f in sv.get("fitted", {}).items() if f"pretrained-{a.evidence}" in f}
+        test = [e for e in test if e["name"] in have and (a.which == "all" or (e["name"] in sv["codes"]) == (a.which == "train"))]
     test = test[:a.limit] if a.limit else test
     ctxs = {e["name"]: context_from(e, flats[e["name"]], evals, dev) for e in test}
     check_loop(next(iter(ctxs.values())))
@@ -287,6 +391,14 @@ def report(rows):
     for kind in ("random", "nearest"):
         print(f"teacher, one {kind:7s} bit flipped at loop 1..8: changed " + " ".join(
             f"{mean([r['propagation'][kind][l]['changed'] for r in R]):.2f}" for l in range(Fr.LOOPS)))
+    imp = [r["importance"] for r in R]
+    for mode in ("dispersed", "clustered"):
+        print(f"teacher exact after k {mode:9s} flips " + " ".join(f"k{k}:{mean([i[mode][k] for i in imp]):.2f}" for k in GROUPS_K))
+    print("teacher exact, 8 flips at loop 1..8  " + " ".join(f"{mean([i['by_loop_k8'][l] for i in imp]):.2f}" for l in range(Fr.LOOPS)))
+    print(f"teacher exact, 8 flips on one node row {mean([i['node_k8'] for i in imp]):.2f}, in one channel {mean([i['channel_k8'] for i in imp]):.2f}")
+    print(f"reconstruction exact {mean([i['reconstruction']['exact'] for i in imp]):.3f} vs teacher with matched random flips "
+          f"{mean([i['matched_random'] for i in imp]):.3f}; differing bits per loop "
+          + " ".join(f"{mean([i['reconstruction']['differing_bits_per_loop'][l] for i in imp]):.0f}" for l in range(Fr.LOOPS)))
     for label in ("plain", "oracle_bits"):
         print(f"causal {label:11s}: trained {mean([r['causal'][label]['trained'] for r in R]):.3f}  heldout {mean([r['causal'][label]['heldout'] for r in R]):.3f}")
 

@@ -38,28 +38,46 @@ LAYERS = {"a": "ba", "b": "bb", "g": "bg", "o": "bo", "f1": "bf1", "f2": "bf2"}
 
 
 class Executor(torch.nn.Module):
-    def __init__(self, K, seed=0):
+    """Shared census block conditioned on a code z in R^K. Conditioning (the hypothesis it encodes):
+      additive  W_l + reshape(z @ B_l): computations share a parameter-space basis (the codec's decoder
+                on a trained block)
+      inject    every linear's output shifted by z @ H_l at every recurrent step (== z as constant extra
+                input channels): shared machinery, different persistent instructions
+      film      outputs scaled and shifted, y * (1 + z @ G_l) + z @ H_l: shared mechanisms, selectively
+                gated
+    All three also shift the min-plus thresholds by z @ T."""
+
+    def __init__(self, K, seed=0, conditioning="film"):
         super().__init__()
         from atlas.census.simulator import Replica
         rep = Replica(seed=seed).p
         self.p = torch.nn.ParameterDict({k: torch.nn.Parameter(v.detach().clone()) for k, v in rep.items()})
-        self.K = K
-        if K:  # small random modulation, so codes act from the start (also in the untrained baseline)
+        self.K, self.conditioning = K, conditioning
+        if K:  # small random conditioning maps, so codes act from the start (also in the untrained baseline)
             g = torch.Generator().manual_seed(seed + 7)
             r = lambda *s: torch.nn.Parameter(torch.randn(*s, generator=g) / K ** 0.5)
-            self.G = torch.nn.ParameterDict({w: r(K, rep[w].shape[1]) for w in LAYERS})
-            self.H = torch.nn.ParameterDict({w: r(K, rep[w].shape[1]) for w in LAYERS})
+            if conditioning == "film":
+                self.G = torch.nn.ParameterDict({w: r(K, rep[w].shape[1]) for w in LAYERS})
+            if conditioning in ("film", "inject"):
+                self.H = torch.nn.ParameterDict({w: r(K, rep[w].shape[1]) for w in LAYERS})
+            if conditioning == "additive":
+                self.B = torch.nn.ParameterDict({w: torch.nn.Parameter(torch.randn(K, rep[w].numel(), generator=g)
+                                                                       * float(rep[w].std()) / K ** 0.5) for w in LAYERS})
             self.T = r(K, rep["th_t"].shape[0])
 
     def forward(self, z=None):
-        """The conditioned block: FiLM on outputs == scaling weight columns and biases."""
         if not self.K:
             return dict(self.p)
         out = dict(self.p)
         for w, bias in LAYERS.items():
-            gamma, beta = 1 + z @ self.G[w], z @ self.H[w]
-            out[w] = self.p[w] * gamma[None, :]
-            out[bias] = self.p[bias] * gamma + beta
+            if self.conditioning == "film":
+                gamma, beta = 1 + z @ self.G[w], z @ self.H[w]
+                out[w] = self.p[w] * gamma[None, :]
+                out[bias] = self.p[bias] * gamma + beta
+            elif self.conditioning == "inject":
+                out[bias] = self.p[bias] + z @ self.H[w]
+            else:
+                out[w] = self.p[w] + (z @ self.B[w]).reshape(self.p[w].shape)
         out["th_t"] = self.p["th_t"] + z @ self.T
         return out
 
@@ -92,11 +110,15 @@ def exact32(blk, teacher_blk, head, outputs, x):
     return ok.float().mean().item()
 
 
-def fit_code(ex, teacher, K, steps, evidence, rng, bits=None, lr=3e-2):
+def fit_code(ex, teacher, K, steps, evidence, rng, bits=None, lr=3e-2, curve=None, ctx=None):
+    """Optimize one code against the frozen executor; curve: {step: fidelity} at the given steps."""
     z = torch.nn.Parameter(torch.randn(K, device=teacher.x["m"].device) * 0.1)
     opt = torch.optim.Adam([z], lr)
     pool = torch.arange(evidence, device=z.device)
-    for _ in range(steps):
+    for step in range(steps):
+        if curve is not None and step in curve:
+            fd = evaluate(ex(qcode(z.detach(), bits)), ctx)
+            curve[step] = {"exact": fd["exact"], "agree": fd["agree"], "heldout_families": fd["heldout_families"]}
         idx = pool[torch.randint(len(pool), (min(16, evidence),), device=z.device)]
         loss = causal_loss(teacher, ex(qcode(z, bits)), teacher.batch(idx), causal=True, rng=rng)
         opt.zero_grad(set_to_none=True)
@@ -172,15 +194,23 @@ def main_shared(a):
     torch.manual_seed(a.seed)
     graphs, evals = np.load(OUT / "codec-graphs.npz"), np.load(OUT / "frontier-graphs.npz")
     index, flats, train, held_net, held_algo = load(a)
+    if a.families:  # accumulation: the first N training algorithms (fixed order), same steps and capacity
+        order = sorted({e["task"] for e in train})
+        random.Random(1).shuffle(order)
+        keep = set(order[:a.families])
+        train = [e for e in train if e["task"] in keep]
+    if a.held_nets is not None:
+        held_net = held_net[:a.held_nets]
     if a.held_seeds is not None:
         held_algo = [e for e in held_algo if int(e["name"].rsplit("seed", 1)[1]) in a.held_seeds]
     teachers = {e["name"]: Teacher(e, flats[e["name"]], graphs, dev) for e in train + held_net + held_algo}
-    ex = Executor(a.K, seed=a.seed).to(dev)
+    ex = Executor(a.K, seed=a.seed, conditioning=a.conditioning).to(dev)
     codes = {e["name"]: torch.nn.Parameter(torch.randn(a.K, device=dev) * 0.1) for e in train}
     opt = torch.optim.Adam([{"params": list(ex.parameters()), "lr": a.lr},
                             {"params": list(codes.values()), "lr": a.code_lr}])
     names = [e["name"] for e in train]
-    tag = f"K{a.K}" + (f"-qat{a.qat}" if a.qat else "") + f"-s{a.seed}"
+    tag = (f"{a.conditioning}-K{a.K}" + (f"-qat{a.qat}" if a.qat else "") + (f"-fam{a.families}" if a.families else "")
+           + f"-s{a.seed}")
     out = OUT / f"executor-shared-{tag}.json"
     res = {"args": vars(a), "train": names, "log": [], "rows": [], "shared_params": ex.shared_params()}
     t0 = perf_counter()
@@ -216,7 +246,8 @@ def main_shared(a):
         out.write_text(json.dumps(res, indent=1))
 
     # Stages 3-4: codes for unseen networks; baselines on the same evidence
-    untrained = Executor(a.K, seed=a.seed + 100).to(dev).requires_grad_(False)
+    fitted = {}
+    untrained = Executor(a.K, seed=a.seed + 100, conditioning=a.conditioning).to(dev).requires_grad_(False)
     for group, entries in (("held_net", held_net), ("held_algo", held_algo)):
         for e in entries:
             tch = teachers[e["name"]]
@@ -224,11 +255,14 @@ def main_shared(a):
             for evidence in a.evidence:
                 for fit, model in (("pretrained", ex), ("untrained", untrained)):
                     t1 = perf_counter()
-                    z = fit_code(model, tch, a.K, a.code_steps, evidence, rng, bits=a.qat)
+                    curve = {k: None for k in a.curve} if fit == "pretrained" else None
+                    z = fit_code(model, tch, a.K, a.code_steps, evidence, rng, bits=a.qat, curve=curve, ctx=ctx)
                     sec = perf_counter() - t1
+                    fitted.setdefault(e["name"], {})[f"{fit}-{evidence}"] = z.cpu()
                     for bits in a.bits:
                         r = row(model(qcode(z, bits)), tch, ctx, evals, e, dev)
                         res["rows"].append({"set": group, "net": e["name"], "fit": fit, "evidence": evidence, "bits": bits,
+                                            "curve": {str(k): v for k, v in curve.items()} if curve else None,
                                             "rate_bits": code_bits(a.K, bits), "fit_steps": a.code_steps,
                                             "fit_graph_loops": a.code_steps * min(16, evidence) * 22, "fit_seconds": sec, **r})
                     print(f"{group:9s} {e['name']:36s} ev {evidence:4d} {fit:10s} exact {r['exact']:.3f} exact32 {r['exact32']:.3f} "
@@ -245,6 +279,8 @@ def main_shared(a):
                           f"agree {r['agree']:.4f} heldout-fam {r['heldout_families']:.3f}", flush=True)
                 out.write_text(json.dumps(res, indent=1))
     out.write_text(json.dumps(res, indent=1))
+    torch.save({"args": vars(a), "executor": ex.state_dict(), "untrained": untrained.state_dict(),
+                "codes": {n: c.detach().cpu() for n, c in codes.items()}, "fitted": fitted}, out.with_suffix(".pt"))
 
 
 if __name__ == "__main__":
@@ -261,6 +297,10 @@ if __name__ == "__main__":
     s.add_argument("--code-steps", type=int, default=500)
     s.add_argument("--evidence", type=int, nargs="+", default=[16, 128])
     s.add_argument("--bits", type=int, nargs="+", default=[2, 4, 8, 16])
+    s.add_argument("--conditioning", choices=["film", "inject", "additive"], default="film")
+    s.add_argument("--families", type=int, default=None, help="train on only this many training algorithms")
+    s.add_argument("--held-nets", type=int, default=None, help="at most this many unseen networks of training algorithms")
+    s.add_argument("--curve", type=int, nargs="+", default=[0, 50, 100, 200], help="fit steps at which to score")
     s.add_argument("--held-seeds", type=int, nargs="+", default=None, help="seeds of held-out algorithms to fit")
     s.add_argument("--train-eval", action="store_true", help="also score the training networks (Stage 1)")
     s.add_argument("--scratch", action="store_true", help="also train an independent block per held-out network")
