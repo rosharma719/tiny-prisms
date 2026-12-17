@@ -4,8 +4,6 @@
       "H": 8,
       "trials": 256,
       "mean": {
-        "terminalSteps": 1536.4375,
-        "terminalQueries": 192.0546875,
         "activationSteps": 44,
         "activationWords": 81,
         "activationEpisodes": 9,
@@ -45,8 +43,6 @@
       "H": 12,
       "trials": 256,
       "mean": {
-        "terminalSteps": 36539.859375,
-        "terminalQueries": 3044.98828125,
         "activationSteps": 90,
         "activationWords": 169,
         "activationEpisodes": 13,
@@ -86,8 +82,6 @@
       "H": 16,
       "trials": 256,
       "mean": {
-        "terminalSteps": 773188.9375,
-        "terminalQueries": 48324.30859375,
         "activationSteps": 152,
         "activationWords": 289,
         "activationEpisodes": 17,
@@ -127,8 +121,6 @@
       "H": 20,
       "trials": 256,
       "mean": {
-        "terminalSteps": 15529978.4375,
-        "terminalQueries": 776498.921875,
         "activationSteps": 230,
         "activationWords": 441,
         "activationEpisodes": 21,
@@ -165,5 +157,5 @@
       ]
     }
   ],
-  "notes": "Toy positive controls, 256 seeded keys per horizon. Terminal-only fixed-length queries, no partial score or equivalence oracle. Activation oracle receives one-hot hidden progress (randomly permuted); replay cost counted. Weight words count only explicit key representation, not a neural checkpoint. Score queries use additive margin on separate threshold circuit; no neural model trained."
+  "notes": "Toy positive controls, 256 seeded keys per horizon for access-oracle correctness checks; terminal-only results are exact uniform-prior calculations, not empirical key frequencies. Terminal-only fixed-length queries, no partial score or equivalence oracle. Activation oracle receives one-hot hidden progress (randomly permuted); replay cost counted. Weight words count only explicit key representation, not a neural checkpoint. Score queries use additive margin on separate threshold circuit; no neural model trained."
 }
