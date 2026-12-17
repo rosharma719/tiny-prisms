@@ -1,0 +1,169 @@
+{
+  "rows": [
+    {
+      "H": 8,
+      "trials": 256,
+      "mean": {
+        "terminalSteps": 1536.4375,
+        "terminalQueries": 192.0546875,
+        "activationSteps": 44,
+        "activationWords": 81,
+        "activationEpisodes": 9,
+        "weightWords": 8,
+        "scoreQueries": 10,
+        "scoreOps": 80
+      },
+      "exactTerminalMeanSteps": 1028,
+      "budgets": [
+        {
+          "B": 128,
+          "terminalProbability": 0.0625,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        },
+        {
+          "B": 512,
+          "terminalProbability": 0.25,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        },
+        {
+          "B": 2048,
+          "terminalProbability": 1,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        },
+        {
+          "B": 8192,
+          "terminalProbability": 1,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        }
+      ]
+    },
+    {
+      "H": 12,
+      "trials": 256,
+      "mean": {
+        "terminalSteps": 36539.859375,
+        "terminalQueries": 3044.98828125,
+        "activationSteps": 90,
+        "activationWords": 169,
+        "activationEpisodes": 13,
+        "weightWords": 12,
+        "scoreQueries": 14,
+        "scoreOps": 168
+      },
+      "exactTerminalMeanSteps": 24582,
+      "budgets": [
+        {
+          "B": 128,
+          "terminalProbability": 0.00244140625,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 0
+        },
+        {
+          "B": 512,
+          "terminalProbability": 0.01025390625,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        },
+        {
+          "B": 2048,
+          "terminalProbability": 0.04150390625,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        },
+        {
+          "B": 8192,
+          "terminalProbability": 0.16650390625,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        }
+      ]
+    },
+    {
+      "H": 16,
+      "trials": 256,
+      "mean": {
+        "terminalSteps": 773188.9375,
+        "terminalQueries": 48324.30859375,
+        "activationSteps": 152,
+        "activationWords": 289,
+        "activationEpisodes": 17,
+        "weightWords": 16,
+        "scoreQueries": 18,
+        "scoreOps": 288
+      },
+      "exactTerminalMeanSteps": 524296,
+      "budgets": [
+        {
+          "B": 128,
+          "terminalProbability": 0.0001220703125,
+          "activationSuccess": 0,
+          "activationPlusWordsSuccess": 0
+        },
+        {
+          "B": 512,
+          "terminalProbability": 0.00048828125,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        },
+        {
+          "B": 2048,
+          "terminalProbability": 0.001953125,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        },
+        {
+          "B": 8192,
+          "terminalProbability": 0.0078125,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        }
+      ]
+    },
+    {
+      "H": 20,
+      "trials": 256,
+      "mean": {
+        "terminalSteps": 15529978.4375,
+        "terminalQueries": 776498.921875,
+        "activationSteps": 230,
+        "activationWords": 441,
+        "activationEpisodes": 21,
+        "weightWords": 20,
+        "scoreQueries": 22,
+        "scoreOps": 440
+      },
+      "exactTerminalMeanSteps": 10485770,
+      "budgets": [
+        {
+          "B": 128,
+          "terminalProbability": 0.0000057220458984375,
+          "activationSuccess": 0,
+          "activationPlusWordsSuccess": 0
+        },
+        {
+          "B": 512,
+          "terminalProbability": 0.00002384185791015625,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 0
+        },
+        {
+          "B": 2048,
+          "terminalProbability": 0.0000972747802734375,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        },
+        {
+          "B": 8192,
+          "terminalProbability": 0.00039005279541015625,
+          "activationSuccess": 1,
+          "activationPlusWordsSuccess": 1
+        }
+      ]
+    }
+  ],
+  "notes": "Toy positive controls, 256 seeded keys per horizon. Terminal-only fixed-length queries, no partial score or equivalence oracle. Activation oracle receives one-hot hidden progress (randomly permuted); replay cost counted. Weight words count only explicit key representation, not a neural checkpoint. Score queries use additive margin on separate threshold circuit; no neural model trained."
+}
