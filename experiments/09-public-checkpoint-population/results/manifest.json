@@ -1,0 +1,143 @@
+[
+ {
+  "model": "EleutherAI/pythia-14m",
+  "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "lineage": "pythia14m-seed0",
+  "role": "train",
+  "layers": [
+   0,
+   2,
+   4
+  ],
+  "docs": "runs/public/tinystories-val-200.jsonl"
+ },
+ {
+  "model": "EleutherAI/pythia-14m-seed1",
+  "revision": "d69651876749bd56b006b4d7ac3b10f8bcd2c976",
+  "lineage": "pythia14m-seed1",
+  "role": "train",
+  "note": "SFconvertbot safetensors conversion, refs/pr/1",
+  "layers": [
+   0,
+   2,
+   4
+  ],
+  "docs": "runs/public/tinystories-val-200.jsonl"
+ },
+ {
+  "model": "EleutherAI/pythia-14m-seed2",
+  "revision": "05775313619da467a1f6410c3b222bf8295eadb3",
+  "lineage": "pythia14m-seed2",
+  "role": "train",
+  "note": "SFconvertbot safetensors conversion, refs/pr/1",
+  "layers": [
+   0,
+   2,
+   4
+  ],
+  "docs": "runs/public/tinystories-val-200.jsonl"
+ },
+ {
+  "model": "EleutherAI/pythia-14m-seed3",
+  "revision": "4d76e6305ed0b03d02994ed6923062662901386c",
+  "lineage": "pythia14m-seed3",
+  "role": "train",
+  "note": "SFconvertbot safetensors conversion, refs/pr/1",
+  "layers": [
+   0,
+   2,
+   4
+  ],
+  "docs": "runs/public/tinystories-val-200.jsonl"
+ },
+ {
+  "model": "EleutherAI/pythia-14m-seed4",
+  "revision": "02643ed0e972f30f506ef334dfc532ad8f576522",
+  "lineage": "pythia14m-seed4",
+  "role": "train",
+  "note": "SFconvertbot safetensors conversion, refs/pr/1",
+  "layers": [
+   0,
+   2,
+   4
+  ],
+  "docs": "runs/public/tinystories-val-200.jsonl"
+ },
+ {
+  "model": "EleutherAI/pythia-14m-seed5",
+  "revision": "518e79ccb1c9a6a9151ca81f705acc157bb2db42",
+  "lineage": "pythia14m-seed5",
+  "role": "train",
+  "note": "SFconvertbot safetensors conversion, refs/pr/1",
+  "layers": [
+   0,
+   2,
+   4
+  ],
+  "docs": "runs/public/tinystories-val-200.jsonl"
+ },
+ {
+  "model": "EleutherAI/pythia-14m-seed6",
+  "revision": "c3b68c12ca3e7fe280307a3a35764a6cbe28cac3",
+  "lineage": "pythia14m-seed6",
+  "role": "train",
+  "note": "SFconvertbot safetensors conversion, refs/pr/1",
+  "layers": [
+   0,
+   2,
+   4
+  ],
+  "docs": "runs/public/tinystories-val-200.jsonl"
+ },
+ {
+  "model": "EleutherAI/pythia-14m-seed7",
+  "revision": "80cfcd2f5f02f1133c00c972ba71366dc5646fa5",
+  "lineage": "pythia14m-seed7",
+  "role": "train",
+  "note": "SFconvertbot safetensors conversion, refs/pr/1",
+  "layers": [
+   0,
+   2,
+   4
+  ],
+  "docs": "runs/public/tinystories-val-200.jsonl"
+ },
+ {
+  "model": "EleutherAI/pythia-14m-seed8",
+  "revision": "f63e4e18a23b5d89abd9c8ab4f815192a1a6670d",
+  "lineage": "pythia14m-seed8",
+  "role": "test",
+  "note": "SFconvertbot safetensors conversion, refs/pr/1",
+  "layers": [
+   0,
+   2,
+   4
+  ],
+  "docs": "runs/public/tinystories-val-test-200.jsonl"
+ },
+ {
+  "model": "EleutherAI/pythia-14m-seed9",
+  "revision": "bd0869f96846641a718d1006b3114080a03df57b",
+  "lineage": "pythia14m-seed9",
+  "role": "test",
+  "note": "SFconvertbot safetensors conversion, refs/pr/1",
+  "layers": [
+   0,
+   2,
+   4
+  ],
+  "docs": "runs/public/tinystories-val-test-200.jsonl"
+ },
+ {
+  "model": "EleutherAI/pythia-14m-deduped",
+  "revision": "7386d9a4ae45aef494a6e704910394def3037fc5",
+  "lineage": "pythia14m-deduped",
+  "role": "test",
+  "layers": [
+   0,
+   2,
+   4
+  ],
+  "docs": "runs/public/tinystories-val-test-200.jsonl"
+ }
+]

@@ -1,0 +1,4866 @@
+{
+  "rows": [
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.9474315643310547,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.9550045728683472,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9474297761917114,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.9501251578330994,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.0022625923156738,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.6975572109222412,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.7255565524101257,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.6954649090766907,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.708381712436676,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.8825478553771973,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.40210703015327454,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.4393733739852905,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.40066608786582947,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.41493019461631775,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.74370276927948,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.3071914613246918,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.33747825026512146,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.30323365330696106,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.31484711170196533,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.6481417417526245,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.6163710355758667,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.6040986776351929,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.5402052998542786,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.5600553154945374,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 0.9069364070892334,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.22807703912258148,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.2662848234176636,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.2296820431947708,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.240119069814682,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.6962470412254333,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.0982380360364914,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.12808041274547577,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.10002771019935608,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.11115086078643799,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.5724117755889893,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.06260938942432404,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.08958402276039124,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.06474801152944565,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.07571541517972946,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.5052527785301208,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.8927847146987915,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.8360779285430908,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.7713857293128967,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.7878218293190002,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.1902360916137695,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.2783457934856415,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.2741110026836395,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.2439897507429123,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.2522183060646057,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.6654110550880432,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.14677952229976654,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.15540896356105804,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.137845978140831,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.1431855708360672,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.5009756684303284,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.11300181597471237,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.12033060193061829,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.10561010986566544,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.11067968606948853,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.4549154043197632,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.9673120975494385,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.991336464881897,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9691072702407837,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.9786890149116516,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.0533816814422607,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.6972946524620056,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.7318406701087952,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.6984134912490845,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.711968183517456,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.8876757621765137,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.42408376932144165,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.47364914417266846,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.42480555176734924,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.44502201676368713,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.7747747898101807,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.24848224222660065,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.30393898487091064,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.24979351460933685,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.2728298008441925,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.6630383729934692,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.9759989976882935,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 1.0038504600524902,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9844184517860413,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.9929880499839783,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.0611374378204346,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.694284200668335,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.7151170969009399,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.6884753108024597,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.6990906000137329,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.8563300371170044,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.3717045485973358,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.41503259539604187,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.3719203472137451,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.3894684612751007,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.7301285266876221,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.270637184381485,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.31464478373527527,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.27020320296287537,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.2883881628513336,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.6385992765426636,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.992817759513855,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.9981486201286316,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9943065643310547,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.995804488658905,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.0101397037506104,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.968757688999176,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.985875129699707,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.9739943146705627,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.9807102680206299,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 1.0094265937805176,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.09269195050001144,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.14799551665782928,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.09484454989433289,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.11016261577606201,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.8446483016014099,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.041976019740104675,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.03138335421681404,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.024184104055166245,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.026821939274668694,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.5557387471199036,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.9945667386054993,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.9952324628829956,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9913302063941956,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.9930626749992371,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.004076361656189,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.9613373279571533,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.9641594886779785,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.9599049687385559,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.9621555209159851,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.9806655645370483,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.07795513421297073,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.10735703259706497,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.07718632370233536,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.0888085663318634,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.746847927570343,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.02048322558403015,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.023026397451758385,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.01725085638463497,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.01963561773300171,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.5915195345878601,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.5790682435035706,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.5892102718353271,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.5804694890975952,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.5825387835502625,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 0.629301130771637,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.463037371635437,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.49557366967201233,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.46870362758636475,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.4783739149570465,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.5876592993736267,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.16879220306873322,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.18650658428668976,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.1648532599210739,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.17151682078838348,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.4315877854824066,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.12593838572502136,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.14308542013168335,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.1226285770535469,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.13013547658920288,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.37834492325782776,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 1.0248066186904907,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 1.0308574438095093,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "population",
+      "nmse": 1.022193431854248,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 1.0257859230041504,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.0566329956054688,
+      "words": 1287,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.8100661635398865,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.83125901222229,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.809980034828186,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.8174858689308167,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.9312422871589661,
+      "words": 4359,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.40276792645454407,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.41555947065353394,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.3976917862892151,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.40134844183921814,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.7821065783500671,
+      "words": 16647,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.260571151971817,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.2737323045730591,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.24280591309070587,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.25303834676742554,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.683111310005188,
+      "words": 33031,
+      "support_seed": 0
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.9870121479034424,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 1.0198137760162354,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9980681538581848,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 1.0098426342010498,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.0917837619781494,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.7354920506477356,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.7613535523414612,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.7357984185218811,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.7469508051872253,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.8763372898101807,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.3704938590526581,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.40482884645462036,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.367723286151886,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.3803728520870209,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.7320526242256165,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.27270030975341797,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.2982197701931,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.2674833834171295,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.2767612338066101,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.6511388421058655,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.44951754808425903,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.5748217701911926,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.49107351899147034,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.5164719820022583,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.0703566074371338,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.22642135620117188,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.26923030614852905,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.22925081849098206,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.24372024834156036,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.6754530072212219,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.09802541136741638,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.12751159071922302,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.09911549836397171,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.10996133089065552,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.592164933681488,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.06459034979343414,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.09022518992424011,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.0658450499176979,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.0767216756939888,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.4905497431755066,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.7657565474510193,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.7974180579185486,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.7814781665802002,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.7867786884307861,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 0.8263832926750183,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.31123802065849304,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.27619311213493347,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.2594662606716156,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.26408830285072327,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.6570613384246826,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.15074944496154785,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.16173015534877777,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.1423203945159912,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.14879754185676575,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.5222375392913818,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.10591217875480652,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.11293259263038635,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.09739799052476883,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.10226050019264221,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.4661075174808502,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.9511038661003113,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.9796158671379089,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9565722346305847,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.9661786556243896,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.031734824180603,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.7007063627243042,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.749658465385437,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.7037146091461182,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.7245370745658875,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.8941320776939392,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.4302190840244293,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.4773585796356201,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.43007007241249084,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.4489884078502655,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.7593831419944763,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.3033599555492401,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.3537873923778534,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.30357712507247925,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.3251132667064667,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.6792764663696289,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.9293658137321472,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.9436154365539551,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9307137131690979,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.9363691210746765,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 0.9909511804580688,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.6528087258338928,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.6893750429153442,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.6549909710884094,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.669762909412384,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.8350505232810974,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.37492644786834717,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.4169299304485321,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.37352821230888367,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.3894879221916199,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.7182223796844482,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.2612430453300476,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.3040980398654938,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.2587464153766632,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.2758752703666687,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.6471741199493408,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.9944865107536316,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.9971697330474854,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9951769113540649,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.9962238669395447,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.001983880996704,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.8029935359954834,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.7185829877853394,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.6736433506011963,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.684971809387207,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.9450414180755615,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.07644259929656982,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.14787843823432922,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.09963776171207428,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.11241629719734192,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.8308748602867126,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.03167629614472389,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.07180505245923996,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.04043610394001007,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.05328480899333954,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.602240264415741,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 1.0077887773513794,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 1.0074869394302368,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "population",
+      "nmse": 1.0071314573287964,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 1.00721275806427,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.0101871490478516,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.24892809987068176,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.2745856046676636,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.19142168760299683,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.21863004565238953,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.8789795637130737,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.06997954100370407,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.11152032017707825,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.07516370713710785,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.08678078651428223,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.7727599143981934,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.02124744839966297,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.025044143199920654,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.018828455358743668,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.021460140123963356,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.5546227097511292,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.6094624996185303,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.6324365139007568,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.6191650032997131,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.6235935688018799,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 0.6611154079437256,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.34663742780685425,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.3778446912765503,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.3449286222457886,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.3562639355659485,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.5767045021057129,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.16693668067455292,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.19115202128887177,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.16403929889202118,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.1741943508386612,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.4766741693019867,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.11941740661859512,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.13412576913833618,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.11578511446714401,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.12181773036718369,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.38076767325401306,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.9753757119178772,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.9765025973320007,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9709755182266235,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.9725679159164429,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.00796639919281,
+      "words": 1287,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.7806747555732727,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.7998953461647034,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.7806733846664429,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.7868245840072632,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.9137130379676819,
+      "words": 4359,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.5073409080505371,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.5416771173477173,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.5017923712730408,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.5161721706390381,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.847408652305603,
+      "words": 16647,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.2636496126651764,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.3012125790119171,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.2564711570739746,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.27460169792175293,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.7178094387054443,
+      "words": 33031,
+      "support_seed": 1
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 1.051411747932434,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 1.0528315305709839,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "population",
+      "nmse": 1.0409486293792725,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 1.0462590456008911,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.082998514175415,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.6619173288345337,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.6755691170692444,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.6547735333442688,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.66240394115448,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.8586522936820984,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.4067312479019165,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.44263380765914917,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.40602922439575195,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.41996264457702637,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.736513078212738,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.31264233589172363,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.3474407494068146,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.3100014925003052,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.323873907327652,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:0",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.6521087288856506,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.6544007062911987,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.7176858186721802,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.6959050893783569,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.695311963558197,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 0.7902491688728333,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.30975085496902466,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.42789775133132935,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.35708412528038025,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.3845876157283783,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.7358001470565796,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.10277612507343292,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.1332470327615738,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.10245057940483093,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.11335605382919312,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.5923548936843872,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.06434744596481323,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.09058380872011185,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.06503024697303772,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.07589094340801239,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:4",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.4872504472732544,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.5750094056129456,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.6714930534362793,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.5715026259422302,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.6051480770111084,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.0798074007034302,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.30106329917907715,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.2714681923389435,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.24371951818466187,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.2523100674152374,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.6707046031951904,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.15398000180721283,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.1597565859556198,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.14421796798706055,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.14753438532352448,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.5070294141769409,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.10024844110012054,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.10540232062339783,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.09172650426626205,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.09567976742982864,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:4",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.4075029790401459,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.9515833258628845,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.9626821875572205,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9508872032165527,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.9549161195755005,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.0109299421310425,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.6436944603919983,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.6859824061393738,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.646508514881134,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.6643214821815491,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.8728194236755371,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.3495599329471588,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.39642754197120667,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.3505740463733673,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.36973339319229126,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.7428033947944641,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.2412678301334381,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.29053795337677,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.2421139031648636,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.26269984245300293,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:0",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.6506881713867188,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.8909657001495361,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.9002113342285156,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.8909187912940979,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.8943848609924316,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 0.9522958397865295,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.6610981225967407,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.6993573904037476,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.6638041138648987,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.6798315644264221,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.8488104939460754,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.3988548815250397,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.44843482971191406,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.39917346835136414,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.41908466815948486,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.7342867255210876,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.24911360442638397,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.2863136827945709,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.2472057342529297,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.26200035214424133,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:0",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.6346960663795471,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 1.006510615348816,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 1.004872441291809,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "population",
+      "nmse": 1.002963900566101,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 1.003677487373352,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.008875846862793,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.22569526731967926,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.5191335082054138,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.29677650332450867,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.3904523253440857,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.9263730645179749,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.08509524911642075,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.12404768168926239,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.09171417355537415,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.09316173195838928,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.8338848948478699,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.03573339805006981,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.11302187293767929,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.08461377769708633,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.08232012391090393,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed9@bd0869f96846641a718d1006b3114080a03df57b:2",
+      "lineage": "pythia14m-seed9",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.8394883871078491,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 1.0089709758758545,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 1.008798360824585,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "population",
+      "nmse": 1.0095124244689941,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 1.0096017122268677,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.009537696838379,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.9825434684753418,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.9829661250114441,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.9800724387168884,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.9808288216590881,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.9976349472999573,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.03951502963900566,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.07054497301578522,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.04572252929210663,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.052333008497953415,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.7637678980827332,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.019757093861699104,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.02309362217783928,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.017075324431061745,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.01940440759062767,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:2",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.6013760566711426,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.6085599064826965,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 0.6199828386306763,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.6122902631759644,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.6163354516029358,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 0.6369473934173584,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.4688711166381836,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.5061264634132385,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.4795246422290802,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.4907439649105072,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.5883599519729614,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.15957261621952057,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.17953045666217804,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.1561577469110489,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.16441898047924042,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.45358532667160034,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.11767268925905228,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.13471738994121552,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.11367722600698471,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.1213434711098671,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-deduped@7386d9a4ae45aef494a6e704910394def3037fc5:4",
+      "lineage": "pythia14m-deduped",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.3752833604812622,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "generic_cv",
+      "nmse": 0.9906501770019531,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "untrained",
+      "nmse": 1.0038646459579468,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "population",
+      "nmse": 0.9942717552185059,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "global_population",
+      "nmse": 0.9995170831680298,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 4,
+      "arm": "shuffled_population",
+      "nmse": 1.0568485260009766,
+      "words": 1287,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "generic_cv",
+      "nmse": 0.7716209888458252,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "untrained",
+      "nmse": 0.7977275252342224,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "population",
+      "nmse": 0.7713368535041809,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "global_population",
+      "nmse": 0.781577467918396,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 16,
+      "arm": "shuffled_population",
+      "nmse": 0.9136632680892944,
+      "words": 4359,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "generic_cv",
+      "nmse": 0.46651169657707214,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "untrained",
+      "nmse": 0.48956531286239624,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "population",
+      "nmse": 0.45373663306236267,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "global_population",
+      "nmse": 0.46431228518486023,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 64,
+      "arm": "shuffled_population",
+      "nmse": 0.8231945633888245,
+      "words": 16647,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "generic_cv",
+      "nmse": 0.2583911418914795,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "untrained",
+      "nmse": 0.2719472348690033,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "population",
+      "nmse": 0.2408035397529602,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "global_population",
+      "nmse": 0.25147825479507446,
+      "words": 33031,
+      "support_seed": 2
+    },
+    {
+      "name": "EleutherAI/pythia-14m-seed8@f63e4e18a23b5d89abd9c8ab4f815192a1a6670d:2",
+      "lineage": "pythia14m-seed8",
+      "n": 128,
+      "arm": "shuffled_population",
+      "nmse": 0.7252155542373657,
+      "words": 33031,
+      "support_seed": 2
+    }
+  ],
+  "seconds": 11.276260667014867,
+  "prior_parameters": 487
+}

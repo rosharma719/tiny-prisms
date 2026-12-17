@@ -1,0 +1,451 @@
+{
+  "args": {
+    "model": "EleutherAI/pythia-14m",
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "docs": "runs/public/tinystories-val-200.jsonl",
+    "out": "runs/public/pythia14m-varpro.json",
+    "layers": [
+      0,
+      2,
+      4
+    ],
+    "device": "cpu",
+    "support_docs": 64,
+    "query_docs": 32,
+    "tokens": 64,
+    "ranks": [
+      8,
+      32,
+      64,
+      128
+    ],
+    "steps": 100,
+    "seed": 0,
+    "lr": 0.001,
+    "every": 10,
+    "graft": true
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "native_words": 131712,
+      "support_tokens": 4081,
+      "query_tokens": 2048,
+      "rows": [
+        {
+          "key": "linear-0",
+          "arm": "linear",
+          "rank": 0,
+          "ridge": 10.0,
+          "validation_nmse": 0.11835917085409164,
+          "nmse": 0.13231506943702698,
+          "words": 16513,
+          "fp32_bytes": 66052,
+          "serialized_tensor_words": 16513,
+          "selected_step": 0,
+          "seconds": 0.0,
+          "nll": 4.1239747244214255
+        },
+        {
+          "key": "fixed-8",
+          "arm": "fixed",
+          "rank": 8,
+          "ridge": 10.0,
+          "validation_nmse": 0.11504112929105759,
+          "nmse": 0.12959972023963928,
+          "words": 17537,
+          "fp32_bytes": 70148,
+          "serialized_tensor_words": 18569,
+          "selected_step": 0,
+          "seconds": 0.0
+        },
+        {
+          "key": "varpro-8",
+          "arm": "varpro",
+          "rank": 8,
+          "ridge": 10.0,
+          "validation_nmse": 0.10461052507162094,
+          "nmse": 0.11925236880779266,
+          "words": 18569,
+          "fp32_bytes": 74276,
+          "serialized_tensor_words": 18569,
+          "selected_step": 100,
+          "seconds": 0.1626875419751741
+        },
+        {
+          "key": "fixed-32",
+          "arm": "fixed",
+          "rank": 32,
+          "ridge": 10.0,
+          "validation_nmse": 0.1081862524151802,
+          "nmse": 0.1218852698802948,
+          "words": 20609,
+          "fp32_bytes": 82436,
+          "serialized_tensor_words": 24737,
+          "selected_step": 0,
+          "seconds": 0.0
+        },
+        {
+          "key": "varpro-32",
+          "arm": "varpro",
+          "rank": 32,
+          "ridge": 10.0,
+          "validation_nmse": 0.08616118133068085,
+          "nmse": 0.10193787515163422,
+          "words": 24737,
+          "fp32_bytes": 98948,
+          "serialized_tensor_words": 24737,
+          "selected_step": 100,
+          "seconds": 0.2087027080124244
+        },
+        {
+          "key": "fixed-64",
+          "arm": "fixed",
+          "rank": 64,
+          "ridge": 10.0,
+          "validation_nmse": 0.09987971931695938,
+          "nmse": 0.11438203603029251,
+          "words": 24705,
+          "fp32_bytes": 98820,
+          "serialized_tensor_words": 32961,
+          "selected_step": 0,
+          "seconds": 0.0
+        },
+        {
+          "key": "varpro-64",
+          "arm": "varpro",
+          "rank": 64,
+          "ridge": 10.0,
+          "validation_nmse": 0.07514984160661697,
+          "nmse": 0.09208628535270691,
+          "words": 32961,
+          "fp32_bytes": 131844,
+          "serialized_tensor_words": 32961,
+          "selected_step": 100,
+          "seconds": 0.27525054197758436
+        },
+        {
+          "key": "fixed-128",
+          "arm": "fixed",
+          "rank": 128,
+          "ridge": 10.0,
+          "validation_nmse": 0.08851756155490875,
+          "nmse": 0.10473763942718506,
+          "words": 32897,
+          "fp32_bytes": 131588,
+          "serialized_tensor_words": 49409,
+          "selected_step": 0,
+          "seconds": 0.0,
+          "nll": 4.048378270769876
+        },
+        {
+          "key": "varpro-128",
+          "arm": "varpro",
+          "rank": 128,
+          "ridge": 10.0,
+          "validation_nmse": 0.065369613468647,
+          "nmse": 0.08342903107404709,
+          "words": 49409,
+          "fp32_bytes": 197636,
+          "serialized_tensor_words": 49409,
+          "selected_step": 100,
+          "seconds": 0.4094252919894643,
+          "nll": 3.9755083190070257
+        },
+        {
+          "arm": "native_rtn4",
+          "nmse": 0.0334898941218853,
+          "packed_bytes": 70656,
+          "nll": 3.870767245216975
+        },
+        {
+          "arm": "native_rtn8",
+          "nmse": 9.836911340244114e-05,
+          "packed_bytes": 136192,
+          "nll": 3.7466006051926386
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "native_words": 131712,
+      "support_tokens": 4081,
+      "query_tokens": 2048,
+      "rows": [
+        {
+          "key": "linear-0",
+          "arm": "linear",
+          "rank": 0,
+          "ridge": 0.01,
+          "validation_nmse": 0.013422081246972084,
+          "nmse": 0.01230937521904707,
+          "words": 16513,
+          "fp32_bytes": 66052,
+          "serialized_tensor_words": 16513,
+          "selected_step": 0,
+          "seconds": 0.0,
+          "nll": 4.368892215547108
+        },
+        {
+          "key": "fixed-8",
+          "arm": "fixed",
+          "rank": 8,
+          "ridge": 0.01,
+          "validation_nmse": 0.012942234054207802,
+          "nmse": 0.012077942490577698,
+          "words": 17537,
+          "fp32_bytes": 70148,
+          "serialized_tensor_words": 18569,
+          "selected_step": 0,
+          "seconds": 0.0
+        },
+        {
+          "key": "varpro-8",
+          "arm": "varpro",
+          "rank": 8,
+          "ridge": 0.01,
+          "validation_nmse": 0.003419094020500779,
+          "nmse": 0.004097173921763897,
+          "words": 18569,
+          "fp32_bytes": 74276,
+          "serialized_tensor_words": 18569,
+          "selected_step": 100,
+          "seconds": 0.15954149997560307
+        },
+        {
+          "key": "fixed-32",
+          "arm": "fixed",
+          "rank": 32,
+          "ridge": 0.1,
+          "validation_nmse": 0.012817679904401302,
+          "nmse": 0.011833085678517818,
+          "words": 20609,
+          "fp32_bytes": 82436,
+          "serialized_tensor_words": 24737,
+          "selected_step": 0,
+          "seconds": 0.0
+        },
+        {
+          "key": "varpro-32",
+          "arm": "varpro",
+          "rank": 32,
+          "ridge": 0.1,
+          "validation_nmse": 0.003161075757816434,
+          "nmse": 0.003638745751231909,
+          "words": 24737,
+          "fp32_bytes": 98948,
+          "serialized_tensor_words": 24737,
+          "selected_step": 100,
+          "seconds": 0.20906783296959475
+        },
+        {
+          "key": "fixed-64",
+          "arm": "fixed",
+          "rank": 64,
+          "ridge": 0.1,
+          "validation_nmse": 0.010879860259592533,
+          "nmse": 0.010328767821192741,
+          "words": 24705,
+          "fp32_bytes": 98820,
+          "serialized_tensor_words": 32961,
+          "selected_step": 0,
+          "seconds": 0.0
+        },
+        {
+          "key": "varpro-64",
+          "arm": "varpro",
+          "rank": 64,
+          "ridge": 0.1,
+          "validation_nmse": 0.0030271306168287992,
+          "nmse": 0.003307521343231201,
+          "words": 32961,
+          "fp32_bytes": 131844,
+          "serialized_tensor_words": 32961,
+          "selected_step": 100,
+          "seconds": 0.2746015830198303
+        },
+        {
+          "key": "fixed-128",
+          "arm": "fixed",
+          "rank": 128,
+          "ridge": 1.0,
+          "validation_nmse": 0.009759686887264252,
+          "nmse": 0.009382347576320171,
+          "words": 32897,
+          "fp32_bytes": 131588,
+          "serialized_tensor_words": 49409,
+          "selected_step": 0,
+          "seconds": 0.0,
+          "nll": 4.294874357798743
+        },
+        {
+          "key": "varpro-128",
+          "arm": "varpro",
+          "rank": 128,
+          "ridge": 1.0,
+          "validation_nmse": 0.0025936495512723923,
+          "nmse": 0.003293251385912299,
+          "words": 49409,
+          "fp32_bytes": 197636,
+          "serialized_tensor_words": 49409,
+          "selected_step": 100,
+          "seconds": 0.4101272089756094,
+          "nll": 3.9692780025421626
+        },
+        {
+          "arm": "native_rtn4",
+          "nmse": 0.009540172293782234,
+          "packed_bytes": 70656,
+          "nll": 3.95515319279262
+        },
+        {
+          "arm": "native_rtn8",
+          "nmse": 2.6547395464149304e-05,
+          "packed_bytes": 136192,
+          "nll": 3.741114419604105
+        }
+      ]
+    },
+    {
+      "layer": 4,
+      "native_words": 131712,
+      "support_tokens": 4081,
+      "query_tokens": 2048,
+      "rows": [
+        {
+          "key": "linear-0",
+          "arm": "linear",
+          "rank": 0,
+          "ridge": 1.0,
+          "validation_nmse": 0.07072366029024124,
+          "nmse": 0.07565931230783463,
+          "words": 16513,
+          "fp32_bytes": 66052,
+          "serialized_tensor_words": 16513,
+          "selected_step": 0,
+          "seconds": 0.0,
+          "nll": 3.916268719567193
+        },
+        {
+          "key": "fixed-8",
+          "arm": "fixed",
+          "rank": 8,
+          "ridge": 1.0,
+          "validation_nmse": 0.06947262585163116,
+          "nmse": 0.07422292977571487,
+          "words": 17537,
+          "fp32_bytes": 70148,
+          "serialized_tensor_words": 18569,
+          "selected_step": 0,
+          "seconds": 0.0
+        },
+        {
+          "key": "varpro-8",
+          "arm": "varpro",
+          "rank": 8,
+          "ridge": 1.0,
+          "validation_nmse": 0.06163306534290314,
+          "nmse": 0.06658963114023209,
+          "words": 18569,
+          "fp32_bytes": 74276,
+          "serialized_tensor_words": 18569,
+          "selected_step": 100,
+          "seconds": 0.1597459160257131
+        },
+        {
+          "key": "fixed-32",
+          "arm": "fixed",
+          "rank": 32,
+          "ridge": 1.0,
+          "validation_nmse": 0.0661969855427742,
+          "nmse": 0.07123658061027527,
+          "words": 20609,
+          "fp32_bytes": 82436,
+          "serialized_tensor_words": 24737,
+          "selected_step": 0,
+          "seconds": 0.0
+        },
+        {
+          "key": "varpro-32",
+          "arm": "varpro",
+          "rank": 32,
+          "ridge": 1.0,
+          "validation_nmse": 0.04785719886422157,
+          "nmse": 0.05334853008389473,
+          "words": 24737,
+          "fp32_bytes": 98948,
+          "serialized_tensor_words": 24737,
+          "selected_step": 100,
+          "seconds": 0.208522625034675
+        },
+        {
+          "key": "fixed-64",
+          "arm": "fixed",
+          "rank": 64,
+          "ridge": 10.0,
+          "validation_nmse": 0.06319398432970047,
+          "nmse": 0.06796693056821823,
+          "words": 24705,
+          "fp32_bytes": 98820,
+          "serialized_tensor_words": 32961,
+          "selected_step": 0,
+          "seconds": 0.0
+        },
+        {
+          "key": "varpro-64",
+          "arm": "varpro",
+          "rank": 64,
+          "ridge": 10.0,
+          "validation_nmse": 0.04261532053351402,
+          "nmse": 0.04738449305295944,
+          "words": 32961,
+          "fp32_bytes": 131844,
+          "serialized_tensor_words": 32961,
+          "selected_step": 100,
+          "seconds": 0.27620033401763067
+        },
+        {
+          "key": "fixed-128",
+          "arm": "fixed",
+          "rank": 128,
+          "ridge": 10.0,
+          "validation_nmse": 0.05760681629180908,
+          "nmse": 0.06243092566728592,
+          "words": 32897,
+          "fp32_bytes": 131588,
+          "serialized_tensor_words": 49409,
+          "selected_step": 0,
+          "seconds": 0.0,
+          "nll": 3.880166878775945
+        },
+        {
+          "key": "varpro-128",
+          "arm": "varpro",
+          "rank": 128,
+          "ridge": 10.0,
+          "validation_nmse": 0.034796494990587234,
+          "nmse": 0.03984212502837181,
+          "words": 49409,
+          "fp32_bytes": 197636,
+          "serialized_tensor_words": 49409,
+          "selected_step": 100,
+          "seconds": 0.4081646249978803,
+          "nll": 3.835981777736119
+        },
+        {
+          "arm": "native_rtn4",
+          "nmse": 0.03238333761692047,
+          "packed_bytes": 70656,
+          "nll": 3.7680075357830716
+        },
+        {
+          "arm": "native_rtn8",
+          "nmse": 9.458083513891324e-05,
+          "packed_bytes": 136192,
+          "nll": 3.747977173517621
+        }
+      ]
+    }
+  ],
+  "native_nll": 3.7455347833179293
+}
