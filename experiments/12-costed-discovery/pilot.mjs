@@ -8,7 +8,6 @@ function costPilot(){
   const trials=[];
   for(let i=0;i<256;i++){
    const r=rng(1234+H*19+i),key=range(H).map(()=>+(r()>.5)),perm=shuffle(range(H+1),r);
-   const idx=key.reduce((n,b)=>2*n+b,0);
    // Terminal-only membership oracle: no observations until H actions, and mismatch is absorbing.
    // Activation oracle: a random permutation of a one-hot progress state (failure goes to state zero).
    // At each length evaluate candidate bit 0 by replay, compare activation to reset state.
@@ -25,10 +24,10 @@ function costPilot(){
    const score=x=>x.reduce((z,b,j)=>z+ +(b===key[j]),0)-H;
    const zero=range(H).map(()=>0),base=score(zero),guess=range(H).map(j=>+(score(zero.map((_,k)=>+(k===j)))>base));
    if(guess.some((b,j)=>b!==key[j]))throw Error("score recovery failed");
-   trials.push({terminalSteps:(idx+1)*H,terminalQueries:idx+1,activationSteps:steps,activationWords:words,activationEpisodes:episodes,weightWords:H,scoreQueries:H+2,scoreOps:H*(H+2)});
+   trials.push({activationSteps:steps,activationWords:words,activationEpisodes:episodes,weightWords:H,scoreQueries:H+2,scoreOps:H*(H+2)});
   }
   rows.push({H,trials:trials.length,mean:Object.fromEntries(Object.keys(trials[0]).map(k=>[k,mean(trials.map(t=>t[k]))])),exactTerminalMeanSteps:H*(2**H+1)/2,budgets:[128,512,2048,8192].map(B=>({B,terminalProbability:Math.min(1,Math.floor(B/H)/2**H),activationSuccess:mean(trials.map(t=>+(t.activationSteps<=B))),activationPlusWordsSuccess:mean(trials.map(t=>+(t.activationSteps+t.activationWords<=B)))}))});
  }
- return {rows,notes:"Toy positive controls, 256 seeded keys per horizon. Terminal-only fixed-length queries, no partial score or equivalence oracle. Activation oracle receives one-hot hidden progress (randomly permuted); replay cost counted. Weight words count only explicit key representation, not a neural checkpoint. Score queries use additive margin on separate threshold circuit; no neural model trained."};
+ return {rows,notes:"Toy positive controls, 256 seeded keys per horizon for access-oracle correctness checks; terminal-only results are exact uniform-prior calculations, not empirical key frequencies. Terminal-only fixed-length queries, no partial score or equivalence oracle. Activation oracle receives one-hot hidden progress (randomly permuted); replay cost counted. Weight words count only explicit key representation, not a neural checkpoint. Score queries use additive margin on separate threshold circuit; no neural model trained."};
 }
 console.log(JSON.stringify(costPilot(), null, 2));
