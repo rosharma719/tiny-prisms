@@ -1,0 +1,967 @@
+{
+  "source": "experiments/07-causal-codec/results/teacher-sizes.json",
+  "criteria": "exact == 1 on each of final 3 loops, fixed horizons 8 and 16; existing audit data only; new independent graph seed required before certification",
+  "summary": {
+    "16": {
+      "8": 20,
+      "16": 23
+    },
+    "32": {
+      "8": 17,
+      "16": 16
+    },
+    "64": {
+      "8": 5,
+      "16": 9
+    }
+  },
+  "all16": [
+    "census/articulation_points/seed0",
+    "census/bfs/seed0",
+    "census/bfs/seed1",
+    "census/bfs/seed2",
+    "census/bridges/seed0",
+    "census/bridges/seed1",
+    "census/topological_sort/seed0",
+    "census/topological_sort/seed1",
+    "census/topological_sort/seed2"
+  ],
+  "rows": [
+    {
+      "net": "census/articulation_points/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 7
+        },
+        "64": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 7
+        }
+      }
+    },
+    {
+      "net": "census/articulation_points/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 0.96875,
+          "exact16": 1,
+          "qualified8": false,
+          "qualified16": true,
+          "first_stable_loop": 12
+        },
+        "64": {
+          "exact8": 0.96875,
+          "exact16": 0.96875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/articulation_points/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 0.96875,
+          "qualified8": true,
+          "qualified16": false,
+          "first_stable_loop": 8
+        },
+        "64": {
+          "exact8": 0.96875,
+          "exact16": 0.96875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/bellman_ford/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 0.96875,
+          "exact16": 0.9765625,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 0.96875,
+          "exact16": 0.96875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0.625,
+          "exact16": 0.59375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/bellman_ford/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 0.984375,
+          "exact16": 0.984375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 7
+        },
+        "64": {
+          "exact8": 0.6875,
+          "exact16": 0.6875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/bellman_ford/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 0.984375,
+          "exact16": 0.984375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 0.96875,
+          "exact16": 0.96875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0.71875,
+          "exact16": 0.6875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/bfs/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 6
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "64": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        }
+      }
+    },
+    {
+      "net": "census/bfs/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 6
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "64": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        }
+      }
+    },
+    {
+      "net": "census/bfs/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 4
+        },
+        "64": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 4
+        }
+      }
+    },
+    {
+      "net": "census/bridges/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 8
+        },
+        "64": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": false,
+          "qualified16": true,
+          "first_stable_loop": 10
+        }
+      }
+    },
+    {
+      "net": "census/bridges/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 8
+        },
+        "64": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 8
+        }
+      }
+    },
+    {
+      "net": "census/bridges/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 0.96875,
+          "qualified8": true,
+          "qualified16": false,
+          "first_stable_loop": 8
+        },
+        "64": {
+          "exact8": 1,
+          "exact16": 0.96875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": 9
+        }
+      }
+    },
+    {
+      "net": "census/dag_shortest_paths/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 0.9921875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": 9
+        },
+        "32": {
+          "exact8": 0.96875,
+          "exact16": 0.96875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0.84375,
+          "exact16": 0.8125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/dag_shortest_paths/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 0.984375,
+          "exact16": 0.984375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 0.96875,
+          "exact16": 1,
+          "qualified8": false,
+          "qualified16": true,
+          "first_stable_loop": 14
+        },
+        "64": {
+          "exact8": 0.84375,
+          "exact16": 0.78125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/dag_shortest_paths/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 0.9921875,
+          "exact16": 0.9921875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 0.96875,
+          "exact16": 0.96875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0.9375,
+          "exact16": 0.9375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/dfs/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": false,
+          "qualified16": true,
+          "first_stable_loop": 10
+        },
+        "32": {
+          "exact8": 0.1875,
+          "exact16": 0.8125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0,
+          "exact16": 0,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/dfs/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": false,
+          "qualified16": true,
+          "first_stable_loop": 10
+        },
+        "32": {
+          "exact8": 0.125,
+          "exact16": 0.84375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0,
+          "exact16": 0,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/dfs/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": false,
+          "qualified16": true,
+          "first_stable_loop": 10
+        },
+        "32": {
+          "exact8": 0.21875,
+          "exact16": 0.78125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0,
+          "exact16": 0,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/dijkstra/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 0.9921875,
+          "exact16": 0.9921875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 0.96875,
+          "qualified8": true,
+          "qualified16": false,
+          "first_stable_loop": 7
+        },
+        "64": {
+          "exact8": 0.6875,
+          "exact16": 0.6875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/dijkstra/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 0.9921875,
+          "exact16": 0.984375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 0.96875,
+          "qualified8": true,
+          "qualified16": false,
+          "first_stable_loop": 8
+        },
+        "64": {
+          "exact8": 0.65625,
+          "exact16": 0.71875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/dijkstra/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 0.9921875,
+          "exact16": 0.984375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 8
+        },
+        "64": {
+          "exact8": 0.84375,
+          "exact16": 0.8125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/floyd_warshall/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 0.8828125,
+          "exact16": 0.5703125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 0.34375,
+          "exact16": 0.03125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0,
+          "exact16": 0,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/floyd_warshall/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 0.875,
+          "exact16": 0.578125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 0.46875,
+          "exact16": 0.03125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0,
+          "exact16": 0,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/floyd_warshall/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 0.7890625,
+          "exact16": 0.65625,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 0.46875,
+          "exact16": 0,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0,
+          "exact16": 0,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/mst_kruskal/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 0.96875,
+          "exact16": 0.96875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0.8125,
+          "exact16": 0.71875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/mst_kruskal/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 6
+        },
+        "64": {
+          "exact8": 0.78125,
+          "exact16": 0.78125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/mst_kruskal/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 7
+        },
+        "64": {
+          "exact8": 0.65625,
+          "exact16": 0.5625,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/mst_prim/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 8
+        },
+        "32": {
+          "exact8": 0.9375,
+          "exact16": 0.96875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0.84375,
+          "exact16": 0.8125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/mst_prim/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 7
+        },
+        "32": {
+          "exact8": 0.96875,
+          "exact16": 0.96875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0.71875,
+          "exact16": 0.71875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/mst_prim/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 0.9921875,
+          "exact16": 0.9921875,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": false,
+          "qualified16": true,
+          "first_stable_loop": 9
+        },
+        "64": {
+          "exact8": 0.78125,
+          "exact16": 0.78125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/strongly_connected_components/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 0.90625,
+          "exact16": 0.90625,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0.28125,
+          "exact16": 0.34375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/strongly_connected_components/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 0.84375,
+          "exact16": 0.84375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0.40625,
+          "exact16": 0.4375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/strongly_connected_components/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 5
+        },
+        "32": {
+          "exact8": 0.8125,
+          "exact16": 0.84375,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        },
+        "64": {
+          "exact8": 0.28125,
+          "exact16": 0.28125,
+          "qualified8": false,
+          "qualified16": false,
+          "first_stable_loop": null
+        }
+      }
+    },
+    {
+      "net": "census/topological_sort/seed0",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 7
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 8
+        },
+        "64": {
+          "exact8": 0.96875,
+          "exact16": 1,
+          "qualified8": false,
+          "qualified16": true,
+          "first_stable_loop": 16
+        }
+      }
+    },
+    {
+      "net": "census/topological_sort/seed1",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 7
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 8
+        },
+        "64": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": false,
+          "qualified16": true,
+          "first_stable_loop": 10
+        }
+      }
+    },
+    {
+      "net": "census/topological_sort/seed2",
+      "by_size": {
+        "16": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 6
+        },
+        "32": {
+          "exact8": 1,
+          "exact16": 1,
+          "qualified8": true,
+          "qualified16": true,
+          "first_stable_loop": 8
+        },
+        "64": {
+          "exact8": 0.96875,
+          "exact16": 1,
+          "qualified8": false,
+          "qualified16": true,
+          "first_stable_loop": 14
+        }
+      }
+    }
+  ]
+}
