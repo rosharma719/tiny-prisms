@@ -1,0 +1,420 @@
+{
+  "budget": [
+    {
+      "mode": "persistent",
+      "strategy": "random",
+      "rows": [
+        {
+          "k": 2,
+          "classes": 1.125,
+          "accuracy": 0.140625
+        },
+        {
+          "k": 4,
+          "classes": 2.25,
+          "accuracy": 0.2812499999999999
+        },
+        {
+          "k": 6,
+          "classes": 3.125,
+          "accuracy": 0.39062499999999994
+        },
+        {
+          "k": 8,
+          "classes": 4.875,
+          "accuracy": 0.609375
+        },
+        {
+          "k": 12,
+          "classes": 6.75,
+          "accuracy": 0.84375
+        },
+        {
+          "k": 16,
+          "classes": 7.625,
+          "accuracy": 0.953125
+        }
+      ]
+    },
+    {
+      "mode": "persistent",
+      "strategy": "greedy",
+      "rows": [
+        {
+          "k": 2,
+          "classes": 2,
+          "accuracy": 0.24999999999999997
+        },
+        {
+          "k": 4,
+          "classes": 6.5,
+          "accuracy": 0.8125
+        },
+        {
+          "k": 6,
+          "classes": 7.875,
+          "accuracy": 0.984375
+        },
+        {
+          "k": 8,
+          "classes": 8,
+          "accuracy": 1
+        },
+        {
+          "k": 12,
+          "classes": 8,
+          "accuracy": 1
+        },
+        {
+          "k": 16,
+          "classes": 8,
+          "accuracy": 1
+        }
+      ]
+    },
+    {
+      "mode": "clock",
+      "strategy": "random",
+      "rows": [
+        {
+          "k": 2,
+          "classes": 1.125,
+          "accuracy": 0.140625
+        },
+        {
+          "k": 4,
+          "classes": 2.25,
+          "accuracy": 0.2812499999999999
+        },
+        {
+          "k": 6,
+          "classes": 3.125,
+          "accuracy": 0.39062499999999994
+        },
+        {
+          "k": 8,
+          "classes": 4.875,
+          "accuracy": 0.609375
+        },
+        {
+          "k": 12,
+          "classes": 6.75,
+          "accuracy": 0.84375
+        },
+        {
+          "k": 16,
+          "classes": 7.625,
+          "accuracy": 0.953125
+        }
+      ]
+    },
+    {
+      "mode": "clock",
+      "strategy": "greedy",
+      "rows": [
+        {
+          "k": 2,
+          "classes": 2,
+          "accuracy": 0.24999999999999997
+        },
+        {
+          "k": 4,
+          "classes": 6.5,
+          "accuracy": 0.8125
+        },
+        {
+          "k": 6,
+          "classes": 7.875,
+          "accuracy": 0.984375
+        },
+        {
+          "k": 8,
+          "classes": 8,
+          "accuracy": 1
+        },
+        {
+          "k": 12,
+          "classes": 8,
+          "accuracy": 1
+        },
+        {
+          "k": 16,
+          "classes": 8,
+          "accuracy": 1
+        }
+      ]
+    },
+    {
+      "mode": "action-clock",
+      "strategy": "random",
+      "rows": [
+        {
+          "k": 2,
+          "classes": 1,
+          "accuracy": 0.125
+        },
+        {
+          "k": 4,
+          "classes": 1.25,
+          "accuracy": 0.15625
+        },
+        {
+          "k": 6,
+          "classes": 1.375,
+          "accuracy": 0.17187499999999997
+        },
+        {
+          "k": 8,
+          "classes": 1.375,
+          "accuracy": 0.17187499999999997
+        },
+        {
+          "k": 12,
+          "classes": 2.5,
+          "accuracy": 0.3124999999999999
+        },
+        {
+          "k": 16,
+          "classes": 3.5,
+          "accuracy": 0.4375
+        }
+      ]
+    },
+    {
+      "mode": "action-clock",
+      "strategy": "greedy",
+      "rows": [
+        {
+          "k": 2,
+          "classes": 1.625,
+          "accuracy": 0.20312499999999994
+        },
+        {
+          "k": 4,
+          "classes": 2.75,
+          "accuracy": 0.34375
+        },
+        {
+          "k": 6,
+          "classes": 4.625,
+          "accuracy": 0.578125
+        },
+        {
+          "k": 8,
+          "classes": 5.625,
+          "accuracy": 0.703125
+        },
+        {
+          "k": 12,
+          "classes": 7.25,
+          "accuracy": 0.90625
+        },
+        {
+          "k": 16,
+          "classes": 7.75,
+          "accuracy": 0.96875
+        }
+      ]
+    }
+  ],
+  "alignment": [
+    {
+      "depth": 1,
+      "mode": "persistent",
+      "variant": "same",
+      "mean": {
+        "overlap": 1,
+        "ties": 2,
+        "correct_mapping_fraction": 0.5,
+        "semantic_accuracy": 0.75
+      }
+    },
+    {
+      "depth": 1,
+      "mode": "persistent",
+      "variant": "missing-nonlinear",
+      "mean": {
+        "overlap": 0.375,
+        "ties": 8,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0.125
+      }
+    },
+    {
+      "depth": 1,
+      "mode": "persistent",
+      "variant": "different-nonlinear",
+      "mean": {
+        "overlap": 0.875,
+        "ties": 2,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0.5625
+      }
+    },
+    {
+      "depth": 1,
+      "mode": "clock",
+      "variant": "same",
+      "mean": {
+        "overlap": 1,
+        "ties": 2,
+        "correct_mapping_fraction": 0.5,
+        "semantic_accuracy": 0.75
+      }
+    },
+    {
+      "depth": 1,
+      "mode": "clock",
+      "variant": "missing-nonlinear",
+      "mean": {
+        "overlap": 0.375,
+        "ties": 8,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0.125
+      }
+    },
+    {
+      "depth": 1,
+      "mode": "clock",
+      "variant": "different-nonlinear",
+      "mean": {
+        "overlap": 0.875,
+        "ties": 2,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0.5625
+      }
+    },
+    {
+      "depth": 1,
+      "mode": "action-clock",
+      "variant": "same",
+      "mean": {
+        "overlap": 1,
+        "ties": 720,
+        "correct_mapping_fraction": 0.001388888888888889,
+        "semantic_accuracy": 0.125
+      }
+    },
+    {
+      "depth": 1,
+      "mode": "action-clock",
+      "variant": "missing-nonlinear",
+      "mean": {
+        "overlap": 0,
+        "ties": 720,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0
+      }
+    },
+    {
+      "depth": 1,
+      "mode": "action-clock",
+      "variant": "different-nonlinear",
+      "mean": {
+        "overlap": 1,
+        "ties": 720,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0.125
+      }
+    },
+    {
+      "depth": 2,
+      "mode": "persistent",
+      "variant": "same",
+      "mean": {
+        "overlap": 1,
+        "ties": 1,
+        "correct_mapping_fraction": 1,
+        "semantic_accuracy": 1
+      }
+    },
+    {
+      "depth": 2,
+      "mode": "persistent",
+      "variant": "missing-nonlinear",
+      "mean": {
+        "overlap": 0,
+        "ties": 720,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0
+      }
+    },
+    {
+      "depth": 2,
+      "mode": "persistent",
+      "variant": "different-nonlinear",
+      "mean": {
+        "overlap": 0.125,
+        "ties": 1,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0.125
+      }
+    },
+    {
+      "depth": 2,
+      "mode": "clock",
+      "variant": "same",
+      "mean": {
+        "overlap": 1,
+        "ties": 1,
+        "correct_mapping_fraction": 1,
+        "semantic_accuracy": 1
+      }
+    },
+    {
+      "depth": 2,
+      "mode": "clock",
+      "variant": "missing-nonlinear",
+      "mean": {
+        "overlap": 0,
+        "ties": 720,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0
+      }
+    },
+    {
+      "depth": 2,
+      "mode": "clock",
+      "variant": "different-nonlinear",
+      "mean": {
+        "overlap": 0.125,
+        "ties": 1,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0.125
+      }
+    },
+    {
+      "depth": 2,
+      "mode": "action-clock",
+      "variant": "same",
+      "mean": {
+        "overlap": 1,
+        "ties": 1,
+        "correct_mapping_fraction": 1,
+        "semantic_accuracy": 1
+      }
+    },
+    {
+      "depth": 2,
+      "mode": "action-clock",
+      "variant": "missing-nonlinear",
+      "mean": {
+        "overlap": 0,
+        "ties": 720,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0
+      }
+    },
+    {
+      "depth": 2,
+      "mode": "action-clock",
+      "variant": "different-nonlinear",
+      "mean": {
+        "overlap": 0,
+        "ties": 720,
+        "correct_mapping_fraction": 0,
+        "semantic_accuracy": 0
+      }
+    }
+  ]
+}
